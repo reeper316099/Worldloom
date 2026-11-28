@@ -107,6 +107,8 @@ type WorldManager struct {
 	autoLock   time.Duration // test override; 0 = use settings
 
 	Settings *jsonstore.JSONFile[Settings]
+	folders  *jsonstore.JSONFile[FoldersFile]
+	folderMu sync.Mutex
 
 	mu       sync.Mutex
 	openMu   map[string]*sync.Mutex

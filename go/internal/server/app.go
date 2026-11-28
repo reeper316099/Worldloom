@@ -461,6 +461,60 @@ func (a *App) routes() {
 		return noContent{}, nil
 	})
 
+	// ----- world folders (virtual: worlds stay flat on disk) -----
+	a.handle("GET", r+"/folders", 0, func(c *reqCtx) (any, error) { return m.FoldersView(), nil })
+	readFolder := func(c *reqCtx) (FolderInput, error) {
+		var in FolderInput
+		if err := decodeBody(c, &in); err != nil {
+			return in, err
+		}
+		if in.Name != nil && (strings.TrimSpace(*in.Name) == "" || len([]rune(strings.TrimSpace(*in.Name))) > 80) {
+			return in, validation("name", "A folder name needs 1 to 80 characters")
+		}
+		return in, nil
+	}
+	a.handle("POST", r+"/folders", 0, func(c *reqCtx) (any, error) {
+		in, err := readFolder(c)
+		if err != nil {
+			return nil, err
+		}
+		fo, err := m.CreateFolder(in)
+		if err != nil {
+			return nil, err
+		}
+		c.status = 201
+		return fo, nil
+	})
+	a.handle("PATCH", r+"/folders/{id}", 0, func(c *reqCtx) (any, error) {
+		in, err := readFolder(c)
+		if err != nil {
+			return nil, err
+		}
+		return m.UpdateFolder(c.param("id"), in)
+	})
+	a.handle("DELETE", r+"/folders/{id}", 0, func(c *reqCtx) (any, error) {
+		if err := m.DeleteFolder(c.param("id")); err != nil {
+			return nil, err
+		}
+		return noContent{}, nil
+	})
+	a.handle("PUT", W+"/folder", 0, func(c *reqCtx) (any, error) {
+		var in struct {
+			FolderID *string `json:"folderId"`
+		}
+		if err := decodeBody(c, &in); err != nil {
+			return nil, err
+		}
+		id := ""
+		if in.FolderID != nil {
+			id = *in.FolderID
+		}
+		if err := m.MoveWorld(c.param("w"), id); err != nil {
+			return nil, err
+		}
+		return map[string]any{"slug": c.param("w"), "folderId": id}, nil
+	})
+
 	// ----- sync & sharing -----
 	type bundleBody struct {
 		Bundle     json.RawMessage `json:"bundle"`

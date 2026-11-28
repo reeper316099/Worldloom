@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { api } from '../api';
 import { go } from '../router';
-import { useWorlds } from '../hooks';
+import { useFolders, useWorlds } from '../hooks';
+import { ALL, UNFILED, FolderTree, MoveToFolder, childrenOf, dragWorld, pathTo } from '../components/FolderTree';
 import { useQuery } from '@tanstack/react-query';
 import { useApp } from '../store';
 
@@ -52,6 +53,13 @@ function JoinDialog({ close }: { close: () => void }) {
 export function Home() {
   const [joining, setJoining] = useState(false);
   const { data, isLoading, error } = useWorlds();
+  const folders = useFolders().data?.folders ?? [];
+  const [selected, setSelected] = useState<string>(() => localStorage.getItem('wl-folder') ?? ALL);
+  const select = (id: string) => { setSelected(id); try { localStorage.setItem('wl-folder', id); } catch { /* private mode */ } };
+  const current = folders.find((f) => f.id === selected);
+  const folderOk = selected === ALL || selected === UNFILED || !!current;
+  const shown = (data ?? []).filter((w) => !folderOk || selected === ALL || (selected === UNFILED ? !w.folder : w.folder === selected));
+  const subfolders = current ? childrenOf(folders, current.id) : [];
   const [creating, setCreating] = useState(false);
   const qc = useQueryClient();
   const starters = useQuery({ queryKey: ['starters'], queryFn: () => api.get<Array<{ id: string; name: string; description: string; accent: string; pages: number }>>('/starter-worlds') });
@@ -69,6 +77,20 @@ export function Home() {
     };
     inp.click();
   };
+  const demos = starters.data && starters.data.length > 0 && (
+        <>
+          <h3 style={{ margin: '32px 0 12px' }}>Demo worlds</h3>
+          <div className="grid">
+            {starters.data.map((s) => (
+              <div key={s.id} className="card">
+                <strong>{s.name}</strong> <span className="muted">· {s.pages} pages</span>
+                <div className="muted" style={{ margin: '6px 0 12px' }}>{s.description}</div>
+                <button className="btn" onClick={() => void install(s.id)}>Open demo world</button>
+              </div>
+            ))}
+          </div>
+        </>
+      );
   return (
     <>
       <div className="row" style={{ marginBottom: 24 }}>
@@ -89,23 +111,29 @@ export function Home() {
           <button className="btn primary" onClick={() => setCreating(true)}>Create my first world</button>
         </div>
       )}
-      {starters.data && starters.data.length > 0 && (
-        <>
-          <h3 style={{ margin: '32px 0 12px' }}>Demo worlds</h3>
-          <div className="grid">
-            {starters.data.map((s) => (
-              <div key={s.id} className="card">
-                <strong>{s.name}</strong> <span className="muted">· {s.pages} pages</span>
-                <div className="muted" style={{ margin: '6px 0 12px' }}>{s.description}</div>
-                <button className="btn" onClick={() => void install(s.id)}>Open demo world</button>
-              </div>
+      {(!data || data.length === 0) && demos}
+      {data && data.length > 0 && (
+      <div className="home-split">
+        <FolderTree folders={folders} worlds={data} selected={folderOk ? selected : ALL} onSelect={select} />
+        <div>
+          <div className="row folder-crumbs" aria-label="Current folder">
+            <button type="button" className="btn ghost" onClick={() => select(ALL)}>All worlds</button>
+            {selected === UNFILED && <><span className="muted">/</span><strong>Unfiled</strong></>}
+            {current && pathTo(folders, current.id).map((f, i, all) => (
+              <span key={f.id} className="row" style={{ gap: 6 }}><span className="muted">/</span>{i === all.length - 1 ? <strong>{f.name}</strong> : <button type="button" className="btn ghost" onClick={() => select(f.id)}>{f.name}</button>}</span>
             ))}
           </div>
-        </>
-      )}
+          {subfolders.length > 0 && (
+            <div className="grid folder-grid">
+              {subfolders.map((f) => (
+                <button type="button" key={f.id} className="card folder-card" onClick={() => select(f.id)}>📁 <strong>{f.name}</strong></button>
+              ))}
+            </div>
+          )}
+          {shown.length === 0 && subfolders.length === 0 && <div className="muted" style={{ padding: '24px 4px' }}>{selected === UNFILED ? 'Every world is in a folder.' : 'No worlds in this folder yet. Drag a world onto it in the sidebar, or create one here.'}</div>}
       <div className="grid">
-        {data?.map((w) => (
-          <a key={w.slug} className="card world-card" href={`#/w/${w.slug}`} onClick={w.locked ? (e) => { e.preventDefault(); useApp.getState().setUnlock(w.slug); } : undefined}>
+        {shown.map((w) => (
+          <a key={w.slug} className="card world-card" href={`#/w/${w.slug}`} draggable onDragStart={(e) => dragWorld(e, w.slug)} onClick={w.locked ? (e) => { e.preventDefault(); useApp.getState().setUnlock(w.slug); } : undefined}>
             <div className="cover" style={{ background: `linear-gradient(135deg, ${w.accent}, var(--accent))` }} />
             <div className="body">
               <h3 style={{ margin: '0 0 4px' }}>{w.locked ? '🔒 ' : w.encrypted ? '🔓 ' : ''}{w.name}</h3>
@@ -114,18 +142,25 @@ export function Home() {
                 <span>{w.pageCount} pages</span><span className="grow" /><span>{w.completeness}% complete</span>
               </div>
               <div className="bar"><i style={{ width: `${w.completeness}%` }} /></div>
-              <div className="muted" style={{ fontSize: '.75rem', marginTop: 8 }}>Edited {new Date(w.lastEdited).toLocaleDateString()}</div>
+              <div className="row muted" style={{ fontSize: '.75rem', marginTop: 8 }}>
+                <span className="grow">{w.lastEdited ? `Edited ${new Date(w.lastEdited).toLocaleDateString()}` : ''}</span>
+                {folders.length > 0 && <MoveToFolder slug={w.slug} folder={w.folder} folders={folders} />}
+              </div>
             </div>
           </a>
         ))}
       </div>
-      {creating && <NewWorld close={() => setCreating(false)} />}
+        </div>
+      </div>
+      )}
+      {data && data.length > 0 && demos}
+      {creating && <NewWorld close={() => setCreating(false)} folder={current?.id} />}
       {joining && <JoinDialog close={() => setJoining(false)} />}
     </>
   );
 }
 
-function NewWorld({ close }: { close: () => void }) {
+function NewWorld({ close, folder }: { close: () => void; folder?: string }) {
   const [name, setName] = useState('');
   const [tpl, setTpl] = useState<keyof typeof TEMPLATES>('series');
   const [accent, setAccent] = useState('#7c5cff');
@@ -135,7 +170,7 @@ function NewWorld({ close }: { close: () => void }) {
     setBusy(true);
     try {
       const t = TEMPLATES[tpl];
-      const w = await api.post<{ slug: string }>('/worlds', { name, accent, pack: tpl === 'campaign' ? 'ttrpg-campaign' : tpl === 'series' ? 'series-lore' : undefined, continuities: t.continuities, sources: t.sources });
+      const w = await api.post<{ slug: string }>('/worlds', { name, accent, pack: tpl === 'campaign' ? 'ttrpg-campaign' : tpl === 'series' ? 'series-lore' : undefined, continuities: t.continuities, sources: t.sources, folder });
       await qc.invalidateQueries();
       close();
       go(`/w/${w.slug}`);

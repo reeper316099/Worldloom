@@ -57,7 +57,9 @@ export const q = (o: Record<string, string | number | undefined | null>) => {
   return s ? '?' + s : '';
 };
 
-export interface WorldSummary { encrypted?: boolean; locked?: boolean; slug: string; name: string; description: string; accent: string; pageCount: number; completeness: number; lastEdited: string }
+export interface WorldSummary { encrypted?: boolean; locked?: boolean; slug: string; name: string; description: string; accent: string; pageCount: number; completeness: number; lastEdited: string; folder?: string }
+export interface Folder { id: string; name: string; parentId?: string; order: number }
+export interface FoldersView { folders: Folder[]; worlds: Record<string, string> }
 export interface Continuity { id: string; name: string; color: string; isPrimary: boolean }
 export interface LkLink { app: 'lorekeeper'; entryId: string; title?: string; field: 'current' | 'consumedUpTo' }
 export interface SourceT { id: string; name: string; kind: string; continuityId: string; units: { label: string; count?: number }; link?: LkLink }
