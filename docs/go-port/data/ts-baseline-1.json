@@ -1,0 +1,68 @@
+{
+  "target": "ts",
+  "pages": 5000,
+  "startupMs": 1248.74,
+  "firstWorldOpenMs": 2094.436,
+  "firstReaderSearchMs": 1940.67,
+  "rssIdleMB": 120.875,
+  "rssLoadedMB": 320.75,
+  "timings": [
+    {
+      "name": "search (author)",
+      "n": 60,
+      "p50ms": 8.608,
+      "p95ms": 11.018,
+      "maxMs": 18.789
+    },
+    {
+      "name": "search (reader)",
+      "n": 60,
+      "p50ms": 17.757,
+      "p95ms": 19.458,
+      "maxMs": 20.419
+    },
+    {
+      "name": "page view (reader)",
+      "n": 60,
+      "p50ms": 6.655,
+      "p95ms": 9.876,
+      "maxMs": 10.572
+    },
+    {
+      "name": "list pages (100)",
+      "n": 30,
+      "p50ms": 0.977,
+      "p95ms": 1.877,
+      "maxMs": 2.305
+    },
+    {
+      "name": "backlinks",
+      "n": 30,
+      "p50ms": 2.068,
+      "p95ms": 2.555,
+      "maxMs": 28.083
+    },
+    {
+      "name": "graph (all)",
+      "n": 5,
+      "p50ms": 32.366,
+      "p95ms": 44.89,
+      "maxMs": 44.89
+    },
+    {
+      "name": "health report",
+      "n": 5,
+      "p50ms": 23.745,
+      "p95ms": 33.696,
+      "maxMs": 33.696
+    },
+    {
+      "name": "save page (PATCH)",
+      "n": 30,
+      "p50ms": 11.779,
+      "p95ms": 20.403,
+      "maxMs": 20.451
+    }
+  ],
+  "when": "2026-11-28T13:13:56-08:00"
+}
