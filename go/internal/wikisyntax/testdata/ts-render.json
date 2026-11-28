@@ -1,0 +1,2386 @@
+[
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/ability/ashbind.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nAsh clings to a target and slows its core output.\n",
+  "html": "\n<p>Ash clings to a target and slows its core output.</p>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nAsh clings to a target and slows its core output.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/ability/ashbind.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nAsh clings to a target and slows its core output.\n",
+  "html": "\n<p>Ash clings to a target and slows its core output.</p>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nAsh clings to a target and slows its core output.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/ability/cinder-sight.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nLets the user see residual heat of past techniques.\n",
+  "html": "\n<p>Lets the user see residual heat of past techniques.</p>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nLets the user see residual heat of past techniques.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/ability/cinder-sight.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nLets the user see residual heat of past techniques.\n",
+  "html": "\n<p>Lets the user see residual heat of past techniques.</p>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nLets the user see residual heat of past techniques.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/ability/ember-step.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\n## Mechanics\n\nShort-range burst of speed powered by a lit [[Cores|core]]. Taught at [[Ashmere]] to every first-year adept {{src: Web Novel ch 10}}.\n\n## Evolution\n\nBecomes a chained technique at the [[Cinder]] realm.\n",
+  "html": "\n<h2 id=\"h-mechanics\">Mechanics</h2>\n<p>Short-range burst of speed powered by a lit <a href=\"#/Cores\" class=\"wikilink\" data-target=\"Cores\">core</a>. Taught at <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a> to every first-year adept <span class=\"cite\" data-source=\"\" title=\"Web Novel ch 10\">Web Novel ch 10</span>.</p>\n<h2 id=\"h-evolution\">Evolution</h2>\n<p>Becomes a chained technique at the <a href=\"#/Cinder\" class=\"wikilink\" data-target=\"Cinder\">Cinder</a> realm.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Mechanics",
+    "id": "h-mechanics"
+   },
+   {
+    "depth": 2,
+    "text": "Evolution",
+    "id": "h-evolution"
+   }
+  ],
+  "links": [
+   "Cores",
+   "Ashmere",
+   "Cinder"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Mechanics\n\nShort-range burst of speed powered by a lit [[Cores|core]]. Taught at [[Ashmere]] to every first-year adept {{src: Web Novel ch 10}}.\n\n## Evolution\n\nBecomes a chained technique at the [[Cinder]] realm.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/ability/ember-step.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\n## Mechanics\n\nShort-range burst of speed powered by a lit [[Cores|core]]. Taught at [[Ashmere]] to every first-year adept {{src: Web Novel ch 10}}.\n\n## Evolution\n\nBecomes a chained technique at the [[Cinder]] realm.\n",
+  "html": "\n<h2 id=\"h-mechanics\">Mechanics</h2>\n<p>Short-range burst of speed powered by a lit <a href=\"#/Cores\" class=\"wikilink\" data-target=\"Cores\">core</a>. Taught at <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a> to every first-year adept <span class=\"cite\" data-source=\"\" title=\"Web Novel ch 10\">Web Novel ch 10</span>.</p>\n<h2 id=\"h-evolution\">Evolution</h2>\n<p>Becomes a chained technique at the <a href=\"#/Cinder\" class=\"wikilink\" data-target=\"Cinder\">Cinder</a> realm.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Mechanics",
+    "id": "h-mechanics"
+   },
+   {
+    "depth": 2,
+    "text": "Evolution",
+    "id": "h-evolution"
+   }
+  ],
+  "links": [
+   "Cores",
+   "Ashmere",
+   "Cinder"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Mechanics\n\nShort-range burst of speed powered by a lit [[Cores|core]]. Taught at [[Ashmere]] to every first-year adept {{src: Web Novel ch 10}}.\n\n## Evolution\n\nBecomes a chained technique at the [[Cinder]] realm.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/ability/hollow-flame.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA cold, colorless flame.\n\n:::spoiler{src=\"wn\" at=215}\nHollow Flame burns the user’s own memories.\n:::\n",
+  "html": "\n<p>A cold, colorless flame.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 215 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nA cold, colorless flame.\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/ability/hollow-flame.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA cold, colorless flame.\n\n:::spoiler{src=\"wn\" at=215}\nHollow Flame burns the user’s own memories.\n:::\n",
+  "html": "\n<p>A cold, colorless flame.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 215 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nA cold, colorless flame.\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/ability/pyre-oath.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA binding vow that multiplies power at the price of freedom. Rare; see [[Tempering]].\n",
+  "html": "\n<p>A binding vow that multiplies power at the price of freedom. Rare; see <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a>.</p>",
+  "headings": [],
+  "links": [
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA binding vow that multiplies power at the price of freedom. Rare; see [[Tempering]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/ability/pyre-oath.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA binding vow that multiplies power at the price of freedom. Rare; see [[Tempering]].\n",
+  "html": "\n<p>A binding vow that multiplies power at the price of freedom. Rare; see <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a>.</p>",
+  "headings": [],
+  "links": [
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA binding vow that multiplies power at the price of freedom. Rare; see [[Tempering]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/ability/quench.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nCalms a runaway core. Taught by the [[Order of the Pale Lantern]]. See also [[The Great Quench]].\n",
+  "html": "\n<p>Calms a runaway core. Taught by the <a href=\"#/Order of the Pale Lantern\" class=\"wikilink\" data-target=\"Order of the Pale Lantern\">Order of the Pale Lantern</a>. See also <a href=\"#/The Great Quench\" class=\"wikilink\" data-target=\"The Great Quench\">The Great Quench</a>.</p>",
+  "headings": [],
+  "links": [
+   "Order of the Pale Lantern",
+   "The Great Quench"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nCalms a runaway core. Taught by the [[Order of the Pale Lantern]]. See also [[The Great Quench]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/ability/quench.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nCalms a runaway core. Taught by the [[Order of the Pale Lantern]]. See also [[The Great Quench]].\n",
+  "html": "\n<p>Calms a runaway core. Taught by the <a href=\"#/Order of the Pale Lantern\" class=\"wikilink\" data-target=\"Order of the Pale Lantern\">Order of the Pale Lantern</a>. See also <a href=\"#/The Great Quench\" class=\"wikilink\" data-target=\"The Great Quench\">The Great Quench</a>.</p>",
+  "headings": [],
+  "links": [
+   "Order of the Pale Lantern",
+   "The Great Quench"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nCalms a runaway core. Taught by the [[Order of the Pale Lantern]]. See also [[The Great Quench]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/arc/crown-of-ash-arc.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\n## Summary\n\nFinal arc. Involves the [[Crown of Ash]] and [[The Great Quench]].\n",
+  "html": "\n<h2 id=\"h-summary\">Summary</h2>\n<p>Final arc. Involves the <a href=\"#/Crown of Ash\" class=\"wikilink\" data-target=\"Crown of Ash\">Crown of Ash</a> and <a href=\"#/The Great Quench\" class=\"wikilink\" data-target=\"The Great Quench\">The Great Quench</a>.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Summary",
+    "id": "h-summary"
+   }
+  ],
+  "links": [
+   "Crown of Ash",
+   "The Great Quench"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Summary\n\nFinal arc. Involves the [[Crown of Ash]] and [[The Great Quench]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/arc/crown-of-ash-arc.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\n## Summary\n\nFinal arc. Involves the [[Crown of Ash]] and [[The Great Quench]].\n",
+  "html": "\n<h2 id=\"h-summary\">Summary</h2>\n<p>Final arc. Involves the <a href=\"#/Crown of Ash\" class=\"wikilink\" data-target=\"Crown of Ash\">Crown of Ash</a> and <a href=\"#/The Great Quench\" class=\"wikilink\" data-target=\"The Great Quench\">The Great Quench</a>.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Summary",
+    "id": "h-summary"
+   }
+  ],
+  "links": [
+   "Crown of Ash",
+   "The Great Quench"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Summary\n\nFinal arc. Involves the [[Crown of Ash]] and [[The Great Quench]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/arc/keld-pass-arc.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\n## Summary\n\nWar comes to [[Keld Pass]]; see the [[Siege of Keld Pass]].\n",
+  "html": "\n<h2 id=\"h-summary\">Summary</h2>\n<p>War comes to <a href=\"#/Keld Pass\" class=\"wikilink\" data-target=\"Keld Pass\">Keld Pass</a>; see the <a href=\"#/Siege of Keld Pass\" class=\"wikilink\" data-target=\"Siege of Keld Pass\">Siege of Keld Pass</a>.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Summary",
+    "id": "h-summary"
+   }
+  ],
+  "links": [
+   "Keld Pass",
+   "Siege of Keld Pass"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Summary\n\nWar comes to [[Keld Pass]]; see the [[Siege of Keld Pass]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/arc/keld-pass-arc.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\n## Summary\n\nWar comes to [[Keld Pass]]; see the [[Siege of Keld Pass]].\n",
+  "html": "\n<h2 id=\"h-summary\">Summary</h2>\n<p>War comes to <a href=\"#/Keld Pass\" class=\"wikilink\" data-target=\"Keld Pass\">Keld Pass</a>; see the <a href=\"#/Siege of Keld Pass\" class=\"wikilink\" data-target=\"Siege of Keld Pass\">Siege of Keld Pass</a>.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Summary",
+    "id": "h-summary"
+   }
+  ],
+  "links": [
+   "Keld Pass",
+   "Siege of Keld Pass"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Summary\n\nWar comes to [[Keld Pass]]; see the [[Siege of Keld Pass]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/arc/lantern-trials.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\n## Summary\n\nThe guild trials in [[Lantern Hall]] pit Kael against [[Ilex Thorne]].\n",
+  "html": "\n<h2 id=\"h-summary\">Summary</h2>\n<p>The guild trials in <a href=\"#/Lantern Hall\" class=\"wikilink\" data-target=\"Lantern Hall\">Lantern Hall</a> pit Kael against <a href=\"#/Ilex Thorne\" class=\"wikilink\" data-target=\"Ilex Thorne\">Ilex Thorne</a>.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Summary",
+    "id": "h-summary"
+   }
+  ],
+  "links": [
+   "Lantern Hall",
+   "Ilex Thorne"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Summary\n\nThe guild trials in [[Lantern Hall]] pit Kael against [[Ilex Thorne]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/arc/lantern-trials.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\n## Summary\n\nThe guild trials in [[Lantern Hall]] pit Kael against [[Ilex Thorne]].\n",
+  "html": "\n<h2 id=\"h-summary\">Summary</h2>\n<p>The guild trials in <a href=\"#/Lantern Hall\" class=\"wikilink\" data-target=\"Lantern Hall\">Lantern Hall</a> pit Kael against <a href=\"#/Ilex Thorne\" class=\"wikilink\" data-target=\"Ilex Thorne\">Ilex Thorne</a>.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Summary",
+    "id": "h-summary"
+   }
+  ],
+  "links": [
+   "Lantern Hall",
+   "Ilex Thorne"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Summary\n\nThe guild trials in [[Lantern Hall]] pit Kael against [[Ilex Thorne]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/arc/spark-in-ashmere.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\n## Summary\n\nKael awakens a damaged core and is pulled into the [[Cinder Guild]] {{src: Web Novel ch 1-40}}.\n",
+  "html": "\n<h2 id=\"h-summary\">Summary</h2>\n<p>Kael awakens a damaged core and is pulled into the <a href=\"#/Cinder Guild\" class=\"wikilink\" data-target=\"Cinder Guild\">Cinder Guild</a> <span class=\"cite\" data-source=\"\" title=\"Web Novel ch 1-40\">Web Novel ch 1-40</span>.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Summary",
+    "id": "h-summary"
+   }
+  ],
+  "links": [
+   "Cinder Guild"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Summary\n\nKael awakens a damaged core and is pulled into the [[Cinder Guild]] {{src: Web Novel ch 1-40}}.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/arc/spark-in-ashmere.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\n## Summary\n\nKael awakens a damaged core and is pulled into the [[Cinder Guild]] {{src: Web Novel ch 1-40}}.\n",
+  "html": "\n<h2 id=\"h-summary\">Summary</h2>\n<p>Kael awakens a damaged core and is pulled into the <a href=\"#/Cinder Guild\" class=\"wikilink\" data-target=\"Cinder Guild\">Cinder Guild</a> <span class=\"cite\" data-source=\"\" title=\"Web Novel ch 1-40\">Web Novel ch 1-40</span>.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Summary",
+    "id": "h-summary"
+   }
+  ],
+  "links": [
+   "Cinder Guild"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Summary\n\nKael awakens a damaged core and is pulled into the [[Cinder Guild]] {{src: Web Novel ch 1-40}}.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/arc/the-cold-furnace-arc.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\n## Summary\n\nKael descends into [[The Cold Furnace]] and meets [[Sable]].\n",
+  "html": "\n<h2 id=\"h-summary\">Summary</h2>\n<p>Kael descends into <a href=\"#/The Cold Furnace\" class=\"wikilink\" data-target=\"The Cold Furnace\">The Cold Furnace</a> and meets <a href=\"#/Sable\" class=\"wikilink\" data-target=\"Sable\">Sable</a>.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Summary",
+    "id": "h-summary"
+   }
+  ],
+  "links": [
+   "The Cold Furnace",
+   "Sable"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Summary\n\nKael descends into [[The Cold Furnace]] and meets [[Sable]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/arc/the-cold-furnace-arc.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\n## Summary\n\nKael descends into [[The Cold Furnace]] and meets [[Sable]].\n",
+  "html": "\n<h2 id=\"h-summary\">Summary</h2>\n<p>Kael descends into <a href=\"#/The Cold Furnace\" class=\"wikilink\" data-target=\"The Cold Furnace\">The Cold Furnace</a> and meets <a href=\"#/Sable\" class=\"wikilink\" data-target=\"Sable\">Sable</a>.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Summary",
+    "id": "h-summary"
+   }
+  ],
+  "links": [
+   "The Cold Furnace",
+   "Sable"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Summary\n\nKael descends into [[The Cold Furnace]] and meets [[Sable]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/brannoch-keld.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nCommander of the [[Wardens of Keld Pass]]. Holds the pass with discipline and very little sleep.\n",
+  "html": "\n<p>Commander of the <a href=\"#/Wardens of Keld Pass\" class=\"wikilink\" data-target=\"Wardens of Keld Pass\">Wardens of Keld Pass</a>. Holds the pass with discipline and very little sleep.</p>",
+  "headings": [],
+  "links": [
+   "Wardens of Keld Pass"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nCommander of the [[Wardens of Keld Pass]]. Holds the pass with discipline and very little sleep.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/brannoch-keld.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nCommander of the [[Wardens of Keld Pass]]. Holds the pass with discipline and very little sleep.\n",
+  "html": "\n<p>Commander of the <a href=\"#/Wardens of Keld Pass\" class=\"wikilink\" data-target=\"Wardens of Keld Pass\">Wardens of Keld Pass</a>. Holds the pass with discipline and very little sleep.</p>",
+  "headings": [],
+  "links": [
+   "Wardens of Keld Pass"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nCommander of the [[Wardens of Keld Pass]]. Holds the pass with discipline and very little sleep.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/dovan-reth.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nMaster of the [[Cinder Guild]]. Publicly neutral, privately keeping a tally of every favor owed to him in [[Ashmere]].\n",
+  "html": "\n<p>Master of the <a href=\"#/Cinder Guild\" class=\"wikilink\" data-target=\"Cinder Guild\">Cinder Guild</a>. Publicly neutral, privately keeping a tally of every favor owed to him in <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a>.</p>",
+  "headings": [],
+  "links": [
+   "Cinder Guild",
+   "Ashmere"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nMaster of the [[Cinder Guild]]. Publicly neutral, privately keeping a tally of every favor owed to him in [[Ashmere]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/dovan-reth.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nMaster of the [[Cinder Guild]]. Publicly neutral, privately keeping a tally of every favor owed to him in [[Ashmere]].\n",
+  "html": "\n<p>Master of the <a href=\"#/Cinder Guild\" class=\"wikilink\" data-target=\"Cinder Guild\">Cinder Guild</a>. Publicly neutral, privately keeping a tally of every favor owed to him in <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a>.</p>",
+  "headings": [],
+  "links": [
+   "Cinder Guild",
+   "Ashmere"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nMaster of the [[Cinder Guild]]. Publicly neutral, privately keeping a tally of every favor owed to him in [[Ashmere]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/ilex-thorne.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nHeir of [[House Valdrin]] and Kael's first true rival. Proud, precise, and quietly lonely.\n\n## Relationships\n\nHis mother, [[Lady Corvane]], drives his ambition. Ilex later questions the family's methods during the [[Siege of Keld Pass]].\n\n:::spoiler{src=\"wn\" at=160}\nHe discovers that House Valdrin owes its fortune to the Unlit.\n:::\n",
+  "html": "\n<p>Heir of <a href=\"#/House Valdrin\" class=\"wikilink\" data-target=\"House Valdrin\">House Valdrin</a> and Kael's first true rival. Proud, precise, and quietly lonely.</p>\n<h2 id=\"h-relationships\">Relationships</h2>\n<p>His mother, <a href=\"#/Lady Corvane\" class=\"wikilink\" data-target=\"Lady Corvane\">Lady Corvane</a>, drives his ambition. Ilex later questions the family's methods during the <a href=\"#/Siege of Keld Pass\" class=\"wikilink\" data-target=\"Siege of Keld Pass\">Siege of Keld Pass</a>.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 160 · Click to reveal</p></div>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Relationships",
+    "id": "h-relationships"
+   }
+  ],
+  "links": [
+   "House Valdrin",
+   "Lady Corvane",
+   "Siege of Keld Pass"
+  ],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nHeir of [[House Valdrin]] and Kael's first true rival. Proud, precise, and quietly lonely.\n\n## Relationships\n\nHis mother, [[Lady Corvane]], drives his ambition. Ilex later questions the family's methods during the [[Siege of Keld Pass]].\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/ilex-thorne.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nHeir of [[House Valdrin]] and Kael's first true rival. Proud, precise, and quietly lonely.\n\n## Relationships\n\nHis mother, [[Lady Corvane]], drives his ambition. Ilex later questions the family's methods during the [[Siege of Keld Pass]].\n\n:::spoiler{src=\"wn\" at=160}\nHe discovers that House Valdrin owes its fortune to the Unlit.\n:::\n",
+  "html": "\n<p>Heir of <a href=\"#/House Valdrin\" class=\"wikilink\" data-target=\"House Valdrin\">House Valdrin</a> and Kael's first true rival. Proud, precise, and quietly lonely.</p>\n<h2 id=\"h-relationships\">Relationships</h2>\n<p>His mother, <a href=\"#/Lady Corvane\" class=\"wikilink\" data-target=\"Lady Corvane\">Lady Corvane</a>, drives his ambition. Ilex later questions the family's methods during the <a href=\"#/Siege of Keld Pass\" class=\"wikilink\" data-target=\"Siege of Keld Pass\">Siege of Keld Pass</a>.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 160 · Click to reveal</p></div>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Relationships",
+    "id": "h-relationships"
+   }
+  ],
+  "links": [
+   "House Valdrin",
+   "Lady Corvane",
+   "Siege of Keld Pass"
+  ],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nHeir of [[House Valdrin]] and Kael's first true rival. Proud, precise, and quietly lonely.\n\n## Relationships\n\nHis mother, [[Lady Corvane]], drives his ambition. Ilex later questions the family's methods during the [[Siege of Keld Pass]].\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/joro-wyn.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nCaravan captain who ferries supplies to [[Keld Pass]].\n",
+  "html": "\n<p>Caravan captain who ferries supplies to <a href=\"#/Keld Pass\" class=\"wikilink\" data-target=\"Keld Pass\">Keld Pass</a>.</p>",
+  "headings": [],
+  "links": [
+   "Keld Pass"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nCaravan captain who ferries supplies to [[Keld Pass]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/joro-wyn.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nCaravan captain who ferries supplies to [[Keld Pass]].\n",
+  "html": "\n<p>Caravan captain who ferries supplies to <a href=\"#/Keld Pass\" class=\"wikilink\" data-target=\"Keld Pass\">Keld Pass</a>.</p>",
+  "headings": [],
+  "links": [
+   "Keld Pass"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nCaravan captain who ferries supplies to [[Keld Pass]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/kael-marrow.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nKael Marrow is the protagonist of the series, a debt-ridden forge sweeper in [[Ashmere]] who awakens a damaged core {{src: Web Novel ch 1}}.\n\n## Appearance\n\nLean, soot-stained, with a pale scar across the left palm where his first spark failed.\n\n## History\n\nKael is taken in by [[Orrin Vale]] after the [[Night of Cold Fires]] and enrolled in the [[Cinder Guild]]'s trials. His rise through the [[Tempering]] realms drives the first three arcs.\n\n:::spoiler{src=\"wn\" at=120}\nChapter 120 reveals that his core is a splinter of the Cold Furnace, which is why every [[Ember Ledger]] reading of him is unstable.\n:::\n\n## Continuity differences\n\n::::diff\n:::continuity{ids=\"wn\"}\nIn the web novel Kael reaches [[Cinder]] realm by chapter 100 {{src: Web Novel ch 100}}.\n:::\n:::continuity{ids=\"adapt\"}\nIn the adaptation Kael is still only [[Ember]] realm at the end of the trials {{src: Adaptation ep 11}}.\n:::\n::::\n\n## Trivia\n\n{{claim: inferred}}His surname hints at the Marrow Blade's origin.{{/claim}}\n",
+  "html": "\n<p>Kael Marrow is the protagonist of the series, a debt-ridden forge sweeper in <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a> who awakens a damaged core <span class=\"cite\" data-source=\"\" title=\"Web Novel ch 1\">Web Novel ch 1</span>.</p>\n<h2 id=\"h-appearance\">Appearance</h2>\n<p>Lean, soot-stained, with a pale scar across the left palm where his first spark failed.</p>\n<h2 id=\"h-history\">History</h2>\n<p>Kael is taken in by <a href=\"#/Orrin Vale\" class=\"wikilink\" data-target=\"Orrin Vale\">Orrin Vale</a> after the <a href=\"#/Night of Cold Fires\" class=\"wikilink\" data-target=\"Night of Cold Fires\">Night of Cold Fires</a> and enrolled in the <a href=\"#/Cinder Guild\" class=\"wikilink\" data-target=\"Cinder Guild\">Cinder Guild</a>'s trials. His rise through the <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a> realms drives the first three arcs.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 120 · Click to reveal</p></div>\n<h2 id=\"h-continuity-differences\">Continuity differences</h2>\n<div class=\"diff\"><div class=\"continuity\" data-ids=\"wn\"><p>In the web novel Kael reaches <a href=\"#/Cinder\" class=\"wikilink\" data-target=\"Cinder\">Cinder</a> realm by chapter 100 <span class=\"cite\" data-source=\"\" title=\"Web Novel ch 100\">Web Novel ch 100</span>.</p></div><div class=\"continuity\" data-ids=\"adapt\"><p>In the adaptation Kael is still only <a href=\"#/Ember\" class=\"wikilink\" data-target=\"Ember\">Ember</a> realm at the end of the trials <span class=\"cite\" data-source=\"\" title=\"Adaptation ep 11\">Adaptation ep 11</span>.</p></div></div>\n<h2 id=\"h-trivia\">Trivia</h2>\n<p><mark class=\"claim claim-inferred\" data-claim=\"inferred\" title=\"inferred\">His surname hints at the Marrow Blade's origin.</mark></p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Appearance",
+    "id": "h-appearance"
+   },
+   {
+    "depth": 2,
+    "text": "History",
+    "id": "h-history"
+   },
+   {
+    "depth": 2,
+    "text": "Continuity differences",
+    "id": "h-continuity-differences"
+   },
+   {
+    "depth": 2,
+    "text": "Trivia",
+    "id": "h-trivia"
+   }
+  ],
+  "links": [
+   "Ashmere",
+   "Orrin Vale",
+   "Night of Cold Fires",
+   "Cinder Guild",
+   "Tempering",
+   "Cinder",
+   "Ember"
+  ],
+  "claims": [
+   {
+    "kind": "inferred",
+    "text": "His surname hints at the Marrow Blade's origin.",
+    "cited": false
+   }
+  ],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nKael Marrow is the protagonist of the series, a debt-ridden forge sweeper in [[Ashmere]] who awakens a damaged core {{src: Web Novel ch 1}}.\n\n## Appearance\n\nLean, soot-stained, with a pale scar across the left palm where his first spark failed.\n\n## History\n\nKael is taken in by [[Orrin Vale]] after the [[Night of Cold Fires]] and enrolled in the [[Cinder Guild]]'s trials. His rise through the [[Tempering]] realms drives the first three arcs.\n\n\n\n## Continuity differences\n\n::::diff\n:::continuity{ids=\"wn\"}\nIn the web novel Kael reaches [[Cinder]] realm by chapter 100 {{src: Web Novel ch 100}}.\n:::\n:::continuity{ids=\"adapt\"}\nIn the adaptation Kael is still only [[Ember]] realm at the end of the trials {{src: Adaptation ep 11}}.\n:::\n::::\n\n## Trivia\n\n{{claim: inferred}}His surname hints at the Marrow Blade's origin.{{/claim}}\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/kael-marrow.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nKael Marrow is the protagonist of the series, a debt-ridden forge sweeper in [[Ashmere]] who awakens a damaged core {{src: Web Novel ch 1}}.\n\n## Appearance\n\nLean, soot-stained, with a pale scar across the left palm where his first spark failed.\n\n## History\n\nKael is taken in by [[Orrin Vale]] after the [[Night of Cold Fires]] and enrolled in the [[Cinder Guild]]'s trials. His rise through the [[Tempering]] realms drives the first three arcs.\n\n:::spoiler{src=\"wn\" at=120}\nChapter 120 reveals that his core is a splinter of the Cold Furnace, which is why every [[Ember Ledger]] reading of him is unstable.\n:::\n\n## Continuity differences\n\n::::diff\n:::continuity{ids=\"wn\"}\nIn the web novel Kael reaches [[Cinder]] realm by chapter 100 {{src: Web Novel ch 100}}.\n:::\n:::continuity{ids=\"adapt\"}\nIn the adaptation Kael is still only [[Ember]] realm at the end of the trials {{src: Adaptation ep 11}}.\n:::\n::::\n\n## Trivia\n\n{{claim: inferred}}His surname hints at the Marrow Blade's origin.{{/claim}}\n",
+  "html": "\n<p>Kael Marrow is the protagonist of the series, a debt-ridden forge sweeper in <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a> who awakens a damaged core <span class=\"cite\" data-source=\"\" title=\"Web Novel ch 1\">Web Novel ch 1</span>.</p>\n<h2 id=\"h-appearance\">Appearance</h2>\n<p>Lean, soot-stained, with a pale scar across the left palm where his first spark failed.</p>\n<h2 id=\"h-history\">History</h2>\n<p>Kael is taken in by <a href=\"#/Orrin Vale\" class=\"wikilink\" data-target=\"Orrin Vale\">Orrin Vale</a> after the <a href=\"#/Night of Cold Fires\" class=\"wikilink\" data-target=\"Night of Cold Fires\">Night of Cold Fires</a> and enrolled in the <a href=\"#/Cinder Guild\" class=\"wikilink\" data-target=\"Cinder Guild\">Cinder Guild</a>'s trials. His rise through the <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a> realms drives the first three arcs.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 120 · Click to reveal</p></div>\n<h2 id=\"h-continuity-differences\">Continuity differences</h2>\n<div class=\"diff\"><div class=\"continuity\" data-ids=\"wn\"><p>In the web novel Kael reaches <a href=\"#/Cinder\" class=\"wikilink\" data-target=\"Cinder\">Cinder</a> realm by chapter 100 <span class=\"cite\" data-source=\"\" title=\"Web Novel ch 100\">Web Novel ch 100</span>.</p></div></div>\n<h2 id=\"h-trivia\">Trivia</h2>\n<p><mark class=\"claim claim-inferred\" data-claim=\"inferred\" title=\"inferred\">His surname hints at the Marrow Blade's origin.</mark></p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Appearance",
+    "id": "h-appearance"
+   },
+   {
+    "depth": 2,
+    "text": "History",
+    "id": "h-history"
+   },
+   {
+    "depth": 2,
+    "text": "Continuity differences",
+    "id": "h-continuity-differences"
+   },
+   {
+    "depth": 2,
+    "text": "Trivia",
+    "id": "h-trivia"
+   }
+  ],
+  "links": [
+   "Ashmere",
+   "Orrin Vale",
+   "Night of Cold Fires",
+   "Cinder Guild",
+   "Tempering",
+   "Cinder"
+  ],
+  "claims": [
+   {
+    "kind": "inferred",
+    "text": "His surname hints at the Marrow Blade's origin.",
+    "cited": false
+   }
+  ],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nKael Marrow is the protagonist of the series, a debt-ridden forge sweeper in [[Ashmere]] who awakens a damaged core {{src: Web Novel ch 1}}.\n\n## Appearance\n\nLean, soot-stained, with a pale scar across the left palm where his first spark failed.\n\n## History\n\nKael is taken in by [[Orrin Vale]] after the [[Night of Cold Fires]] and enrolled in the [[Cinder Guild]]'s trials. His rise through the [[Tempering]] realms drives the first three arcs.\n\n\n\n## Continuity differences\n\n::::diff\n:::continuity{ids=\"wn\"}\nIn the web novel Kael reaches [[Cinder]] realm by chapter 100 {{src: Web Novel ch 100}}.\n:::\n\n::::\n\n## Trivia\n\n{{claim: inferred}}His surname hints at the Marrow Blade's origin.{{/claim}}\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/lady-corvane.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nMatriarch of [[House Valdrin]]; patron of the [[Vale Estate]] hunt.\n\n:::spoiler{src=\"wn\" at=190}\nThe Unlit are led by Corvane herself.\n:::\n",
+  "html": "\n<p>Matriarch of <a href=\"#/House Valdrin\" class=\"wikilink\" data-target=\"House Valdrin\">House Valdrin</a>; patron of the <a href=\"#/Vale Estate\" class=\"wikilink\" data-target=\"Vale Estate\">Vale Estate</a> hunt.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 190 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [
+   "House Valdrin",
+   "Vale Estate"
+  ],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nMatriarch of [[House Valdrin]]; patron of the [[Vale Estate]] hunt.\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/lady-corvane.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nMatriarch of [[House Valdrin]]; patron of the [[Vale Estate]] hunt.\n\n:::spoiler{src=\"wn\" at=190}\nThe Unlit are led by Corvane herself.\n:::\n",
+  "html": "\n<p>Matriarch of <a href=\"#/House Valdrin\" class=\"wikilink\" data-target=\"House Valdrin\">House Valdrin</a>; patron of the <a href=\"#/Vale Estate\" class=\"wikilink\" data-target=\"Vale Estate\">Vale Estate</a> hunt.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 190 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [
+   "House Valdrin",
+   "Vale Estate"
+  ],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nMatriarch of [[House Valdrin]]; patron of the [[Vale Estate]] hunt.\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/mira-ashgrove.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nMira is Kael's constant companion and the first person he trusts.\n\n::::diff\n:::continuity{ids=\"wn\"}\nIn the web novel she is introduced as Kael's younger sister {{src: Web Novel ch 2}}.\n:::\n:::continuity{ids=\"adapt\"}\nIn the adaptation she is a childhood friend from the same alley {{src: Adaptation ep 1}}.\n:::\n::::\n\n:::spoiler{src=\"wn\" at=180}\nIn the web novel, Mira is Kael’s sister by blood in the web novel.\n:::\n",
+  "html": "\n<p>Mira is Kael's constant companion and the first person he trusts.</p>\n<div class=\"diff\"><div class=\"continuity\" data-ids=\"wn\"><p>In the web novel she is introduced as Kael's younger sister <span class=\"cite\" data-source=\"\" title=\"Web Novel ch 2\">Web Novel ch 2</span>.</p></div><div class=\"continuity\" data-ids=\"adapt\"><p>In the adaptation she is a childhood friend from the same alley <span class=\"cite\" data-source=\"\" title=\"Adaptation ep 1\">Adaptation ep 1</span>.</p></div></div>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 180 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nMira is Kael's constant companion and the first person he trusts.\n\n::::diff\n:::continuity{ids=\"wn\"}\nIn the web novel she is introduced as Kael's younger sister {{src: Web Novel ch 2}}.\n:::\n:::continuity{ids=\"adapt\"}\nIn the adaptation she is a childhood friend from the same alley {{src: Adaptation ep 1}}.\n:::\n::::\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/mira-ashgrove.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nMira is Kael's constant companion and the first person he trusts.\n\n::::diff\n:::continuity{ids=\"wn\"}\nIn the web novel she is introduced as Kael's younger sister {{src: Web Novel ch 2}}.\n:::\n:::continuity{ids=\"adapt\"}\nIn the adaptation she is a childhood friend from the same alley {{src: Adaptation ep 1}}.\n:::\n::::\n\n:::spoiler{src=\"wn\" at=180}\nIn the web novel, Mira is Kael’s sister by blood in the web novel.\n:::\n",
+  "html": "\n<p>Mira is Kael's constant companion and the first person he trusts.</p>\n<div class=\"diff\"><div class=\"continuity\" data-ids=\"wn\"><p>In the web novel she is introduced as Kael's younger sister <span class=\"cite\" data-source=\"\" title=\"Web Novel ch 2\">Web Novel ch 2</span>.</p></div></div>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 180 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nMira is Kael's constant companion and the first person he trusts.\n\n::::diff\n:::continuity{ids=\"wn\"}\nIn the web novel she is introduced as Kael's younger sister {{src: Web Novel ch 2}}.\n:::\n\n::::\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/old-haskel.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nCrotchety keeper of [[The Sunken Forge]].\n\n:::spoiler{src=\"wn\" at=175}\nOld Haskel swore the first Pyre Oath.\n:::\n",
+  "html": "\n<p>Crotchety keeper of <a href=\"#/The Sunken Forge\" class=\"wikilink\" data-target=\"The Sunken Forge\">The Sunken Forge</a>.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 175 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [
+   "The Sunken Forge"
+  ],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nCrotchety keeper of [[The Sunken Forge]].\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/old-haskel.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nCrotchety keeper of [[The Sunken Forge]].\n\n:::spoiler{src=\"wn\" at=175}\nOld Haskel swore the first Pyre Oath.\n:::\n",
+  "html": "\n<p>Crotchety keeper of <a href=\"#/The Sunken Forge\" class=\"wikilink\" data-target=\"The Sunken Forge\">The Sunken Forge</a>.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 175 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [
+   "The Sunken Forge"
+  ],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nCrotchety keeper of [[The Sunken Forge]].\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/orrin-vale.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA scarred veteran who becomes Kael's teacher. Gruff, patient, and fond of terrible tea.\n\n## History\n\nOrrin trains Kael through the [[Lantern Trials]] and later takes command of the line at [[Keld Pass]].\n\n::::continuity{ids=\"wn\"}\n:::spoiler{src=\"wn\" at=140}\nIn the web novel, Orrin Vale falls at the Siege of Keld Pass.\n:::\n::::\n\n:::continuity{ids=\"adapt\"}\nIn the adaptation Orrin survives the siege and retires to [[Ashmere]] {{src: Adaptation ep 16}}.\n:::\n",
+  "html": "\n<p>A scarred veteran who becomes Kael's teacher. Gruff, patient, and fond of terrible tea.</p>\n<h2 id=\"h-history\">History</h2>\n<p>Orrin trains Kael through the <a href=\"#/Lantern Trials\" class=\"wikilink\" data-target=\"Lantern Trials\">Lantern Trials</a> and later takes command of the line at <a href=\"#/Keld Pass\" class=\"wikilink\" data-target=\"Keld Pass\">Keld Pass</a>.</p>\n<div class=\"continuity\" data-ids=\"wn\"><div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 140 · Click to reveal</p></div></div>\n<div class=\"continuity\" data-ids=\"adapt\"><p>In the adaptation Orrin survives the siege and retires to <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a> <span class=\"cite\" data-source=\"\" title=\"Adaptation ep 16\">Adaptation ep 16</span>.</p></div>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "History",
+    "id": "h-history"
+   }
+  ],
+  "links": [
+   "Lantern Trials",
+   "Keld Pass",
+   "Ashmere"
+  ],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nA scarred veteran who becomes Kael's teacher. Gruff, patient, and fond of terrible tea.\n\n## History\n\nOrrin trains Kael through the [[Lantern Trials]] and later takes command of the line at [[Keld Pass]].\n\n::::continuity{ids=\"wn\"}\n\n::::\n\n:::continuity{ids=\"adapt\"}\nIn the adaptation Orrin survives the siege and retires to [[Ashmere]] {{src: Adaptation ep 16}}.\n:::\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/orrin-vale.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA scarred veteran who becomes Kael's teacher. Gruff, patient, and fond of terrible tea.\n\n## History\n\nOrrin trains Kael through the [[Lantern Trials]] and later takes command of the line at [[Keld Pass]].\n\n::::continuity{ids=\"wn\"}\n:::spoiler{src=\"wn\" at=140}\nIn the web novel, Orrin Vale falls at the Siege of Keld Pass.\n:::\n::::\n\n:::continuity{ids=\"adapt\"}\nIn the adaptation Orrin survives the siege and retires to [[Ashmere]] {{src: Adaptation ep 16}}.\n:::\n",
+  "html": "\n<p>A scarred veteran who becomes Kael's teacher. Gruff, patient, and fond of terrible tea.</p>\n<h2 id=\"h-history\">History</h2>\n<p>Orrin trains Kael through the <a href=\"#/Lantern Trials\" class=\"wikilink\" data-target=\"Lantern Trials\">Lantern Trials</a> and later takes command of the line at <a href=\"#/Keld Pass\" class=\"wikilink\" data-target=\"Keld Pass\">Keld Pass</a>.</p>\n<div class=\"continuity\" data-ids=\"wn\"><div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 140 · Click to reveal</p></div></div>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "History",
+    "id": "h-history"
+   }
+  ],
+  "links": [
+   "Lantern Trials",
+   "Keld Pass"
+  ],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nA scarred veteran who becomes Kael's teacher. Gruff, patient, and fond of terrible tea.\n\n## History\n\nOrrin trains Kael through the [[Lantern Trials]] and later takes command of the line at [[Keld Pass]].\n\n::::continuity{ids=\"wn\"}\n\n::::\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/pell-anwick.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nStreet informant in [[Ashmere]]. Knows a rumor about the [[Third Lantern]].\n",
+  "html": "\n<p>Street informant in <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a>. Knows a rumor about the <a href=\"#/Third Lantern\" class=\"wikilink\" data-target=\"Third Lantern\">Third Lantern</a>.</p>",
+  "headings": [],
+  "links": [
+   "Ashmere",
+   "Third Lantern"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nStreet informant in [[Ashmere]]. Knows a rumor about the [[Third Lantern]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/pell-anwick.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nStreet informant in [[Ashmere]]. Knows a rumor about the [[Third Lantern]].\n",
+  "html": "\n<p>Street informant in <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a>. Knows a rumor about the <a href=\"#/Third Lantern\" class=\"wikilink\" data-target=\"Third Lantern\">Third Lantern</a>.</p>",
+  "headings": [],
+  "links": [
+   "Ashmere",
+   "Third Lantern"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nStreet informant in [[Ashmere]]. Knows a rumor about the [[Third Lantern]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/sable.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA masked figure who stalks the borders of [[Ashmere]], leaving cold fires behind.\n\n:::spoiler{src=\"wn\" at=210}\nSable is the part of Kael that the Quench cut away.\n:::\n\n{{claim: theory}}Sable may be the missing half of Kael's core.{{/claim}} See [[Is Sable Kael's other half?]].\n",
+  "html": "\n<p>A masked figure who stalks the borders of <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a>, leaving cold fires behind.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 210 · Click to reveal</p></div>\n<p><mark class=\"claim claim-theory\" data-claim=\"theory\" title=\"theory\">Sable may be the missing half of Kael's core.</mark> See <a href=\"#/Is Sable Kael&#x27;s other half?\" class=\"wikilink\" data-target=\"Is Sable Kael&#x27;s other half?\">Is Sable Kael's other half?</a>.</p>",
+  "headings": [],
+  "links": [
+   "Ashmere",
+   "Is Sable Kael's other half?"
+  ],
+  "claims": [
+   {
+    "kind": "theory",
+    "text": "Sable may be the missing half of Kael's core.",
+    "cited": false
+   }
+  ],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nA masked figure who stalks the borders of [[Ashmere]], leaving cold fires behind.\n\n\n\n{{claim: theory}}Sable may be the missing half of Kael's core.{{/claim}} See [[Is Sable Kael's other half?]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/sable.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA masked figure who stalks the borders of [[Ashmere]], leaving cold fires behind.\n\n:::spoiler{src=\"wn\" at=210}\nSable is the part of Kael that the Quench cut away.\n:::\n\n{{claim: theory}}Sable may be the missing half of Kael's core.{{/claim}} See [[Is Sable Kael's other half?]].\n",
+  "html": "\n<p>A masked figure who stalks the borders of <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a>, leaving cold fires behind.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 210 · Click to reveal</p></div>\n<p><mark class=\"claim claim-theory\" data-claim=\"theory\" title=\"theory\">Sable may be the missing half of Kael's core.</mark> See <a href=\"#/Is Sable Kael&#x27;s other half?\" class=\"wikilink\" data-target=\"Is Sable Kael&#x27;s other half?\">Is Sable Kael's other half?</a>.</p>",
+  "headings": [],
+  "links": [
+   "Ashmere",
+   "Is Sable Kael's other half?"
+  ],
+  "claims": [
+   {
+    "kind": "theory",
+    "text": "Sable may be the missing half of Kael's core.",
+    "cited": false
+   }
+  ],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nA masked figure who stalks the borders of [[Ashmere]], leaving cold fires behind.\n\n\n\n{{claim: theory}}Sable may be the missing half of Kael's core.{{/claim}} See [[Is Sable Kael's other half?]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/tamsin-quill.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nArchivist of the [[Cinder Guild]] and keeper of the [[Ember Ledger]]. Dry-witted and perpetually behind on paperwork.\n\n## History\n\nTamsin audits Kael's trial scores in the [[Lantern Trials]] arc {{src: Web Novel ch 52}}.\n",
+  "html": "\n<p>Archivist of the <a href=\"#/Cinder Guild\" class=\"wikilink\" data-target=\"Cinder Guild\">Cinder Guild</a> and keeper of the <a href=\"#/Ember Ledger\" class=\"wikilink\" data-target=\"Ember Ledger\">Ember Ledger</a>. Dry-witted and perpetually behind on paperwork.</p>\n<h2 id=\"h-history\">History</h2>\n<p>Tamsin audits Kael's trial scores in the <a href=\"#/Lantern Trials\" class=\"wikilink\" data-target=\"Lantern Trials\">Lantern Trials</a> arc <span class=\"cite\" data-source=\"\" title=\"Web Novel ch 52\">Web Novel ch 52</span>.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "History",
+    "id": "h-history"
+   }
+  ],
+  "links": [
+   "Cinder Guild",
+   "Ember Ledger",
+   "Lantern Trials"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nArchivist of the [[Cinder Guild]] and keeper of the [[Ember Ledger]]. Dry-witted and perpetually behind on paperwork.\n\n## History\n\nTamsin audits Kael's trial scores in the [[Lantern Trials]] arc {{src: Web Novel ch 52}}.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/tamsin-quill.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nArchivist of the [[Cinder Guild]] and keeper of the [[Ember Ledger]]. Dry-witted and perpetually behind on paperwork.\n\n## History\n\nTamsin audits Kael's trial scores in the [[Lantern Trials]] arc {{src: Web Novel ch 52}}.\n",
+  "html": "\n<p>Archivist of the <a href=\"#/Cinder Guild\" class=\"wikilink\" data-target=\"Cinder Guild\">Cinder Guild</a> and keeper of the <a href=\"#/Ember Ledger\" class=\"wikilink\" data-target=\"Ember Ledger\">Ember Ledger</a>. Dry-witted and perpetually behind on paperwork.</p>\n<h2 id=\"h-history\">History</h2>\n<p>Tamsin audits Kael's trial scores in the <a href=\"#/Lantern Trials\" class=\"wikilink\" data-target=\"Lantern Trials\">Lantern Trials</a> arc <span class=\"cite\" data-source=\"\" title=\"Web Novel ch 52\">Web Novel ch 52</span>.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "History",
+    "id": "h-history"
+   }
+  ],
+  "links": [
+   "Cinder Guild",
+   "Ember Ledger",
+   "Lantern Trials"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nArchivist of the [[Cinder Guild]] and keeper of the [[Ember Ledger]]. Dry-witted and perpetually behind on paperwork.\n\n## History\n\nTamsin audits Kael's trial scores in the [[Lantern Trials]] arc {{src: Web Novel ch 52}}.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/yesenna-fray.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA healer of the [[Order of the Pale Lantern]]. This page needs a history and sources.\n",
+  "html": "\n<p>A healer of the <a href=\"#/Order of the Pale Lantern\" class=\"wikilink\" data-target=\"Order of the Pale Lantern\">Order of the Pale Lantern</a>. This page needs a history and sources.</p>",
+  "headings": [],
+  "links": [
+   "Order of the Pale Lantern"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA healer of the [[Order of the Pale Lantern]]. This page needs a history and sources.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/character/yesenna-fray.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA healer of the [[Order of the Pale Lantern]]. This page needs a history and sources.\n",
+  "html": "\n<p>A healer of the <a href=\"#/Order of the Pale Lantern\" class=\"wikilink\" data-target=\"Order of the Pale Lantern\">Order of the Pale Lantern</a>. This page needs a history and sources.</p>",
+  "headings": [],
+  "links": [
+   "Order of the Pale Lantern"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA healer of the [[Order of the Pale Lantern]]. This page needs a history and sources.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/concept/cinder.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "Third realm of [[Tempering]].\n",
+  "html": "<p>Third realm of <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a>.</p>",
+  "headings": [],
+  "links": [
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "Third realm of [[Tempering]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/concept/cinder.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "Third realm of [[Tempering]].\n",
+  "html": "<p>Third realm of <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a>.</p>",
+  "headings": [],
+  "links": [
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "Third realm of [[Tempering]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/concept/cores.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA core is the seat of an adept's power. See [[Tempering]].\n",
+  "html": "\n<p>A core is the seat of an adept's power. See <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a>.</p>",
+  "headings": [],
+  "links": [
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA core is the seat of an adept's power. See [[Tempering]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/concept/cores.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA core is the seat of an adept's power. See [[Tempering]].\n",
+  "html": "\n<p>A core is the seat of an adept's power. See <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a>.</p>",
+  "headings": [],
+  "links": [
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA core is the seat of an adept's power. See [[Tempering]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/concept/ember.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "Second realm of [[Tempering]].\n",
+  "html": "<p>Second realm of <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a>.</p>",
+  "headings": [],
+  "links": [
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "Second realm of [[Tempering]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/concept/ember.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "Second realm of [[Tempering]].\n",
+  "html": "<p>Second realm of <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a>.</p>",
+  "headings": [],
+  "links": [
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "Second realm of [[Tempering]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/concept/spark.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "First realm of [[Tempering]].\n",
+  "html": "<p>First realm of <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a>.</p>",
+  "headings": [],
+  "links": [
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "First realm of [[Tempering]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/concept/spark.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "First realm of [[Tempering]].\n",
+  "html": "<p>First realm of <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a>.</p>",
+  "headings": [],
+  "links": [
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "First realm of [[Tempering]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/concept/tempering.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\n{{toc}}\n\n## Explanation\n\nAdepts strengthen the [[Cores|core]] in their chest through seven realms: [[Spark]], [[Ember]], [[Cinder]], Flame, Blaze, Pyre and Zenith.\n\n## Rules\n\n1. Each realm needs a fresh trial.\n2. The [[Ember Ledger]] records the result.\n3. Skipping a realm is possible but dangerous.\n\n## Loopholes\n\n{{claim: theory}}The Pyre Oath may bypass the third rule.{{/claim}}\n\n:::spoiler{src=\"wn\" at=260}\nZenith is reachable only by surrendering the Ledger.\n:::\n",
+  "html": "\n<nav class=\"toc\"><ol><li class=\"d2\"><a href=\"#h-explanation\">Explanation</a></li><li class=\"d2\"><a href=\"#h-rules\">Rules</a></li><li class=\"d2\"><a href=\"#h-loopholes\">Loopholes</a></li></ol></nav>\n<h2 id=\"h-explanation\">Explanation</h2>\n<p>Adepts strengthen the <a href=\"#/Cores\" class=\"wikilink\" data-target=\"Cores\">core</a> in their chest through seven realms: <a href=\"#/Spark\" class=\"wikilink\" data-target=\"Spark\">Spark</a>, <a href=\"#/Ember\" class=\"wikilink\" data-target=\"Ember\">Ember</a>, <a href=\"#/Cinder\" class=\"wikilink\" data-target=\"Cinder\">Cinder</a>, Flame, Blaze, Pyre and Zenith.</p>\n<h2 id=\"h-rules\">Rules</h2>\n<ol>\n<li>Each realm needs a fresh trial.</li>\n<li>The <a href=\"#/Ember Ledger\" class=\"wikilink\" data-target=\"Ember Ledger\">Ember Ledger</a> records the result.</li>\n<li>Skipping a realm is possible but dangerous.</li>\n</ol>\n<h2 id=\"h-loopholes\">Loopholes</h2>\n<p><mark class=\"claim claim-theory\" data-claim=\"theory\" title=\"theory\">The Pyre Oath may bypass the third rule.</mark></p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 260 · Click to reveal</p></div>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Explanation",
+    "id": "h-explanation"
+   },
+   {
+    "depth": 2,
+    "text": "Rules",
+    "id": "h-rules"
+   },
+   {
+    "depth": 2,
+    "text": "Loopholes",
+    "id": "h-loopholes"
+   }
+  ],
+  "links": [
+   "Cores",
+   "Spark",
+   "Ember",
+   "Cinder",
+   "Ember Ledger"
+  ],
+  "claims": [
+   {
+    "kind": "theory",
+    "text": "The Pyre Oath may bypass the third rule.",
+    "cited": false
+   }
+  ],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\n{{toc}}\n\n## Explanation\n\nAdepts strengthen the [[Cores|core]] in their chest through seven realms: [[Spark]], [[Ember]], [[Cinder]], Flame, Blaze, Pyre and Zenith.\n\n## Rules\n\n1. Each realm needs a fresh trial.\n2. The [[Ember Ledger]] records the result.\n3. Skipping a realm is possible but dangerous.\n\n## Loopholes\n\n{{claim: theory}}The Pyre Oath may bypass the third rule.{{/claim}}\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/concept/tempering.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\n{{toc}}\n\n## Explanation\n\nAdepts strengthen the [[Cores|core]] in their chest through seven realms: [[Spark]], [[Ember]], [[Cinder]], Flame, Blaze, Pyre and Zenith.\n\n## Rules\n\n1. Each realm needs a fresh trial.\n2. The [[Ember Ledger]] records the result.\n3. Skipping a realm is possible but dangerous.\n\n## Loopholes\n\n{{claim: theory}}The Pyre Oath may bypass the third rule.{{/claim}}\n\n:::spoiler{src=\"wn\" at=260}\nZenith is reachable only by surrendering the Ledger.\n:::\n",
+  "html": "\n<nav class=\"toc\"><ol><li class=\"d2\"><a href=\"#h-explanation\">Explanation</a></li><li class=\"d2\"><a href=\"#h-rules\">Rules</a></li><li class=\"d2\"><a href=\"#h-loopholes\">Loopholes</a></li></ol></nav>\n<h2 id=\"h-explanation\">Explanation</h2>\n<p>Adepts strengthen the <a href=\"#/Cores\" class=\"wikilink\" data-target=\"Cores\">core</a> in their chest through seven realms: <a href=\"#/Spark\" class=\"wikilink\" data-target=\"Spark\">Spark</a>, <a href=\"#/Ember\" class=\"wikilink\" data-target=\"Ember\">Ember</a>, <a href=\"#/Cinder\" class=\"wikilink\" data-target=\"Cinder\">Cinder</a>, Flame, Blaze, Pyre and Zenith.</p>\n<h2 id=\"h-rules\">Rules</h2>\n<ol>\n<li>Each realm needs a fresh trial.</li>\n<li>The <a href=\"#/Ember Ledger\" class=\"wikilink\" data-target=\"Ember Ledger\">Ember Ledger</a> records the result.</li>\n<li>Skipping a realm is possible but dangerous.</li>\n</ol>\n<h2 id=\"h-loopholes\">Loopholes</h2>\n<p><mark class=\"claim claim-theory\" data-claim=\"theory\" title=\"theory\">The Pyre Oath may bypass the third rule.</mark></p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 260 · Click to reveal</p></div>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Explanation",
+    "id": "h-explanation"
+   },
+   {
+    "depth": 2,
+    "text": "Rules",
+    "id": "h-rules"
+   },
+   {
+    "depth": 2,
+    "text": "Loopholes",
+    "id": "h-loopholes"
+   }
+  ],
+  "links": [
+   "Cores",
+   "Spark",
+   "Ember",
+   "Cinder",
+   "Ember Ledger"
+  ],
+  "claims": [
+   {
+    "kind": "theory",
+    "text": "The Pyre Oath may bypass the third rule.",
+    "cited": false
+   }
+  ],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\n{{toc}}\n\n## Explanation\n\nAdepts strengthen the [[Cores|core]] in their chest through seven realms: [[Spark]], [[Ember]], [[Cinder]], Flame, Blaze, Pyre and Zenith.\n\n## Rules\n\n1. Each realm needs a fresh trial.\n2. The [[Ember Ledger]] records the result.\n3. Skipping a realm is possible but dangerous.\n\n## Loopholes\n\n{{claim: theory}}The Pyre Oath may bypass the third rule.{{/claim}}\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/concept/the-ledger-system.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA status interface visible only to those registered in the [[Ember Ledger]].\n\n:::continuity{ids=\"adapt\"}\nThe adaptation renders the interface as glowing glyphs rather than text {{src: Adaptation ep 3}}.\n:::\n",
+  "html": "\n<p>A status interface visible only to those registered in the <a href=\"#/Ember Ledger\" class=\"wikilink\" data-target=\"Ember Ledger\">Ember Ledger</a>.</p>\n<div class=\"continuity\" data-ids=\"adapt\"><p>The adaptation renders the interface as glowing glyphs rather than text <span class=\"cite\" data-source=\"\" title=\"Adaptation ep 3\">Adaptation ep 3</span>.</p></div>",
+  "headings": [],
+  "links": [
+   "Ember Ledger"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA status interface visible only to those registered in the [[Ember Ledger]].\n\n:::continuity{ids=\"adapt\"}\nThe adaptation renders the interface as glowing glyphs rather than text {{src: Adaptation ep 3}}.\n:::\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/concept/the-ledger-system.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA status interface visible only to those registered in the [[Ember Ledger]].\n\n:::continuity{ids=\"adapt\"}\nThe adaptation renders the interface as glowing glyphs rather than text {{src: Adaptation ep 3}}.\n:::\n",
+  "html": "\n<p>A status interface visible only to those registered in the <a href=\"#/Ember Ledger\" class=\"wikilink\" data-target=\"Ember Ledger\">Ember Ledger</a>.</p>",
+  "headings": [],
+  "links": [
+   "Ember Ledger"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA status interface visible only to those registered in the [[Ember Ledger]].\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/event/night-of-cold-fires.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nThe disaster that left half of [[Ashmere]] burning with colorless flames and orphaned Kael.\n",
+  "html": "\n<p>The disaster that left half of <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a> burning with colorless flames and orphaned Kael.</p>",
+  "headings": [],
+  "links": [
+   "Ashmere"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nThe disaster that left half of [[Ashmere]] burning with colorless flames and orphaned Kael.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/event/night-of-cold-fires.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nThe disaster that left half of [[Ashmere]] burning with colorless flames and orphaned Kael.\n",
+  "html": "\n<p>The disaster that left half of <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a> burning with colorless flames and orphaned Kael.</p>",
+  "headings": [],
+  "links": [
+   "Ashmere"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nThe disaster that left half of [[Ashmere]] burning with colorless flames and orphaned Kael.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/event/siege-of-keld-pass.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nThe three-week siege that ends the third arc.\n\n::::continuity{ids=\"wn\"}\n:::spoiler{src=\"wn\" at=140}\nOrrin Vale falls at the Siege of Keld Pass.\n:::\n::::\n",
+  "html": "\n<p>The three-week siege that ends the third arc.</p>\n<div class=\"continuity\" data-ids=\"wn\"><div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 140 · Click to reveal</p></div></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nThe three-week siege that ends the third arc.\n\n::::continuity{ids=\"wn\"}\n\n::::\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/event/siege-of-keld-pass.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nThe three-week siege that ends the third arc.\n\n::::continuity{ids=\"wn\"}\n:::spoiler{src=\"wn\" at=140}\nOrrin Vale falls at the Siege of Keld Pass.\n:::\n::::\n",
+  "html": "\n<p>The three-week siege that ends the third arc.</p>\n<div class=\"continuity\" data-ids=\"wn\"><div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 140 · Click to reveal</p></div></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nThe three-week siege that ends the third arc.\n\n::::continuity{ids=\"wn\"}\n\n::::\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/event/the-great-quench.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nThe finale event.\n\n:::spoiler{src=\"wn\" at=285}\nThe Great Quench was staged by the Ember Ledger.\n:::\n",
+  "html": "\n<p>The finale event.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 285 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nThe finale event.\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/event/the-great-quench.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nThe finale event.\n\n:::spoiler{src=\"wn\" at=285}\nThe Great Quench was staged by the Ember Ledger.\n:::\n",
+  "html": "\n<p>The finale event.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 285 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nThe finale event.\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/faction/cinder-guild.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\n## Overview\n\nThe merchant-warrior guild that runs the trials in [[Ashmere]] and records every adept in the [[Ember Ledger]].\n\n## History\n\nFounded after the [[Night of Cold Fires]] to prevent another unchecked [[Tempering]] disaster.\n",
+  "html": "\n<h2 id=\"h-overview\">Overview</h2>\n<p>The merchant-warrior guild that runs the trials in <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a> and records every adept in the <a href=\"#/Ember Ledger\" class=\"wikilink\" data-target=\"Ember Ledger\">Ember Ledger</a>.</p>\n<h2 id=\"h-history\">History</h2>\n<p>Founded after the <a href=\"#/Night of Cold Fires\" class=\"wikilink\" data-target=\"Night of Cold Fires\">Night of Cold Fires</a> to prevent another unchecked <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a> disaster.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Overview",
+    "id": "h-overview"
+   },
+   {
+    "depth": 2,
+    "text": "History",
+    "id": "h-history"
+   }
+  ],
+  "links": [
+   "Ashmere",
+   "Ember Ledger",
+   "Night of Cold Fires",
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Overview\n\nThe merchant-warrior guild that runs the trials in [[Ashmere]] and records every adept in the [[Ember Ledger]].\n\n## History\n\nFounded after the [[Night of Cold Fires]] to prevent another unchecked [[Tempering]] disaster.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/faction/cinder-guild.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\n## Overview\n\nThe merchant-warrior guild that runs the trials in [[Ashmere]] and records every adept in the [[Ember Ledger]].\n\n## History\n\nFounded after the [[Night of Cold Fires]] to prevent another unchecked [[Tempering]] disaster.\n",
+  "html": "\n<h2 id=\"h-overview\">Overview</h2>\n<p>The merchant-warrior guild that runs the trials in <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a> and records every adept in the <a href=\"#/Ember Ledger\" class=\"wikilink\" data-target=\"Ember Ledger\">Ember Ledger</a>.</p>\n<h2 id=\"h-history\">History</h2>\n<p>Founded after the <a href=\"#/Night of Cold Fires\" class=\"wikilink\" data-target=\"Night of Cold Fires\">Night of Cold Fires</a> to prevent another unchecked <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a> disaster.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Overview",
+    "id": "h-overview"
+   },
+   {
+    "depth": 2,
+    "text": "History",
+    "id": "h-history"
+   }
+  ],
+  "links": [
+   "Ashmere",
+   "Ember Ledger",
+   "Night of Cold Fires",
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Overview\n\nThe merchant-warrior guild that runs the trials in [[Ashmere]] and records every adept in the [[Ember Ledger]].\n\n## History\n\nFounded after the [[Night of Cold Fires]] to prevent another unchecked [[Tempering]] disaster.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/faction/house-valdrin.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nOld money with a taste for [[Cores]] collecting.\n",
+  "html": "\n<p>Old money with a taste for <a href=\"#/Cores\" class=\"wikilink\" data-target=\"Cores\">Cores</a> collecting.</p>",
+  "headings": [],
+  "links": [
+   "Cores"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nOld money with a taste for [[Cores]] collecting.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/faction/house-valdrin.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nOld money with a taste for [[Cores]] collecting.\n",
+  "html": "\n<p>Old money with a taste for <a href=\"#/Cores\" class=\"wikilink\" data-target=\"Cores\">Cores</a> collecting.</p>",
+  "headings": [],
+  "links": [
+   "Cores"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nOld money with a taste for [[Cores]] collecting.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/faction/order-of-the-pale-lantern.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA healing order whose members carry the [[Pale Lantern]] and teach [[Quench]].\n\n## Hierarchy\n\nHeaded from [[Lantern Hall]]. The rumored [[Third Lantern]] is not officially acknowledged.\n",
+  "html": "\n<p>A healing order whose members carry the <a href=\"#/Pale Lantern\" class=\"wikilink\" data-target=\"Pale Lantern\">Pale Lantern</a> and teach <a href=\"#/Quench\" class=\"wikilink\" data-target=\"Quench\">Quench</a>.</p>\n<h2 id=\"h-hierarchy\">Hierarchy</h2>\n<p>Headed from <a href=\"#/Lantern Hall\" class=\"wikilink\" data-target=\"Lantern Hall\">Lantern Hall</a>. The rumored <a href=\"#/Third Lantern\" class=\"wikilink\" data-target=\"Third Lantern\">Third Lantern</a> is not officially acknowledged.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Hierarchy",
+    "id": "h-hierarchy"
+   }
+  ],
+  "links": [
+   "Pale Lantern",
+   "Quench",
+   "Lantern Hall",
+   "Third Lantern"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA healing order whose members carry the [[Pale Lantern]] and teach [[Quench]].\n\n## Hierarchy\n\nHeaded from [[Lantern Hall]]. The rumored [[Third Lantern]] is not officially acknowledged.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/faction/order-of-the-pale-lantern.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA healing order whose members carry the [[Pale Lantern]] and teach [[Quench]].\n\n## Hierarchy\n\nHeaded from [[Lantern Hall]]. The rumored [[Third Lantern]] is not officially acknowledged.\n",
+  "html": "\n<p>A healing order whose members carry the <a href=\"#/Pale Lantern\" class=\"wikilink\" data-target=\"Pale Lantern\">Pale Lantern</a> and teach <a href=\"#/Quench\" class=\"wikilink\" data-target=\"Quench\">Quench</a>.</p>\n<h2 id=\"h-hierarchy\">Hierarchy</h2>\n<p>Headed from <a href=\"#/Lantern Hall\" class=\"wikilink\" data-target=\"Lantern Hall\">Lantern Hall</a>. The rumored <a href=\"#/Third Lantern\" class=\"wikilink\" data-target=\"Third Lantern\">Third Lantern</a> is not officially acknowledged.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Hierarchy",
+    "id": "h-hierarchy"
+   }
+  ],
+  "links": [
+   "Pale Lantern",
+   "Quench",
+   "Lantern Hall",
+   "Third Lantern"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA healing order whose members carry the [[Pale Lantern]] and teach [[Quench]].\n\n## Hierarchy\n\nHeaded from [[Lantern Hall]]. The rumored [[Third Lantern]] is not officially acknowledged.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/faction/the-unlit.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nCult of the cold fires.\n\n:::spoiler{src=\"wn\" at=190}\nThe Unlit are led by Corvane herself.\n:::\n",
+  "html": "\n<p>Cult of the cold fires.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 190 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nCult of the cold fires.\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/faction/the-unlit.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nCult of the cold fires.\n\n:::spoiler{src=\"wn\" at=190}\nThe Unlit are led by Corvane herself.\n:::\n",
+  "html": "\n<p>Cult of the cold fires.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 190 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nCult of the cold fires.\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/faction/wardens-of-keld-pass.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nThe garrison that held [[Keld Pass]] for three generations before the [[Siege of Keld Pass]].\n",
+  "html": "\n<p>The garrison that held <a href=\"#/Keld Pass\" class=\"wikilink\" data-target=\"Keld Pass\">Keld Pass</a> for three generations before the <a href=\"#/Siege of Keld Pass\" class=\"wikilink\" data-target=\"Siege of Keld Pass\">Siege of Keld Pass</a>.</p>",
+  "headings": [],
+  "links": [
+   "Keld Pass",
+   "Siege of Keld Pass"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nThe garrison that held [[Keld Pass]] for three generations before the [[Siege of Keld Pass]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/faction/wardens-of-keld-pass.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nThe garrison that held [[Keld Pass]] for three generations before the [[Siege of Keld Pass]].\n",
+  "html": "\n<p>The garrison that held <a href=\"#/Keld Pass\" class=\"wikilink\" data-target=\"Keld Pass\">Keld Pass</a> for three generations before the <a href=\"#/Siege of Keld Pass\" class=\"wikilink\" data-target=\"Siege of Keld Pass\">Siege of Keld Pass</a>.</p>",
+  "headings": [],
+  "links": [
+   "Keld Pass",
+   "Siege of Keld Pass"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nThe garrison that held [[Keld Pass]] for three generations before the [[Siege of Keld Pass]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/glossary/ash-mark.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "**Ash-mark** — the scar left when a core is lit for the first time. See [[Tempering]].\n",
+  "html": "<p><strong>Ash-mark</strong> — the scar left when a core is lit for the first time. See <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a>.</p>",
+  "headings": [],
+  "links": [
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "**Ash-mark** — the scar left when a core is lit for the first time. See [[Tempering]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/glossary/ash-mark.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "**Ash-mark** — the scar left when a core is lit for the first time. See [[Tempering]].\n",
+  "html": "<p><strong>Ash-mark</strong> — the scar left when a core is lit for the first time. See <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a>.</p>",
+  "headings": [],
+  "links": [
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "**Ash-mark** — the scar left when a core is lit for the first time. See [[Tempering]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/item/crown-of-ash.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\n:::spoiler{src=\"wn\" at=270}\nThe Crown of Ash is assembled from every Quenched core.\n:::\n",
+  "html": "\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 270 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/item/crown-of-ash.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\n:::spoiler{src=\"wn\" at=270}\nThe Crown of Ash is assembled from every Quenched core.\n:::\n",
+  "html": "\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 270 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/item/ember-ledger.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nThe [[Cinder Guild]]'s master record. It is also the source of [[The Ledger System]].\n\n:::spoiler{src=\"wn\" at=240}\nThe Great Quench was staged by the Ember Ledger.\n:::\n",
+  "html": "\n<p>The <a href=\"#/Cinder Guild\" class=\"wikilink\" data-target=\"Cinder Guild\">Cinder Guild</a>'s master record. It is also the source of <a href=\"#/The Ledger System\" class=\"wikilink\" data-target=\"The Ledger System\">The Ledger System</a>.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 240 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [
+   "Cinder Guild",
+   "The Ledger System"
+  ],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nThe [[Cinder Guild]]'s master record. It is also the source of [[The Ledger System]].\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/item/ember-ledger.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nThe [[Cinder Guild]]'s master record. It is also the source of [[The Ledger System]].\n\n:::spoiler{src=\"wn\" at=240}\nThe Great Quench was staged by the Ember Ledger.\n:::\n",
+  "html": "\n<p>The <a href=\"#/Cinder Guild\" class=\"wikilink\" data-target=\"Cinder Guild\">Cinder Guild</a>'s master record. It is also the source of <a href=\"#/The Ledger System\" class=\"wikilink\" data-target=\"The Ledger System\">The Ledger System</a>.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 240 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [
+   "Cinder Guild",
+   "The Ledger System"
+  ],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nThe [[Cinder Guild]]'s master record. It is also the source of [[The Ledger System]].\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/item/marrow-blade.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA short blade Kael inherits from [[Old Haskel]].\n",
+  "html": "\n<p>A short blade Kael inherits from <a href=\"#/Old Haskel\" class=\"wikilink\" data-target=\"Old Haskel\">Old Haskel</a>.</p>",
+  "headings": [],
+  "links": [
+   "Old Haskel"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA short blade Kael inherits from [[Old Haskel]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/item/marrow-blade.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA short blade Kael inherits from [[Old Haskel]].\n",
+  "html": "\n<p>A short blade Kael inherits from <a href=\"#/Old Haskel\" class=\"wikilink\" data-target=\"Old Haskel\">Old Haskel</a>.</p>",
+  "headings": [],
+  "links": [
+   "Old Haskel"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA short blade Kael inherits from [[Old Haskel]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/item/pale-lantern.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nRitual lamp of the [[Order of the Pale Lantern]].\n",
+  "html": "\n<p>Ritual lamp of the <a href=\"#/Order of the Pale Lantern\" class=\"wikilink\" data-target=\"Order of the Pale Lantern\">Order of the Pale Lantern</a>.</p>",
+  "headings": [],
+  "links": [
+   "Order of the Pale Lantern"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nRitual lamp of the [[Order of the Pale Lantern]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/item/pale-lantern.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nRitual lamp of the [[Order of the Pale Lantern]].\n",
+  "html": "\n<p>Ritual lamp of the <a href=\"#/Order of the Pale Lantern\" class=\"wikilink\" data-target=\"Order of the Pale Lantern\">Order of the Pale Lantern</a>.</p>",
+  "headings": [],
+  "links": [
+   "Order of the Pale Lantern"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nRitual lamp of the [[Order of the Pale Lantern]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/location/ashmere.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA smoke-stained forge city and seat of the [[Cinder Guild]].\n\n## Notable events\n\n- [[Night of Cold Fires]]\n- The [[Lantern Trials]]\n",
+  "html": "\n<p>A smoke-stained forge city and seat of the <a href=\"#/Cinder Guild\" class=\"wikilink\" data-target=\"Cinder Guild\">Cinder Guild</a>.</p>\n<h2 id=\"h-notable-events\">Notable events</h2>\n<ul>\n<li><a href=\"#/Night of Cold Fires\" class=\"wikilink\" data-target=\"Night of Cold Fires\">Night of Cold Fires</a></li>\n<li>The <a href=\"#/Lantern Trials\" class=\"wikilink\" data-target=\"Lantern Trials\">Lantern Trials</a></li>\n</ul>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Notable events",
+    "id": "h-notable-events"
+   }
+  ],
+  "links": [
+   "Cinder Guild",
+   "Night of Cold Fires",
+   "Lantern Trials"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA smoke-stained forge city and seat of the [[Cinder Guild]].\n\n## Notable events\n\n- [[Night of Cold Fires]]\n- The [[Lantern Trials]]\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/location/ashmere.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA smoke-stained forge city and seat of the [[Cinder Guild]].\n\n## Notable events\n\n- [[Night of Cold Fires]]\n- The [[Lantern Trials]]\n",
+  "html": "\n<p>A smoke-stained forge city and seat of the <a href=\"#/Cinder Guild\" class=\"wikilink\" data-target=\"Cinder Guild\">Cinder Guild</a>.</p>\n<h2 id=\"h-notable-events\">Notable events</h2>\n<ul>\n<li><a href=\"#/Night of Cold Fires\" class=\"wikilink\" data-target=\"Night of Cold Fires\">Night of Cold Fires</a></li>\n<li>The <a href=\"#/Lantern Trials\" class=\"wikilink\" data-target=\"Lantern Trials\">Lantern Trials</a></li>\n</ul>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Notable events",
+    "id": "h-notable-events"
+   }
+  ],
+  "links": [
+   "Cinder Guild",
+   "Night of Cold Fires",
+   "Lantern Trials"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA smoke-stained forge city and seat of the [[Cinder Guild]].\n\n## Notable events\n\n- [[Night of Cold Fires]]\n- The [[Lantern Trials]]\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/location/keld-pass.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA narrow road through the Keld range, held by the [[Wardens of Keld Pass]]. Site of the [[Siege of Keld Pass]].\n",
+  "html": "\n<p>A narrow road through the Keld range, held by the <a href=\"#/Wardens of Keld Pass\" class=\"wikilink\" data-target=\"Wardens of Keld Pass\">Wardens of Keld Pass</a>. Site of the <a href=\"#/Siege of Keld Pass\" class=\"wikilink\" data-target=\"Siege of Keld Pass\">Siege of Keld Pass</a>.</p>",
+  "headings": [],
+  "links": [
+   "Wardens of Keld Pass",
+   "Siege of Keld Pass"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA narrow road through the Keld range, held by the [[Wardens of Keld Pass]]. Site of the [[Siege of Keld Pass]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/location/keld-pass.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA narrow road through the Keld range, held by the [[Wardens of Keld Pass]]. Site of the [[Siege of Keld Pass]].\n",
+  "html": "\n<p>A narrow road through the Keld range, held by the <a href=\"#/Wardens of Keld Pass\" class=\"wikilink\" data-target=\"Wardens of Keld Pass\">Wardens of Keld Pass</a>. Site of the <a href=\"#/Siege of Keld Pass\" class=\"wikilink\" data-target=\"Siege of Keld Pass\">Siege of Keld Pass</a>.</p>",
+  "headings": [],
+  "links": [
+   "Wardens of Keld Pass",
+   "Siege of Keld Pass"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA narrow road through the Keld range, held by the [[Wardens of Keld Pass]]. Site of the [[Siege of Keld Pass]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/location/lantern-hall.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nSeat of the [[Order of the Pale Lantern]].\n",
+  "html": "\n<p>Seat of the <a href=\"#/Order of the Pale Lantern\" class=\"wikilink\" data-target=\"Order of the Pale Lantern\">Order of the Pale Lantern</a>.</p>",
+  "headings": [],
+  "links": [
+   "Order of the Pale Lantern"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nSeat of the [[Order of the Pale Lantern]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/location/lantern-hall.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nSeat of the [[Order of the Pale Lantern]].\n",
+  "html": "\n<p>Seat of the <a href=\"#/Order of the Pale Lantern\" class=\"wikilink\" data-target=\"Order of the Pale Lantern\">Order of the Pale Lantern</a>.</p>",
+  "headings": [],
+  "links": [
+   "Order of the Pale Lantern"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nSeat of the [[Order of the Pale Lantern]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/location/the-cold-furnace.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nThe sealed heart beneath the northern ash fields.\n\n:::spoiler{src=\"wn\" at=200}\nThe Cold Furnace was never a forge; it is a sealed core.\n:::\n",
+  "html": "\n<p>The sealed heart beneath the northern ash fields.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 200 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nThe sealed heart beneath the northern ash fields.\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/location/the-cold-furnace.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nThe sealed heart beneath the northern ash fields.\n\n:::spoiler{src=\"wn\" at=200}\nThe Cold Furnace was never a forge; it is a sealed core.\n:::\n",
+  "html": "\n<p>The sealed heart beneath the northern ash fields.</p>\n<div class=\"spoiler-hidden\" data-key=\"spoiler:0\"><p>Spoiler for wn 200 · Click to reveal</p></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [
+   "spoiler:0"
+  ],
+  "redacted": "{{infobox}}\n\nThe sealed heart beneath the northern ash fields.\n\n\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/location/the-sunken-forge.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA flooded forge beneath [[Ashmere]] where Kael first meets [[Old Haskel]].\n",
+  "html": "\n<p>A flooded forge beneath <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a> where Kael first meets <a href=\"#/Old Haskel\" class=\"wikilink\" data-target=\"Old Haskel\">Old Haskel</a>.</p>",
+  "headings": [],
+  "links": [
+   "Ashmere",
+   "Old Haskel"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA flooded forge beneath [[Ashmere]] where Kael first meets [[Old Haskel]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/location/the-sunken-forge.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA flooded forge beneath [[Ashmere]] where Kael first meets [[Old Haskel]].\n",
+  "html": "\n<p>A flooded forge beneath <a href=\"#/Ashmere\" class=\"wikilink\" data-target=\"Ashmere\">Ashmere</a> where Kael first meets <a href=\"#/Old Haskel\" class=\"wikilink\" data-target=\"Old Haskel\">Old Haskel</a>.</p>",
+  "headings": [],
+  "links": [
+   "Ashmere",
+   "Old Haskel"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA flooded forge beneath [[Ashmere]] where Kael first meets [[Old Haskel]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/location/vale-estate.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nCountry seat of [[House Valdrin]].\n",
+  "html": "\n<p>Country seat of <a href=\"#/House Valdrin\" class=\"wikilink\" data-target=\"House Valdrin\">House Valdrin</a>.</p>",
+  "headings": [],
+  "links": [
+   "House Valdrin"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nCountry seat of [[House Valdrin]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/location/vale-estate.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nCountry seat of [[House Valdrin]].\n",
+  "html": "\n<p>Country seat of <a href=\"#/House Valdrin\" class=\"wikilink\" data-target=\"House Valdrin\">House Valdrin</a>.</p>",
+  "headings": [],
+  "links": [
+   "House Valdrin"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nCountry seat of [[House Valdrin]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/location/verrow.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nThe continent where the series takes place, shaped by seven realms of [[Tempering]].\n",
+  "html": "\n<p>The continent where the series takes place, shaped by seven realms of <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a>.</p>",
+  "headings": [],
+  "links": [
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nThe continent where the series takes place, shaped by seven realms of [[Tempering]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/location/verrow.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nThe continent where the series takes place, shaped by seven realms of [[Tempering]].\n",
+  "html": "\n<p>The continent where the series takes place, shaped by seven realms of <a href=\"#/Tempering\" class=\"wikilink\" data-target=\"Tempering\">Tempering</a>.</p>",
+  "headings": [],
+  "links": [
+   "Tempering"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nThe continent where the series takes place, shaped by seven realms of [[Tempering]].\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/theory/is-sable-kael-s-other-half.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "## Claim\n\n{{claim: theory}}Sable and [[Kael Marrow]] share a split core.{{/claim}}\n\n## Evidence\n\n- Matching scars {{src: Web Novel ch 165}}\n\n## Counter-evidence\n\nNone confirmed.\n",
+  "html": "<h2 id=\"h-claim\">Claim</h2>\n<p><mark class=\"claim claim-theory\" data-claim=\"theory\" title=\"theory\">Sable and <a href=\"#/Kael Marrow\" class=\"wikilink\" data-target=\"Kael Marrow\">Kael Marrow</a> share a split core.</mark></p>\n<h2 id=\"h-evidence\">Evidence</h2>\n<ul>\n<li>Matching scars <span class=\"cite\" data-source=\"\" title=\"Web Novel ch 165\">Web Novel ch 165</span></li>\n</ul>\n<h2 id=\"h-counter-evidence\">Counter-evidence</h2>\n<p>None confirmed.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Claim",
+    "id": "h-claim"
+   },
+   {
+    "depth": 2,
+    "text": "Evidence",
+    "id": "h-evidence"
+   },
+   {
+    "depth": 2,
+    "text": "Counter-evidence",
+    "id": "h-counter-evidence"
+   }
+  ],
+  "links": [
+   "Kael Marrow"
+  ],
+  "claims": [
+   {
+    "kind": "theory",
+    "text": "Sable and Kael Marrow share a split core.",
+    "cited": false
+   }
+  ],
+  "hidden": [],
+  "redacted": "## Claim\n\n{{claim: theory}}Sable and [[Kael Marrow]] share a split core.{{/claim}}\n\n## Evidence\n\n- Matching scars {{src: Web Novel ch 165}}\n\n## Counter-evidence\n\nNone confirmed.\n"
+ },
+ {
+  "file": "starter-worlds/the-ashen-ascent/pages/theory/is-sable-kael-s-other-half.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "## Claim\n\n{{claim: theory}}Sable and [[Kael Marrow]] share a split core.{{/claim}}\n\n## Evidence\n\n- Matching scars {{src: Web Novel ch 165}}\n\n## Counter-evidence\n\nNone confirmed.\n",
+  "html": "<h2 id=\"h-claim\">Claim</h2>\n<p><mark class=\"claim claim-theory\" data-claim=\"theory\" title=\"theory\">Sable and <a href=\"#/Kael Marrow\" class=\"wikilink\" data-target=\"Kael Marrow\">Kael Marrow</a> share a split core.</mark></p>\n<h2 id=\"h-evidence\">Evidence</h2>\n<ul>\n<li>Matching scars <span class=\"cite\" data-source=\"\" title=\"Web Novel ch 165\">Web Novel ch 165</span></li>\n</ul>\n<h2 id=\"h-counter-evidence\">Counter-evidence</h2>\n<p>None confirmed.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Claim",
+    "id": "h-claim"
+   },
+   {
+    "depth": 2,
+    "text": "Evidence",
+    "id": "h-evidence"
+   },
+   {
+    "depth": 2,
+    "text": "Counter-evidence",
+    "id": "h-counter-evidence"
+   }
+  ],
+  "links": [
+   "Kael Marrow"
+  ],
+  "claims": [
+   {
+    "kind": "theory",
+    "text": "Sable and Kael Marrow share a split core.",
+    "cited": false
+   }
+  ],
+  "hidden": [],
+  "redacted": "## Claim\n\n{{claim: theory}}Sable and [[Kael Marrow]] share a split core.{{/claim}}\n\n## Evidence\n\n- Matching scars {{src: Web Novel ch 165}}\n\n## Counter-evidence\n\nNone confirmed.\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/faction/saltglass-syndicate.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nSmugglers who trade in sea-glass relics. Ossian Pike runs the Saltglass Syndicate’s smuggling ring.\n",
+  "html": "\n<p>Smugglers who trade in sea-glass relics. Ossian Pike runs the Saltglass Syndicate’s smuggling ring.</p>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nSmugglers who trade in sea-glass relics. Ossian Pike runs the Saltglass Syndicate’s smuggling ring.\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/faction/saltglass-syndicate.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nSmugglers who trade in sea-glass relics. Ossian Pike runs the Saltglass Syndicate’s smuggling ring.\n",
+  "html": "\n<p>Smugglers who trade in sea-glass relics. Ossian Pike runs the Saltglass Syndicate’s smuggling ring.</p>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nSmugglers who trade in sea-glass relics. Ossian Pike runs the Saltglass Syndicate’s smuggling ring.\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/faction/tidewardens.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nThe harbor watch. Underfunded, over-trusted.\n\n:::dm\nHalf the watch takes coin from the [[Saltglass Syndicate]].\n:::\n",
+  "html": "\n<p>The harbor watch. Underfunded, over-trusted.</p>\n<div class=\"dm-only\"><p>Half the watch takes coin from the <a href=\"#/Saltglass Syndicate\" class=\"wikilink\" data-target=\"Saltglass Syndicate\">Saltglass Syndicate</a>.</p></div>",
+  "headings": [],
+  "links": [
+   "Saltglass Syndicate"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nThe harbor watch. Underfunded, over-trusted.\n\n:::dm\nHalf the watch takes coin from the [[Saltglass Syndicate]].\n:::\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/faction/tidewardens.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nThe harbor watch. Underfunded, over-trusted.\n\n:::dm\nHalf the watch takes coin from the [[Saltglass Syndicate]].\n:::\n",
+  "html": "\n<p>The harbor watch. Underfunded, over-trusted.</p>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nThe harbor watch. Underfunded, over-trusted.\n\n\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/item/saltglass-key.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nThe Saltglass Key opens the lighthouse vault and nothing else.\n",
+  "html": "\n<p>The Saltglass Key opens the lighthouse vault and nothing else.</p>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nThe Saltglass Key opens the lighthouse vault and nothing else.\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/item/saltglass-key.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nThe Saltglass Key opens the lighthouse vault and nothing else.\n",
+  "html": "\n<p>The Saltglass Key opens the lighthouse vault and nothing else.</p>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nThe Saltglass Key opens the lighthouse vault and nothing else.\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/location/brinemouth.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA fog-bound harbor town where the Gloam Marsh meets the sea. Home of [[The Drowned Bell Inn]] and the [[Tidewardens]].\n\n:::dm\nThe harbor chain is rusting through; Captain Rook plans to sink the harbor chain at the next spring tide.\n:::\n",
+  "html": "\n<p>A fog-bound harbor town where the Gloam Marsh meets the sea. Home of <a href=\"#/The Drowned Bell Inn\" class=\"wikilink\" data-target=\"The Drowned Bell Inn\">The Drowned Bell Inn</a> and the <a href=\"#/Tidewardens\" class=\"wikilink\" data-target=\"Tidewardens\">Tidewardens</a>.</p>\n<div class=\"dm-only\"><p>The harbor chain is rusting through; Captain Rook plans to sink the harbor chain at the next spring tide.</p></div>",
+  "headings": [],
+  "links": [
+   "The Drowned Bell Inn",
+   "Tidewardens"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA fog-bound harbor town where the Gloam Marsh meets the sea. Home of [[The Drowned Bell Inn]] and the [[Tidewardens]].\n\n:::dm\nThe harbor chain is rusting through; Captain Rook plans to sink the harbor chain at the next spring tide.\n:::\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/location/brinemouth.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA fog-bound harbor town where the Gloam Marsh meets the sea. Home of [[The Drowned Bell Inn]] and the [[Tidewardens]].\n\n:::dm\nThe harbor chain is rusting through; Captain Rook plans to sink the harbor chain at the next spring tide.\n:::\n",
+  "html": "\n<p>A fog-bound harbor town where the Gloam Marsh meets the sea. Home of <a href=\"#/The Drowned Bell Inn\" class=\"wikilink\" data-target=\"The Drowned Bell Inn\">The Drowned Bell Inn</a> and the <a href=\"#/Tidewardens\" class=\"wikilink\" data-target=\"Tidewardens\">Tidewardens</a>.</p>",
+  "headings": [],
+  "links": [
+   "The Drowned Bell Inn",
+   "Tidewardens"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA fog-bound harbor town where the Gloam Marsh meets the sea. Home of [[The Drowned Bell Inn]] and the [[Tidewardens]].\n\n\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/location/gloam-marsh.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA tangle of reed and sinkholes east of [[Brinemouth]]. The party crosses it in [[Session 2: The Marsh Road]].\n",
+  "html": "\n<p>A tangle of reed and sinkholes east of <a href=\"#/Brinemouth\" class=\"wikilink\" data-target=\"Brinemouth\">Brinemouth</a>. The party crosses it in <a href=\"#/Session 2: The Marsh Road\" class=\"wikilink\" data-target=\"Session 2: The Marsh Road\">Session 2: The Marsh Road</a>.</p>",
+  "headings": [],
+  "links": [
+   "Brinemouth",
+   "Session 2: The Marsh Road"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA tangle of reed and sinkholes east of [[Brinemouth]]. The party crosses it in [[Session 2: The Marsh Road]].\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/location/gloam-marsh.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA tangle of reed and sinkholes east of [[Brinemouth]]. The party crosses it in [[Session 2: The Marsh Road]].\n",
+  "html": "\n<p>A tangle of reed and sinkholes east of <a href=\"#/Brinemouth\" class=\"wikilink\" data-target=\"Brinemouth\">Brinemouth</a>. The party crosses it in <a href=\"#/Session 2: The Marsh Road\" class=\"wikilink\" data-target=\"Session 2: The Marsh Road\">Session 2: The Marsh Road</a>.</p>",
+  "headings": [],
+  "links": [
+   "Brinemouth",
+   "Session 2: The Marsh Road"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA tangle of reed and sinkholes east of [[Brinemouth]]. The party crosses it in [[Session 2: The Marsh Road]].\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/location/skerry-point-lighthouse.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA vault of drowned-bell relics sits beneath the lighthouse. The players only know the lamp has been dark for years.\n",
+  "html": "\n<p>A vault of drowned-bell relics sits beneath the lighthouse. The players only know the lamp has been dark for years.</p>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA vault of drowned-bell relics sits beneath the lighthouse. The players only know the lamp has been dark for years.\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/location/skerry-point-lighthouse.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA vault of drowned-bell relics sits beneath the lighthouse. The players only know the lamp has been dark for years.\n",
+  "html": "\n<p>A vault of drowned-bell relics sits beneath the lighthouse. The players only know the lamp has been dark for years.</p>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA vault of drowned-bell relics sits beneath the lighthouse. The players only know the lamp has been dark for years.\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/location/the-drowned-bell-inn.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nThe party's base. Run by [[Marta Brine]]. A cracked ship's bell hangs over the door.\n\n:::dm\nThe Drowned Bell tolls when a Syndicate courier dies.\n:::\n",
+  "html": "\n<p>The party's base. Run by <a href=\"#/Marta Brine\" class=\"wikilink\" data-target=\"Marta Brine\">Marta Brine</a>. A cracked ship's bell hangs over the door.</p>\n<div class=\"dm-only\"><p>The Drowned Bell tolls when a Syndicate courier dies.</p></div>",
+  "headings": [],
+  "links": [
+   "Marta Brine"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nThe party's base. Run by [[Marta Brine]]. A cracked ship's bell hangs over the door.\n\n:::dm\nThe Drowned Bell tolls when a Syndicate courier dies.\n:::\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/location/the-drowned-bell-inn.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nThe party's base. Run by [[Marta Brine]]. A cracked ship's bell hangs over the door.\n\n:::dm\nThe Drowned Bell tolls when a Syndicate courier dies.\n:::\n",
+  "html": "\n<p>The party's base. Run by <a href=\"#/Marta Brine\" class=\"wikilink\" data-target=\"Marta Brine\">Marta Brine</a>. A cracked ship's bell hangs over the door.</p>",
+  "headings": [],
+  "links": [
+   "Marta Brine"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nThe party's base. Run by [[Marta Brine]]. A cracked ship's bell hangs over the door.\n\n\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/lore/the-tide-calendar.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "## Summary\n\nBrinemouth marks time by the tides, not the sun. See [[Brinemouth]].\n",
+  "html": "<h2 id=\"h-summary\">Summary</h2>\n<p>Brinemouth marks time by the tides, not the sun. See <a href=\"#/Brinemouth\" class=\"wikilink\" data-target=\"Brinemouth\">Brinemouth</a>.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Summary",
+    "id": "h-summary"
+   }
+  ],
+  "links": [
+   "Brinemouth"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "## Summary\n\nBrinemouth marks time by the tides, not the sun. See [[Brinemouth]].\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/lore/the-tide-calendar.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "## Summary\n\nBrinemouth marks time by the tides, not the sun. See [[Brinemouth]].\n",
+  "html": "<h2 id=\"h-summary\">Summary</h2>\n<p>Brinemouth marks time by the tides, not the sun. See <a href=\"#/Brinemouth\" class=\"wikilink\" data-target=\"Brinemouth\">Brinemouth</a>.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Summary",
+    "id": "h-summary"
+   }
+  ],
+  "links": [
+   "Brinemouth"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "## Summary\n\nBrinemouth marks time by the tides, not the sun. See [[Brinemouth]].\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/npc/captain-rook.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nA swaggering privateer who shadows the party.\n\n:::spoiler{src=\"sessions\" at=3}\nRook is seen leaving the lighthouse at night.\n:::\n",
+  "html": "\n<p>A swaggering privateer who shadows the party.</p>\n<div class=\"spoiler\" data-key=\"spoiler:0\"><p>Rook is seen leaving the lighthouse at night.</p></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA swaggering privateer who shadows the party.\n\n:::spoiler{src=\"sessions\" at=3}\nRook is seen leaving the lighthouse at night.\n:::\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/npc/captain-rook.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nA swaggering privateer who shadows the party.\n\n:::spoiler{src=\"sessions\" at=3}\nRook is seen leaving the lighthouse at night.\n:::\n",
+  "html": "\n<p>A swaggering privateer who shadows the party.</p>\n<div class=\"spoiler\" data-key=\"spoiler:0\"><p>Rook is seen leaving the lighthouse at night.</p></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nA swaggering privateer who shadows the party.\n\n:::spoiler{src=\"sessions\" at=3}\nRook is seen leaving the lighthouse at night.\n:::\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/npc/marta-brine.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nWarm, nosy, and always listening. Gives the party their first job in [[Session 1: Arrival in Brinemouth]].\n",
+  "html": "\n<p>Warm, nosy, and always listening. Gives the party their first job in <a href=\"#/Session 1: Arrival in Brinemouth\" class=\"wikilink\" data-target=\"Session 1: Arrival in Brinemouth\">Session 1: Arrival in Brinemouth</a>.</p>",
+  "headings": [],
+  "links": [
+   "Session 1: Arrival in Brinemouth"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nWarm, nosy, and always listening. Gives the party their first job in [[Session 1: Arrival in Brinemouth]].\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/npc/marta-brine.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nWarm, nosy, and always listening. Gives the party their first job in [[Session 1: Arrival in Brinemouth]].\n",
+  "html": "\n<p>Warm, nosy, and always listening. Gives the party their first job in <a href=\"#/Session 1: Arrival in Brinemouth\" class=\"wikilink\" data-target=\"Session 1: Arrival in Brinemouth\">Session 1: Arrival in Brinemouth</a>.</p>",
+  "headings": [],
+  "links": [
+   "Session 1: Arrival in Brinemouth"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nWarm, nosy, and always listening. Gives the party their first job in [[Session 1: Arrival in Brinemouth]].\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/npc/ossian-pike.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nStern harbormaster who offers the [[The Missing Ledger]] quest.\n\n:::dm\nOssian Pike runs the Saltglass Syndicate’s smuggling ring.\n:::\n",
+  "html": "\n<p>Stern harbormaster who offers the <a href=\"#/The Missing Ledger\" class=\"wikilink\" data-target=\"The Missing Ledger\">The Missing Ledger</a> quest.</p>\n<div class=\"dm-only\"><p>Ossian Pike runs the Saltglass Syndicate’s smuggling ring.</p></div>",
+  "headings": [],
+  "links": [
+   "The Missing Ledger"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nStern harbormaster who offers the [[The Missing Ledger]] quest.\n\n:::dm\nOssian Pike runs the Saltglass Syndicate’s smuggling ring.\n:::\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/npc/ossian-pike.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nStern harbormaster who offers the [[The Missing Ledger]] quest.\n\n:::dm\nOssian Pike runs the Saltglass Syndicate’s smuggling ring.\n:::\n",
+  "html": "\n<p>Stern harbormaster who offers the <a href=\"#/The Missing Ledger\" class=\"wikilink\" data-target=\"The Missing Ledger\">The Missing Ledger</a> quest.</p>",
+  "headings": [],
+  "links": [
+   "The Missing Ledger"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nStern harbormaster who offers the [[The Missing Ledger]] quest.\n\n\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/npc/sister-velune.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nKeeper of the tide shrine.\n\n:::dm\nSister Velune is the Syndicate’s informant inside the temple.\n:::\n",
+  "html": "\n<p>Keeper of the tide shrine.</p>\n<div class=\"dm-only\"><p>Sister Velune is the Syndicate’s informant inside the temple.</p></div>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nKeeper of the tide shrine.\n\n:::dm\nSister Velune is the Syndicate’s informant inside the temple.\n:::\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/npc/sister-velune.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nKeeper of the tide shrine.\n\n:::dm\nSister Velune is the Syndicate’s informant inside the temple.\n:::\n",
+  "html": "\n<p>Keeper of the tide shrine.</p>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nKeeper of the tide shrine.\n\n\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/quest/lamps-of-skerry-point.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\nVillagers say the lighthouse lamp lit itself last month.\n",
+  "html": "\n<p>Villagers say the lighthouse lamp lit itself last month.</p>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nVillagers say the lighthouse lamp lit itself last month.\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/quest/lamps-of-skerry-point.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\nVillagers say the lighthouse lamp lit itself last month.\n",
+  "html": "\n<p>Villagers say the lighthouse lamp lit itself last month.</p>",
+  "headings": [],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\nVillagers say the lighthouse lamp lit itself last month.\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/quest/the-missing-ledger.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "{{infobox}}\n\n## Hook\n\nA harbor ledger has vanished. [[Ossian Pike]] wants it found quietly.\n\n## Objectives\n\n- Question [[Marta Brine]]\n- Search the [[Gloam Marsh]]\n",
+  "html": "\n<h2 id=\"h-hook\">Hook</h2>\n<p>A harbor ledger has vanished. <a href=\"#/Ossian Pike\" class=\"wikilink\" data-target=\"Ossian Pike\">Ossian Pike</a> wants it found quietly.</p>\n<h2 id=\"h-objectives\">Objectives</h2>\n<ul>\n<li>Question <a href=\"#/Marta Brine\" class=\"wikilink\" data-target=\"Marta Brine\">Marta Brine</a></li>\n<li>Search the <a href=\"#/Gloam Marsh\" class=\"wikilink\" data-target=\"Gloam Marsh\">Gloam Marsh</a></li>\n</ul>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Hook",
+    "id": "h-hook"
+   },
+   {
+    "depth": 2,
+    "text": "Objectives",
+    "id": "h-objectives"
+   }
+  ],
+  "links": [
+   "Ossian Pike",
+   "Marta Brine",
+   "Gloam Marsh"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Hook\n\nA harbor ledger has vanished. [[Ossian Pike]] wants it found quietly.\n\n## Objectives\n\n- Question [[Marta Brine]]\n- Search the [[Gloam Marsh]]\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/quest/the-missing-ledger.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "{{infobox}}\n\n## Hook\n\nA harbor ledger has vanished. [[Ossian Pike]] wants it found quietly.\n\n## Objectives\n\n- Question [[Marta Brine]]\n- Search the [[Gloam Marsh]]\n",
+  "html": "\n<h2 id=\"h-hook\">Hook</h2>\n<p>A harbor ledger has vanished. <a href=\"#/Ossian Pike\" class=\"wikilink\" data-target=\"Ossian Pike\">Ossian Pike</a> wants it found quietly.</p>\n<h2 id=\"h-objectives\">Objectives</h2>\n<ul>\n<li>Question <a href=\"#/Marta Brine\" class=\"wikilink\" data-target=\"Marta Brine\">Marta Brine</a></li>\n<li>Search the <a href=\"#/Gloam Marsh\" class=\"wikilink\" data-target=\"Gloam Marsh\">Gloam Marsh</a></li>\n</ul>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Hook",
+    "id": "h-hook"
+   },
+   {
+    "depth": 2,
+    "text": "Objectives",
+    "id": "h-objectives"
+   }
+  ],
+  "links": [
+   "Ossian Pike",
+   "Marta Brine",
+   "Gloam Marsh"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "{{infobox}}\n\n## Hook\n\nA harbor ledger has vanished. [[Ossian Pike]] wants it found quietly.\n\n## Objectives\n\n- Question [[Marta Brine]]\n- Search the [[Gloam Marsh]]\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/session-log/session-1-arrival-in-brinemouth.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "## Recap\n\nThe party arrives at [[The Drowned Bell Inn]] and meets [[Marta Brine]].\n\n## Loose threads\n\n- Who stole the [[The Missing Ledger]]?\n",
+  "html": "<h2 id=\"h-recap\">Recap</h2>\n<p>The party arrives at <a href=\"#/The Drowned Bell Inn\" class=\"wikilink\" data-target=\"The Drowned Bell Inn\">The Drowned Bell Inn</a> and meets <a href=\"#/Marta Brine\" class=\"wikilink\" data-target=\"Marta Brine\">Marta Brine</a>.</p>\n<h2 id=\"h-loose-threads\">Loose threads</h2>\n<ul>\n<li>Who stole the <a href=\"#/The Missing Ledger\" class=\"wikilink\" data-target=\"The Missing Ledger\">The Missing Ledger</a>?</li>\n</ul>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Recap",
+    "id": "h-recap"
+   },
+   {
+    "depth": 2,
+    "text": "Loose threads",
+    "id": "h-loose-threads"
+   }
+  ],
+  "links": [
+   "The Drowned Bell Inn",
+   "Marta Brine",
+   "The Missing Ledger"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "## Recap\n\nThe party arrives at [[The Drowned Bell Inn]] and meets [[Marta Brine]].\n\n## Loose threads\n\n- Who stole the [[The Missing Ledger]]?\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/session-log/session-1-arrival-in-brinemouth.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "## Recap\n\nThe party arrives at [[The Drowned Bell Inn]] and meets [[Marta Brine]].\n\n## Loose threads\n\n- Who stole the [[The Missing Ledger]]?\n",
+  "html": "<h2 id=\"h-recap\">Recap</h2>\n<p>The party arrives at <a href=\"#/The Drowned Bell Inn\" class=\"wikilink\" data-target=\"The Drowned Bell Inn\">The Drowned Bell Inn</a> and meets <a href=\"#/Marta Brine\" class=\"wikilink\" data-target=\"Marta Brine\">Marta Brine</a>.</p>\n<h2 id=\"h-loose-threads\">Loose threads</h2>\n<ul>\n<li>Who stole the <a href=\"#/The Missing Ledger\" class=\"wikilink\" data-target=\"The Missing Ledger\">The Missing Ledger</a>?</li>\n</ul>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Recap",
+    "id": "h-recap"
+   },
+   {
+    "depth": 2,
+    "text": "Loose threads",
+    "id": "h-loose-threads"
+   }
+  ],
+  "links": [
+   "The Drowned Bell Inn",
+   "Marta Brine",
+   "The Missing Ledger"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "## Recap\n\nThe party arrives at [[The Drowned Bell Inn]] and meets [[Marta Brine]].\n\n## Loose threads\n\n- Who stole the [[The Missing Ledger]]?\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/session-log/session-2-the-marsh-road.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "## Recap\n\nA tense crossing of the [[Gloam Marsh]].\n\n:::dm\nThe reeds hid a Syndicate dead-drop the party walked past.\n:::\n",
+  "html": "<h2 id=\"h-recap\">Recap</h2>\n<p>A tense crossing of the <a href=\"#/Gloam Marsh\" class=\"wikilink\" data-target=\"Gloam Marsh\">Gloam Marsh</a>.</p>\n<div class=\"dm-only\"><p>The reeds hid a Syndicate dead-drop the party walked past.</p></div>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Recap",
+    "id": "h-recap"
+   }
+  ],
+  "links": [
+   "Gloam Marsh"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "## Recap\n\nA tense crossing of the [[Gloam Marsh]].\n\n:::dm\nThe reeds hid a Syndicate dead-drop the party walked past.\n:::\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/session-log/session-2-the-marsh-road.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "## Recap\n\nA tense crossing of the [[Gloam Marsh]].\n\n:::dm\nThe reeds hid a Syndicate dead-drop the party walked past.\n:::\n",
+  "html": "<h2 id=\"h-recap\">Recap</h2>\n<p>A tense crossing of the <a href=\"#/Gloam Marsh\" class=\"wikilink\" data-target=\"Gloam Marsh\">Gloam Marsh</a>.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Recap",
+    "id": "h-recap"
+   }
+  ],
+  "links": [
+   "Gloam Marsh"
+  ],
+  "claims": [],
+  "hidden": [],
+  "redacted": "## Recap\n\nA tense crossing of the [[Gloam Marsh]].\n\n\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/session-log/session-3-a-bell-tolls.md",
+  "continuity": "",
+  "hideDm": false,
+  "body": "## Recap\n\nThe inn bell tolls at midnight and a courier is found dead at the door.\n",
+  "html": "<h2 id=\"h-recap\">Recap</h2>\n<p>The inn bell tolls at midnight and a courier is found dead at the door.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Recap",
+    "id": "h-recap"
+   }
+  ],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "## Recap\n\nThe inn bell tolls at midnight and a courier is found dead at the door.\n"
+ },
+ {
+  "file": "starter-worlds/gloamreach-campaign/pages/session-log/session-3-a-bell-tolls.md",
+  "continuity": "wn",
+  "hideDm": true,
+  "body": "## Recap\n\nThe inn bell tolls at midnight and a courier is found dead at the door.\n",
+  "html": "<h2 id=\"h-recap\">Recap</h2>\n<p>The inn bell tolls at midnight and a courier is found dead at the door.</p>",
+  "headings": [
+   {
+    "depth": 2,
+    "text": "Recap",
+    "id": "h-recap"
+   }
+  ],
+  "links": [],
+  "claims": [],
+  "hidden": [],
+  "redacted": "## Recap\n\nThe inn bell tolls at midnight and a courier is found dead at the door.\n"
+ }
+]

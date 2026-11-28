@@ -1,0 +1,5 @@
+BenchmarkRenderRichPage-8   	   13618	    132442 ns/op	  352820 B/op	    1539 allocs/op
+BenchmarkRenderPerfPage-8   	   36960	     48330 ns/op	  106113 B/op	     577 allocs/op
+BenchmarkRedact-8           	  675375	      2734 ns/op	    4602 B/op	      31 allocs/op
+BenchmarkExtractLinks-8     	 2899645	       631.2 ns/op	    1632 B/op	       4 allocs/op
+BenchmarkRewriteLinks-8     	 1943812	       932.0 ns/op	    3000 B/op	      10 allocs/op

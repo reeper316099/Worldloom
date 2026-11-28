@@ -1,0 +1,5 @@
+{"name":"RenderRichPage","nsPerOp":605125}
+{"name":"RenderPerfPage","nsPerOp":312594}
+{"name":"Redact","nsPerOp":290980}
+{"name":"ExtractLinks","nsPerOp":1919}
+{"name":"RewriteLinks","nsPerOp":1985}
