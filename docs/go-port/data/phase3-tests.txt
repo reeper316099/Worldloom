@@ -1,0 +1,29 @@
+--- PASS: TestAuthAndErrors (0.05s)
+--- PASS: TestWorldsAndPages (0.21s)
+--- PASS: TestSearchOperators (0.05s)
+--- PASS: TestServerSideSpoilers (0.16s)
+--- PASS: TestLiveReloadAndCorruption (0.34s)
+--- PASS: TestConcurrentFirstOpen (0.09s)
+--- PASS: TestContinuityCompare (0.14s)
+--- PASS: TestCanonIntegrity (0.11s)
+--- PASS: TestDiffLines (0.00s)
+--- PASS: TestEncryptedWorlds (13.24s)
+--- PASS: TestRouteClassification (0.02s)
+--- PASS: TestLeaks (0.50s)
+--- PASS: TestRelationsAndCards (0.13s)
+--- PASS: TestLoopbackGuard (0.00s)
+--- PASS: TestLorekeeper (0.23s)
+--- PASS: TestPageFileRoundTripAndCRLF (0.00s)
+    perf_test.go:48: open 5000 pages: 1.361586542s
+    perf_test.go:63: search author median 2.185375ms, max 2.573416ms
+    perf_test.go:63: search reader median 2.205458ms, max 2.316208ms
+    perf_test.go:76: page view median 48.209µs
+    perf_test.go:88: backlinks 9.478792ms; graph 5000 nodes / 20000 edges in 20.100667ms
+    perf_test.go:101: health 9.862458ms; patch 9.422125ms
+--- PASS: TestPerformanceBudget (3.71s)
+--- PASS: TestStarterWorlds (0.27s)
+--- PASS: TestStaticUIServing (0.02s)
+--- PASS: TestSyncBundlesAndFolders (2.40s)
+--- PASS: TestTransfer (0.53s)
+--- PASS: TestVisualTools (3.83s)
+ok  	github.com/reeper316099/worldloom/internal/server	26.348s

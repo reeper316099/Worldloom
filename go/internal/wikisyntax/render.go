@@ -443,6 +443,9 @@ func Render(source string, o RenderOptions) RenderResult {
 	var out bytes.Buffer
 	renderBlocks(&out, parseBlocks(source), source, s, md)
 	clean := policy.Sanitize(out.String())
+	// bluemonday drops href="#" (it parses to an empty URL); wikilinks we emitted always carry an href first,
+	// so one that starts with class= lost exactly that "#".
+	clean = strings.ReplaceAll(clean, `<a class="wikilink`, `<a href="#" class="wikilink`)
 	r.HTML = placeholderRe.ReplaceAllStringFunc(clean, func(m string) string {
 		id := placeholderRe.FindStringSubmatch(m)[1]
 		if h := s.ph[id]; h == "\x00toc" {

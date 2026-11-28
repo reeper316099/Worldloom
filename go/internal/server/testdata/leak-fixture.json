@@ -1,0 +1,502 @@
+[
+ {
+  "slug": "the-ashen-ascent",
+  "world": {
+   "sources": [
+    "wn",
+    "adapt",
+    "recap"
+   ],
+   "arcs": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5"
+   ],
+   "tierSystems": [
+    "tempering"
+   ],
+   "continuities": [
+    "wn",
+    "adapt"
+   ]
+  },
+  "pages": [
+   {
+    "type": "character",
+    "title": "Kael Marrow",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "character",
+    "title": "Mira Ashgrove",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "character",
+    "title": "Tamsin Quill",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "character",
+    "title": "Orrin Vale",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "character",
+    "title": "Ilex Thorne",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "character",
+    "title": "Dovan Reth",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "character",
+    "title": "Sable",
+    "gated": true,
+    "dmOnly": false
+   },
+   {
+    "type": "character",
+    "title": "Brannoch Keld",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "character",
+    "title": "Yesenna Fray",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "character",
+    "title": "Pell Anwick",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "character",
+    "title": "Joro Wyn",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "character",
+    "title": "Lady Corvane",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "character",
+    "title": "Old Haskel",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "faction",
+    "title": "Cinder Guild",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "faction",
+    "title": "Order of the Pale Lantern",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "faction",
+    "title": "House Valdrin",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "faction",
+    "title": "The Unlit",
+    "gated": true,
+    "dmOnly": false
+   },
+   {
+    "type": "faction",
+    "title": "Wardens of Keld Pass",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "location",
+    "title": "Verrow",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "location",
+    "title": "Ashmere",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "location",
+    "title": "Keld Pass",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "location",
+    "title": "The Sunken Forge",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "location",
+    "title": "Lantern Hall",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "location",
+    "title": "The Cold Furnace",
+    "gated": true,
+    "dmOnly": false
+   },
+   {
+    "type": "location",
+    "title": "Vale Estate",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "ability",
+    "title": "Ember Step",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "ability",
+    "title": "Cinder Sight",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "ability",
+    "title": "Ashbind",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "ability",
+    "title": "Pyre Oath",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "ability",
+    "title": "Quench",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "ability",
+    "title": "Hollow Flame",
+    "gated": true,
+    "dmOnly": false
+   },
+   {
+    "type": "item",
+    "title": "Marrow Blade",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "item",
+    "title": "Pale Lantern",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "item",
+    "title": "Ember Ledger",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "item",
+    "title": "Crown of Ash",
+    "gated": true,
+    "dmOnly": false
+   },
+   {
+    "type": "concept",
+    "title": "Tempering",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "concept",
+    "title": "The Ledger System",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "concept",
+    "title": "Cores",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "event",
+    "title": "Night of Cold Fires",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "event",
+    "title": "Siege of Keld Pass",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "event",
+    "title": "The Great Quench",
+    "gated": true,
+    "dmOnly": false
+   },
+   {
+    "type": "arc",
+    "title": "Spark in Ashmere",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "arc",
+    "title": "Lantern Trials",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "arc",
+    "title": "Keld Pass Arc",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "arc",
+    "title": "The Cold Furnace Arc",
+    "gated": true,
+    "dmOnly": false
+   },
+   {
+    "type": "arc",
+    "title": "Crown of Ash Arc",
+    "gated": true,
+    "dmOnly": false
+   },
+   {
+    "type": "theory",
+    "title": "Is Sable Kael's other half?",
+    "gated": true,
+    "dmOnly": false
+   },
+   {
+    "type": "glossary",
+    "title": "Ash-mark",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "concept",
+    "title": "Spark",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "concept",
+    "title": "Ember",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "concept",
+    "title": "Cinder",
+    "gated": false,
+    "dmOnly": false
+   }
+  ],
+  "spoilerSecrets": [
+   "his core is a splinter of the Cold Furnace",
+   "Orrin Vale falls at the Siege of Keld Pass",
+   "Sable is the part of Kael that the Quench cut away",
+   "Old Haskel swore the first Pyre Oath",
+   "The Unlit are led by Corvane herself",
+   "The Cold Furnace was never a forge; it is a sealed core",
+   "Hollow Flame burns the user’s own memories",
+   "The Crown of Ash is assembled from every Quenched core",
+   "The Great Quench was staged by the Ember Ledger",
+   "Zenith is reachable only by surrendering the Ledger",
+   "Mira is Kael’s sister by blood in the web novel",
+   "House Valdrin owes its fortune to the Unlit"
+  ],
+  "secrets": [
+   "his core is a splinter of the Cold Furnace",
+   "Orrin Vale falls at the Siege of Keld Pass",
+   "Sable is the part of Kael that the Quench cut away",
+   "Old Haskel swore the first Pyre Oath",
+   "The Unlit are led by Corvane herself",
+   "The Cold Furnace was never a forge; it is a sealed core",
+   "Hollow Flame burns the user’s own memories",
+   "The Crown of Ash is assembled from every Quenched core",
+   "The Great Quench was staged by the Ember Ledger",
+   "Zenith is reachable only by surrendering the Ledger",
+   "Mira is Kael’s sister by blood in the web novel",
+   "House Valdrin owes its fortune to the Unlit"
+  ],
+  "eventSecrets": [
+   "Orrin Vale falls at Keld Pass",
+   "Sable first seen at the border",
+   "Kael descends into the Cold Furnace"
+  ]
+ },
+ {
+  "slug": "gloamreach-campaign",
+  "world": {
+   "sources": [
+    "sessions"
+   ],
+   "arcs": [
+    "act1",
+    "act2"
+   ],
+   "tierSystems": [],
+   "continuities": [
+    "campaign"
+   ]
+  },
+  "pages": [
+   {
+    "type": "location",
+    "title": "Brinemouth",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "location",
+    "title": "The Drowned Bell Inn",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "location",
+    "title": "Gloam Marsh",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "location",
+    "title": "Skerry Point Lighthouse",
+    "gated": false,
+    "dmOnly": true
+   },
+   {
+    "type": "faction",
+    "title": "Tidewardens",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "faction",
+    "title": "Saltglass Syndicate",
+    "gated": false,
+    "dmOnly": true
+   },
+   {
+    "type": "npc",
+    "title": "Marta Brine",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "npc",
+    "title": "Ossian Pike",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "npc",
+    "title": "Sister Velune",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "npc",
+    "title": "Captain Rook",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "item",
+    "title": "Saltglass Key",
+    "gated": false,
+    "dmOnly": true
+   },
+   {
+    "type": "quest",
+    "title": "The Missing Ledger",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "quest",
+    "title": "Lamps of Skerry Point",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "session-log",
+    "title": "Session 1: Arrival in Brinemouth",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "session-log",
+    "title": "Session 2: The Marsh Road",
+    "gated": false,
+    "dmOnly": false
+   },
+   {
+    "type": "session-log",
+    "title": "Session 3: A Bell Tolls",
+    "gated": true,
+    "dmOnly": false
+   },
+   {
+    "type": "lore",
+    "title": "The Tide Calendar",
+    "gated": false,
+    "dmOnly": false
+   }
+  ],
+  "spoilerSecrets": [
+   "Rook is seen leaving the lighthouse at night",
+   "a courier is found dead at the door"
+  ],
+  "secrets": [
+   "Ossian Pike runs the Saltglass Syndicate’s smuggling ring",
+   "Sister Velune is the Syndicate’s informant inside the temple",
+   "A vault of drowned-bell relics sits beneath the lighthouse",
+   "The Saltglass Key opens the lighthouse vault and nothing else",
+   "Captain Rook plans to sink the harbor chain at the next spring tide",
+   "The Drowned Bell tolls when a Syndicate courier dies",
+   "Rook is seen leaving the lighthouse at night",
+   "a courier is found dead at the door"
+  ],
+  "eventSecrets": []
+ }
+]

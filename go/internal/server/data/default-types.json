@@ -1,0 +1,205 @@
+[
+ {
+  "id": "character",
+  "name": "Character",
+  "slug": "character",
+  "icon": "user",
+  "fields": [
+   {
+    "key": "species",
+    "label": "Species",
+    "type": "text",
+    "perContinuity": false
+   },
+   {
+    "key": "status",
+    "label": "Status",
+    "type": "select",
+    "perContinuity": true,
+    "options": [
+     "alive",
+     "dead",
+     "unknown"
+    ]
+   },
+   {
+    "key": "firstAppearance",
+    "label": "First appearance",
+    "type": "text",
+    "perContinuity": false
+   },
+   {
+    "key": "affiliations",
+    "label": "Affiliations",
+    "type": "relation",
+    "perContinuity": false,
+    "relationTo": "faction",
+    "multiple": true,
+    "relationKind": "member_of"
+   },
+   {
+    "key": "allies",
+    "label": "Allies",
+    "type": "relation",
+    "perContinuity": false,
+    "relationTo": "character",
+    "multiple": true,
+    "relationKind": "ally"
+   },
+   {
+    "key": "abilities",
+    "label": "Abilities",
+    "type": "relation",
+    "perContinuity": false,
+    "relationTo": "ability",
+    "multiple": true,
+    "relationKind": "knows"
+   },
+   {
+    "key": "tier",
+    "label": "Tier",
+    "type": "tier",
+    "perContinuity": false
+   }
+  ],
+  "bodyTemplate": "{{infobox}}\n\n## Appearance\n\n## Personality\n\n## History\n\n## Trivia\n"
+ },
+ {
+  "id": "faction",
+  "name": "Faction",
+  "slug": "faction",
+  "icon": "flag",
+  "fields": [
+   {
+    "key": "kind",
+    "label": "Kind",
+    "type": "text",
+    "perContinuity": false
+   },
+   {
+    "key": "leaders",
+    "label": "Leaders",
+    "type": "relation",
+    "perContinuity": false,
+    "relationTo": "character",
+    "multiple": true,
+    "relationKind": "leader"
+   },
+   {
+    "key": "territory",
+    "label": "Territory",
+    "type": "relation",
+    "perContinuity": false,
+    "relationTo": "location",
+    "multiple": true,
+    "relationKind": "holds"
+   }
+  ],
+  "bodyTemplate": "{{infobox}}\n\n## Overview\n\n## History\n"
+ },
+ {
+  "id": "location",
+  "name": "Location",
+  "slug": "location",
+  "icon": "map-pin",
+  "fields": [
+   {
+    "key": "kind",
+    "label": "Kind",
+    "type": "text",
+    "perContinuity": false
+   },
+   {
+    "key": "region",
+    "label": "Region",
+    "type": "relation",
+    "perContinuity": false,
+    "relationTo": "location",
+    "relationKind": "parent"
+   }
+  ],
+  "bodyTemplate": "{{infobox}}\n\n## Description\n\n## Notable events\n"
+ },
+ {
+  "id": "ability",
+  "name": "Ability",
+  "slug": "ability",
+  "icon": "zap",
+  "fields": [
+   {
+    "key": "kind",
+    "label": "Kind",
+    "type": "text",
+    "perContinuity": false
+   },
+   {
+    "key": "tier",
+    "label": "Tier",
+    "type": "tier",
+    "perContinuity": false
+   },
+   {
+    "key": "cost",
+    "label": "Cost / limits",
+    "type": "longtext",
+    "perContinuity": false
+   }
+  ],
+  "bodyTemplate": "{{infobox}}\n\n## Mechanics\n\n## Users\n"
+ },
+ {
+  "id": "item",
+  "name": "Item",
+  "slug": "item",
+  "icon": "gem",
+  "fields": [
+   {
+    "key": "owners",
+    "label": "Owners",
+    "type": "relation",
+    "perContinuity": false,
+    "relationTo": "character",
+    "multiple": true,
+    "relationKind": "owns"
+   },
+   {
+    "key": "tier",
+    "label": "Tier",
+    "type": "tier",
+    "perContinuity": false
+   }
+  ],
+  "bodyTemplate": "{{infobox}}\n\n## Effects\n\n## Origin\n"
+ },
+ {
+  "id": "concept",
+  "name": "Concept",
+  "slug": "concept",
+  "icon": "book",
+  "fields": [],
+  "bodyTemplate": "{{infobox}}\n\n## Explanation\n"
+ },
+ {
+  "id": "event",
+  "name": "Event",
+  "slug": "event",
+  "icon": "calendar",
+  "fields": [
+   {
+    "key": "when",
+    "label": "When",
+    "type": "inWorldDate",
+    "perContinuity": false
+   },
+   {
+    "key": "participants",
+    "label": "Participants",
+    "type": "relation",
+    "perContinuity": false,
+    "relationTo": "character",
+    "multiple": true
+   }
+  ],
+  "bodyTemplate": "{{infobox}}\n\n## Summary\n"
+ }
+]

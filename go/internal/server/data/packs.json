@@ -1,0 +1,640 @@
+{
+ "series-lore": {
+  "schemaVersion": 1,
+  "kind": "worldloom-type-pack",
+  "name": "Series lore",
+  "description": "Characters, factions, power systems and arcs for manhwa, anime and novel series.",
+  "types": [
+   {
+    "id": "character",
+    "name": "Character",
+    "slug": "character",
+    "icon": "user",
+    "fields": [
+     {
+      "key": "species",
+      "label": "Species / race",
+      "type": "text",
+      "perContinuity": false
+     },
+     {
+      "key": "status",
+      "label": "Status",
+      "type": "select",
+      "options": [
+       "alive",
+       "dead",
+       "unknown"
+      ],
+      "perContinuity": true
+     },
+     {
+      "key": "firstAppearance",
+      "label": "First appearance",
+      "type": "text",
+      "perContinuity": false
+     },
+     {
+      "key": "affiliations",
+      "label": "Affiliations",
+      "type": "relation",
+      "relationTo": "faction",
+      "relationKind": "member_of",
+      "multiple": true,
+      "perContinuity": false
+     },
+     {
+      "key": "allies",
+      "label": "Allies",
+      "type": "relation",
+      "relationTo": "character",
+      "relationKind": "ally",
+      "multiple": true,
+      "perContinuity": false
+     },
+     {
+      "key": "enemies",
+      "label": "Enemies",
+      "type": "relation",
+      "relationTo": "character",
+      "relationKind": "enemy",
+      "multiple": true,
+      "perContinuity": false
+     },
+     {
+      "key": "mentor",
+      "label": "Mentor",
+      "type": "relation",
+      "relationTo": "character",
+      "relationKind": "master_student",
+      "multiple": false,
+      "perContinuity": false
+     },
+     {
+      "key": "abilities",
+      "label": "Abilities",
+      "type": "relation",
+      "relationTo": "ability",
+      "relationKind": "knows",
+      "multiple": true,
+      "perContinuity": false
+     },
+     {
+      "key": "items",
+      "label": "Items",
+      "type": "relation",
+      "relationTo": "item",
+      "relationKind": "owns",
+      "multiple": true,
+      "perContinuity": false
+     },
+     {
+      "key": "tier",
+      "label": "Tier",
+      "type": "tier",
+      "tierSystemId": "tempering",
+      "perContinuity": true
+     }
+    ],
+    "bodyTemplate": "{{infobox}}\n\n## Appearance\n\n## Personality\n\n## History\n\n## Abilities\n\n## Relationships\n\n## Trivia\n\n## Quotes\n"
+   },
+   {
+    "id": "faction",
+    "name": "Faction",
+    "slug": "faction",
+    "icon": "flag",
+    "fields": [
+     {
+      "key": "kind",
+      "label": "Kind",
+      "type": "text",
+      "perContinuity": false
+     },
+     {
+      "key": "leaders",
+      "label": "Leaders",
+      "type": "relation",
+      "relationTo": "character",
+      "relationKind": "leader",
+      "multiple": true,
+      "perContinuity": false
+     },
+     {
+      "key": "members",
+      "label": "Notable members",
+      "type": "relation",
+      "relationTo": "character",
+      "relationKind": "member",
+      "multiple": true,
+      "perContinuity": false
+     },
+     {
+      "key": "territory",
+      "label": "Territory",
+      "type": "relation",
+      "relationTo": "location",
+      "relationKind": "holds",
+      "multiple": true,
+      "perContinuity": false
+     },
+     {
+      "key": "allies",
+      "label": "Allies",
+      "type": "relation",
+      "relationTo": "faction",
+      "relationKind": "ally",
+      "multiple": true,
+      "perContinuity": false
+     },
+     {
+      "key": "enemies",
+      "label": "Enemies",
+      "type": "relation",
+      "relationTo": "faction",
+      "relationKind": "enemy",
+      "multiple": true,
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "{{infobox}}\n\n## Overview\n\n## Hierarchy\n\n## History\n"
+   },
+   {
+    "id": "location",
+    "name": "Location",
+    "slug": "location",
+    "icon": "map-pin",
+    "fields": [
+     {
+      "key": "kind",
+      "label": "Kind",
+      "type": "text",
+      "perContinuity": false
+     },
+     {
+      "key": "region",
+      "label": "Region",
+      "type": "relation",
+      "relationTo": "location",
+      "relationKind": "parent",
+      "multiple": false,
+      "perContinuity": false
+     },
+     {
+      "key": "inhabitants",
+      "label": "Inhabitants",
+      "type": "relation",
+      "relationTo": "character",
+      "relationKind": "lives_in",
+      "multiple": true,
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "{{infobox}}\n\n## Description\n\n## Notable events\n"
+   },
+   {
+    "id": "ability",
+    "name": "Ability",
+    "slug": "ability",
+    "icon": "zap",
+    "fields": [
+     {
+      "key": "kind",
+      "label": "Kind",
+      "type": "text",
+      "perContinuity": false
+     },
+     {
+      "key": "tier",
+      "label": "Tier",
+      "type": "tier",
+      "tierSystemId": "tempering",
+      "perContinuity": false
+     },
+     {
+      "key": "cost",
+      "label": "Cost / limits",
+      "type": "longtext",
+      "perContinuity": false
+     },
+     {
+      "key": "users",
+      "label": "Users",
+      "type": "relation",
+      "relationTo": "character",
+      "relationKind": "used_by",
+      "multiple": true,
+      "perContinuity": false
+     },
+     {
+      "key": "counters",
+      "label": "Counters",
+      "type": "relation",
+      "relationTo": "ability",
+      "relationKind": "counter",
+      "multiple": true,
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "{{infobox}}\n\n## Mechanics\n\n## Users\n\n## Evolution\n\n## Counters\n"
+   },
+   {
+    "id": "item",
+    "name": "Item",
+    "slug": "item",
+    "icon": "gem",
+    "fields": [
+     {
+      "key": "owners",
+      "label": "Owners",
+      "type": "relation",
+      "relationTo": "character",
+      "relationKind": "owned_by",
+      "multiple": true,
+      "perContinuity": false
+     },
+     {
+      "key": "tier",
+      "label": "Tier",
+      "type": "tier",
+      "tierSystemId": "tempering",
+      "perContinuity": false
+     },
+     {
+      "key": "effects",
+      "label": "Effects",
+      "type": "longtext",
+      "perContinuity": false
+     },
+     {
+      "key": "origin",
+      "label": "Origin",
+      "type": "text",
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "{{infobox}}\n\n## Effects\n\n## Origin\n"
+   },
+   {
+    "id": "race",
+    "name": "Race / species",
+    "slug": "race",
+    "icon": "users",
+    "fields": [
+     {
+      "key": "habitat",
+      "label": "Habitat",
+      "type": "text",
+      "perContinuity": false
+     },
+     {
+      "key": "traits",
+      "label": "Traits",
+      "type": "longtext",
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "{{infobox}}\n\n## Traits\n\n## Notable members\n"
+   },
+   {
+    "id": "concept",
+    "name": "Concept / power system",
+    "slug": "concept",
+    "icon": "book",
+    "fields": [
+     {
+      "key": "kind",
+      "label": "Kind",
+      "type": "text",
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "{{infobox}}\n\n## Explanation\n\n## Rules\n\n## Loopholes\n\n## Examples\n"
+   },
+   {
+    "id": "arc",
+    "name": "Arc summary",
+    "slug": "arc",
+    "icon": "bookmark",
+    "fields": [
+     {
+      "key": "arcId",
+      "label": "Arc",
+      "type": "arc",
+      "perContinuity": false
+     },
+     {
+      "key": "source",
+      "label": "Primary source",
+      "type": "source",
+      "perContinuity": false
+     },
+     {
+      "key": "characters",
+      "label": "Characters involved",
+      "type": "relation",
+      "relationTo": "character",
+      "relationKind": "appears",
+      "multiple": true,
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "{{infobox}}\n\n## Summary\n\n## Key events\n"
+   },
+   {
+    "id": "event",
+    "name": "Event",
+    "slug": "event",
+    "icon": "calendar",
+    "fields": [
+     {
+      "key": "when",
+      "label": "When",
+      "type": "inWorldDate",
+      "perContinuity": false
+     },
+     {
+      "key": "participants",
+      "label": "Participants",
+      "type": "relation",
+      "relationTo": "character",
+      "relationKind": "participant",
+      "multiple": true,
+      "perContinuity": false
+     },
+     {
+      "key": "where",
+      "label": "Location",
+      "type": "relation",
+      "relationTo": "location",
+      "relationKind": "at",
+      "multiple": false,
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "{{infobox}}\n\n## Summary\n\n## Aftermath\n"
+   },
+   {
+    "id": "theory",
+    "name": "Theory",
+    "slug": "theory",
+    "icon": "lightbulb",
+    "fields": [
+     {
+      "key": "confidence",
+      "label": "Confidence",
+      "type": "select",
+      "options": [
+       "wild",
+       "plausible",
+       "likely"
+      ],
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "## Claim\n\n## Evidence\n\n## Counter-evidence\n"
+   },
+   {
+    "id": "glossary",
+    "name": "Glossary term",
+    "slug": "glossary",
+    "icon": "tag",
+    "fields": [],
+    "bodyTemplate": "**Term** — definition.\n"
+   }
+  ]
+ },
+ "ttrpg-campaign": {
+  "schemaVersion": 1,
+  "kind": "worldloom-type-pack",
+  "name": "TTRPG campaign",
+  "description": "NPCs, locations, quests and session logs, with DM-only content support.",
+  "types": [
+   {
+    "id": "pc",
+    "name": "Player character",
+    "slug": "pc",
+    "icon": "user",
+    "fields": [
+     {
+      "key": "player",
+      "label": "Player",
+      "type": "text",
+      "perContinuity": false
+     },
+     {
+      "key": "class",
+      "label": "Class / role",
+      "type": "text",
+      "perContinuity": false
+     },
+     {
+      "key": "level",
+      "label": "Level",
+      "type": "number",
+      "perContinuity": false
+     },
+     {
+      "key": "allies",
+      "label": "Allies",
+      "type": "relation",
+      "relationTo": "npc",
+      "relationKind": "ally",
+      "multiple": true,
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "{{infobox}}\n\n## Backstory\n\n## Notes\n"
+   },
+   {
+    "id": "npc",
+    "name": "NPC",
+    "slug": "npc",
+    "icon": "user",
+    "fields": [
+     {
+      "key": "role",
+      "label": "Role",
+      "type": "text",
+      "perContinuity": false
+     },
+     {
+      "key": "attitude",
+      "label": "Attitude",
+      "type": "select",
+      "options": [
+       "friendly",
+       "neutral",
+       "hostile"
+      ],
+      "perContinuity": false
+     },
+     {
+      "key": "location",
+      "label": "Found at",
+      "type": "relation",
+      "relationTo": "location",
+      "relationKind": "found_at",
+      "multiple": false,
+      "perContinuity": false
+     },
+     {
+      "key": "faction",
+      "label": "Faction",
+      "type": "relation",
+      "relationTo": "faction",
+      "relationKind": "member_of",
+      "multiple": false,
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "{{infobox}}\n\n## Description\n\n## Personality\n\n## Secrets\n\n:::dm\nDM-only notes.\n:::\n"
+   },
+   {
+    "id": "location",
+    "name": "Location",
+    "slug": "location",
+    "icon": "map-pin",
+    "fields": [
+     {
+      "key": "kind",
+      "label": "Kind",
+      "type": "text",
+      "perContinuity": false
+     },
+     {
+      "key": "region",
+      "label": "Region",
+      "type": "relation",
+      "relationTo": "location",
+      "relationKind": "parent",
+      "multiple": false,
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "{{infobox}}\n\n## Description\n\n## Points of interest\n\n:::dm\nDM-only notes.\n:::\n"
+   },
+   {
+    "id": "faction",
+    "name": "Faction",
+    "slug": "faction",
+    "icon": "flag",
+    "fields": [
+     {
+      "key": "goal",
+      "label": "Goal",
+      "type": "text",
+      "perContinuity": false
+     },
+     {
+      "key": "leaders",
+      "label": "Leaders",
+      "type": "relation",
+      "relationTo": "npc",
+      "relationKind": "leader",
+      "multiple": true,
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "{{infobox}}\n\n## Overview\n\n:::dm\nTrue agenda.\n:::\n"
+   },
+   {
+    "id": "quest",
+    "name": "Quest",
+    "slug": "quest",
+    "icon": "scroll",
+    "fields": [
+     {
+      "key": "state",
+      "label": "State",
+      "type": "select",
+      "options": [
+       "rumor",
+       "active",
+       "completed",
+       "failed"
+      ],
+      "perContinuity": false
+     },
+     {
+      "key": "giver",
+      "label": "Given by",
+      "type": "relation",
+      "relationTo": "npc",
+      "relationKind": "given_by",
+      "multiple": false,
+      "perContinuity": false
+     },
+     {
+      "key": "reward",
+      "label": "Reward",
+      "type": "text",
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "{{infobox}}\n\n## Hook\n\n## Objectives\n\n## Outcome\n"
+   },
+   {
+    "id": "session-log",
+    "name": "Session log",
+    "slug": "session-log",
+    "icon": "notebook",
+    "fields": [
+     {
+      "key": "session",
+      "label": "Session #",
+      "type": "number",
+      "perContinuity": false
+     },
+     {
+      "key": "played",
+      "label": "Date played",
+      "type": "date",
+      "perContinuity": false
+     },
+     {
+      "key": "present",
+      "label": "Present",
+      "type": "relation",
+      "relationTo": "pc",
+      "relationKind": "present",
+      "multiple": true,
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "## Recap\n\n## Key moments\n\n## Loose threads\n"
+   },
+   {
+    "id": "item",
+    "name": "Item",
+    "slug": "item",
+    "icon": "gem",
+    "fields": [
+     {
+      "key": "holder",
+      "label": "Holder",
+      "type": "relation",
+      "relationTo": "npc",
+      "relationKind": "held_by",
+      "multiple": false,
+      "perContinuity": false
+     },
+     {
+      "key": "effects",
+      "label": "Effects",
+      "type": "longtext",
+      "perContinuity": false
+     }
+    ],
+    "bodyTemplate": "{{infobox}}\n\n## Description\n\n:::dm\nTrue properties.\n:::\n"
+   },
+   {
+    "id": "lore",
+    "name": "Lore",
+    "slug": "lore",
+    "icon": "book",
+    "fields": [],
+    "bodyTemplate": "## Summary\n\n## Details\n"
+   }
+  ]
+ }
+}
