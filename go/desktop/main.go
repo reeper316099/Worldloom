@@ -91,7 +91,9 @@ func (d *Desktop) SmokeDone(report string) {
 		return
 	}
 	_ = os.WriteFile(f, []byte(report), 0o644)
-	wruntime.Quit(d.ctx)
+	if os.Getenv("WORLDLOOM_SMOKE_HOLD") == "" { // measure.sh keeps the app alive to sample memory
+		wruntime.Quit(d.ctx)
+	}
 }
 
 // Smoke tells the page whether it runs in smoke-test mode.
