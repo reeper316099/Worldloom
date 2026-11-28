@@ -564,6 +564,9 @@ type PageMeta struct {
 type Page struct {
 	PageMeta
 	Body string `json:"body"`
+	// KeyOrder remembers the key order of maps inside fields as read from the page file
+	// ("fields", "fields.tier", "fields.tier.reveal", …) so saving does not reorder them.
+	KeyOrder map[string][]string `json:"-"`
 }
 
 // appliesToSet tracks whether appliesTo appeared in the input so the zod default ('all') can be applied.

@@ -1,1 +1,8 @@
 bin/
+.webvendor/
+internal/ui/dist/*
+!internal/ui/dist/.gitkeep
+desktop/starters/*
+!desktop/starters/.gitkeep
+desktop/build/bin/
+wailsjs/

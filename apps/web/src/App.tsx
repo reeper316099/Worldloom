@@ -116,7 +116,7 @@ export function App() {
   useWorldTheme(slug);
   useHotkeys(slug);
   useLiveEvents();
-  // native menu actions from the Electron shell
+  // native menu actions from the desktop shell
   useEffect(() => window.worldloomDesktop?.onMenu?.((a) => {
     const st = useApp.getState();
     if (a === 'home') go('/'); else if (a === 'settings') go('/settings'); else if (a === 'palette') st.openPalette('command'); else if (a === 'help') st.setHelp(true);

@@ -1,6 +1,7 @@
-export interface Cfg { baseUrl: string; token: string }
+export interface Cfg { baseUrl: string; token: string; transport?: string }
 declare global { interface Window { worldloom?: Cfg } }
-const cfg: Cfg = window.worldloom ?? { baseUrl: '', token: 'dev-token' };
+// read lazily: the desktop bridge fills window.worldloom asynchronously before the app renders
+const getCfg = (): Cfg => window.worldloom ?? { baseUrl: '', token: 'dev-token' };
 
 export class ApiErr extends Error {
   constructor(public status: number, message: string, public details?: unknown) { super(message); }
@@ -11,6 +12,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** Network-level failures (connection reset/refused, e.g. the API restarting) are retried for idempotent requests. */
 async function req<T>(method: string, path: string, body?: unknown): Promise<T> {
   const idempotent = method === 'GET' || method === 'PUT' || method === 'DELETE';
+  const cfg = getCfg();
   let res: Response | undefined;
   for (let attempt = 0; ; attempt++) {
     try {

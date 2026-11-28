@@ -3,6 +3,7 @@ package server
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"regexp"
 	"sort"
 	"strconv"
@@ -107,31 +108,89 @@ func ParsePageFile(text string) (shared.Page, error) {
 		return p, &PageFileError{Msg: fmt.Sprintf("invalid frontmatter at %s: %s", path, strings.TrimPrefix(err.Error(), path+": "))}
 	}
 	p.PageMeta = meta
+	p.KeyOrder = map[string][]string{}
+	if len(node.Content) > 0 {
+		root := node.Content[0]
+		for i := 0; i+1 < len(root.Content); i += 2 {
+			if root.Content[i].Value == "fields" {
+				collectOrder(root.Content[i+1], "fields", p.KeyOrder)
+			}
+		}
+	}
 	body := text[m[1]:]
 	body = strings.TrimPrefix(strings.TrimPrefix(body, "\r\n"), "\n")
 	p.Body = body
 	return p, nil
 }
 
+func collectOrder(n *yaml.Node, path string, out map[string][]string) {
+	switch n.Kind {
+	case yaml.MappingNode:
+		var keys []string
+		for i := 0; i+1 < len(n.Content); i += 2 {
+			k := n.Content[i].Value
+			keys = append(keys, k)
+			collectOrder(n.Content[i+1], path+"."+k, out)
+		}
+		out[path] = keys
+	case yaml.SequenceNode:
+		for _, c := range n.Content {
+			collectOrder(c, path+"[]", out)
+		}
+	}
+}
+
+// canonical key order for maps the file did not specify (matches the TypeScript schemas' order)
+var canonicalOrder = []string{"value", "sourceId", "at", "arcId", "reveal", "byContinuity", "cite", "history"}
+
+func orderedKeys(m map[string]any, hint []string) []string {
+	out := make([]string, 0, len(m))
+	seen := map[string]bool{}
+	for _, k := range hint {
+		if _, ok := m[k]; ok && !seen[k] {
+			out = append(out, k)
+			seen[k] = true
+		}
+	}
+	var rest []string
+	for k := range m {
+		if !seen[k] {
+			rest = append(rest, k)
+		}
+	}
+	rank := func(k string) int {
+		for i, c := range canonicalOrder {
+			if c == k {
+				return i
+			}
+		}
+		return len(canonicalOrder)
+	}
+	sort.Slice(rest, func(i, j int) bool {
+		if ri, rj := rank(rest[i]), rank(rest[j]); ri != rj {
+			return ri < rj
+		}
+		return rest[i] < rest[j]
+	})
+	return append(out, rest...)
+}
+
+var tsLike = regexp.MustCompile(`^\d{4}-\d\d?-\d\d?([Tt ]|$)`)
+
 var keyOrder = []string{"id", "type", "title", "slug", "aliases", "redirectsTo", "status", "tags", "categories", "appliesTo", "reveal", "dmOnly", "fields", "createdAt", "updatedAt"}
 
-func goToYAML(v any) *yaml.Node {
+func goToYAML(v any, path string, order map[string][]string) *yaml.Node {
 	switch x := v.(type) {
 	case map[string]any:
 		n := &yaml.Node{Kind: yaml.MappingNode}
-		keys := make([]string, 0, len(x))
-		for k := range x {
-			keys = append(keys, k)
-		}
-		sort.Strings(keys)
-		for _, k := range keys {
-			n.Content = append(n.Content, &yaml.Node{Kind: yaml.ScalarNode, Value: k}, goToYAML(x[k]))
+		for _, k := range orderedKeys(x, order[path]) {
+			n.Content = append(n.Content, &yaml.Node{Kind: yaml.ScalarNode, Value: k}, goToYAML(x[k], path+"."+k, order))
 		}
 		return n
 	case []any:
 		n := &yaml.Node{Kind: yaml.SequenceNode}
 		for _, e := range x {
-			n.Content = append(n.Content, goToYAML(e))
+			n.Content = append(n.Content, goToYAML(e, path+"[]", order))
 		}
 		return n
 	case nil:
@@ -139,9 +198,23 @@ func goToYAML(v any) *yaml.Node {
 	case bool:
 		return &yaml.Node{Kind: yaml.ScalarNode, Tag: "!!bool", Value: strconv.FormatBool(x)}
 	case float64:
-		return &yaml.Node{Kind: yaml.ScalarNode, Tag: "!!float", Value: jsNumber(x)}
-	case json.Number:
-		return &yaml.Node{Kind: yaml.ScalarNode, Tag: "!!float", Value: x.String()}
+		tag := "!!float" // whole numbers are written as plain ints (otherwise yaml.v3 prints "!!float 100")
+		if x == math.Trunc(x) && math.Abs(x) < 1e21 {
+			tag = "!!int"
+		}
+		return &yaml.Node{Kind: yaml.ScalarNode, Tag: tag, Value: jsNumber(x)}
+	case string:
+		if tsLike.MatchString(x) { // dates stay unquoted, like the TypeScript writer; they are read back as strings
+			if probe := (&yaml.Node{}); probe.Encode(x) == nil && probe.Style == yaml.DoubleQuotedStyle {
+				return &yaml.Node{Kind: yaml.ScalarNode, Tag: "!!timestamp", Value: x}
+			}
+		}
+		n := &yaml.Node{}
+		_ = n.Encode(x)
+		if n.Style == yaml.SingleQuotedStyle { // the TypeScript writer (and most YAML tools) use double quotes
+			n.Style = yaml.DoubleQuotedStyle
+		}
+		return n
 	default:
 		n := &yaml.Node{}
 		_ = n.Encode(fmt.Sprint(x))
@@ -166,7 +239,7 @@ func SerializePage(p shared.Page) string {
 		if k == "dmOnly" && v == false {
 			continue
 		}
-		doc.Content = append(doc.Content, &yaml.Node{Kind: yaml.ScalarNode, Value: k}, goToYAML(v))
+		doc.Content = append(doc.Content, &yaml.Node{Kind: yaml.ScalarNode, Value: k}, goToYAML(v, k, p.KeyOrder))
 	}
 	var sb strings.Builder
 	enc := yaml.NewEncoder(&sb)

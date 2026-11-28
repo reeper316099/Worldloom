@@ -19,13 +19,14 @@ import (
 
 	"github.com/reeper316099/worldloom/internal/jsonstore"
 	"github.com/reeper316099/worldloom/internal/server"
+	"github.com/reeper316099/worldloom/internal/ui"
 )
 
 func main() {
 	data := flag.String("data", server.DefaultDataDir(), "data folder")
 	port := flag.Int("port", 0, "port on 127.0.0.1 (0 = any free port)")
 	token := flag.String("token", "", "API token (random when empty)")
-	static := flag.String("static", "", "folder with the built web UI to serve")
+	static := flag.String("static", "", "folder with the built web UI to serve (default: the UI embedded at build time)")
 	starters := flag.String("starters", "starter-worlds", "folder with starter worlds")
 	watch := flag.Bool("watch", true, "watch world folders for external edits")
 	verbose := flag.Bool("log", os.Getenv("WORLDLOOM_LOG") != "", "log requests to stderr as JSON lines")
@@ -52,6 +53,8 @@ func main() {
 	}
 	if *static != "" {
 		opts.Static = os.DirFS(*static)
+	} else {
+		opts.Static = ui.FS()
 	}
 	app := server.NewApp(opts)
 	ln, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", *port))

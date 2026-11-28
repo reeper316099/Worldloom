@@ -5,6 +5,7 @@ import { go, wPath } from '../router';
 import { useTypes, useWorld } from '../hooks';
 import { useApp } from '../store';
 import { CodeEditor } from '../components/CodeEditor';
+import { BlockEditor } from '../blockeditor/BlockEditor';
 import { RenameDialog } from '../components/RenameDialog';
 import { RevealPicker, type Reveal } from '../components/RevealPicker';
 import type { World } from '../api';
@@ -45,6 +46,10 @@ function Editor({ w, page }: { w: string; page: RawPage }) {
   const [state, setState] = useState<'saved' | 'saving' | 'dirty' | 'error'>('saved');
   const [renaming, setRenaming] = useState(false);
   const [vim, setVim] = useState(false);
+  const [view, setView] = useState<'blocks' | 'source'>(() => (localStorage.getItem('wl-editor-view') === 'source' ? 'source' : 'blocks'));
+  const [preview, setPreview] = useState(() => localStorage.getItem('wl-editor-preview') === '1');
+  useEffect(() => { try { localStorage.setItem('wl-editor-view', view); localStorage.setItem('wl-editor-preview', preview ? '1' : '0'); } catch { /* private mode */ } }, [view, preview]);
+  const showPreview = view === 'source' || preview;
   const [spell, setSpell] = useState(false);
   const dirty = useRef(false);
   const focus = useApp((s) => s.focus);
@@ -101,9 +106,14 @@ function Editor({ w, page }: { w: string; page: RawPage }) {
         <h2 style={{ margin: 0 }}>{page.title}</h2>
         <span className="muted" aria-live="polite">{state === 'saved' ? 'Saved' : state === 'saving' ? 'Saving…' : state === 'error' ? 'Error' : 'Unsaved changes'}</span>
         <span className="grow" />
-        <label className="row muted" style={{ fontSize: '.8rem' }}><input type="checkbox" style={{ width: 'auto' }} checked={vim} onChange={(e) => setVim(e.target.checked)} />Vim</label>
+        <div className="seg" role="group" aria-label="Editor view">
+          <button type="button" className={view === 'blocks' ? 'on' : ''} onClick={() => setView('blocks')} title="Block editor">Blocks</button>
+          <button type="button" className={view === 'source' ? 'on' : ''} onClick={() => setView('source')} title="Edit the Markdown source">Source</button>
+        </div>
+        {view === 'blocks' && <label className="row muted" style={{ fontSize: '.8rem' }}><input type="checkbox" style={{ width: 'auto' }} checked={preview} onChange={(e) => setPreview(e.target.checked)} />Preview</label>}
+        {view === 'source' && <label className="row muted" style={{ fontSize: '.8rem' }}><input type="checkbox" style={{ width: 'auto' }} checked={vim} onChange={(e) => setVim(e.target.checked)} />Vim</label>}
         <label className="row muted" style={{ fontSize: '.8rem' }}><input type="checkbox" style={{ width: 'auto' }} checked={spell} onChange={(e) => setSpell(e.target.checked)} />Spellcheck</label>
-        {world && <button className="btn ghost" title="Wrap the selection in a spoiler block" onClick={() => setBlockGate(blockGate === false ? undefined : false)}>▧ Spoiler block</button>}
+        {world && view === 'source' && <button className="btn ghost" title="Wrap the selection in a spoiler block" onClick={() => setBlockGate(blockGate === false ? undefined : false)}>▧ Spoiler block</button>}
         <button className="btn ghost" onClick={() => useApp.getState().toggleFocus()}>{focus ? 'Exit focus' : 'Focus'}</button>
         <button className="btn ghost" onClick={() => setRenaming(true)}>Rename</button>
       </div>
@@ -120,7 +130,7 @@ function Editor({ w, page }: { w: string; page: RawPage }) {
           <button className="btn ghost" onClick={() => setBlockGate(false)}>Cancel</button>
         </div>
       )}
-      <div className="editor">
+      <div className={`editor ${showPreview ? '' : 'no-preview'}`}>
         <div className="pane form">
           <label className="f">Status
             <select value={meta.status} onChange={(e) => { touch(); setMeta({ ...meta, status: e.target.value }); }}>
@@ -156,8 +166,12 @@ function Editor({ w, page }: { w: string; page: RawPage }) {
           ))}
           {!type?.fields.length && <div className="muted">This type has no fields.</div>}
         </div>
-        <div className="pane"><CodeEditor apiRef={editorApi} value={page.body} world={w} vimMode={vim} spell={spell} onChange={(v) => { touch(); setBody(v); }} /></div>
-        <div className="pane prev"><article className="prose" dangerouslySetInnerHTML={{ __html: html }} /></div>
+        <div className="pane">
+          {view === 'blocks'
+            ? <BlockEditor key={`blocks-${page.id}`} value={body} w={w} world={world} spell={spell} onChange={(v) => { if (v !== body) { touch(); setBody(v); } }} />
+            : <CodeEditor key={`source-${page.id}`} apiRef={editorApi} value={body} world={w} vimMode={vim} spell={spell} onChange={(v) => { touch(); setBody(v); }} />}
+        </div>
+        {showPreview && <div className="pane prev"><article className="prose" dangerouslySetInnerHTML={{ __html: html }} /></div>}
       </div>
       {renaming && <RenameDialog w={w} id={page.id} title={page.title} close={() => setRenaming(false)} onDone={(slug) => go(wPath(w, 'p', slug, 'edit'))} />}
     </>

@@ -1,3 +1,4 @@
+import { subscribeEvents } from './desktop';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { api, q, type EntityType, type ListItem, type World, type WorldSummary, type Hit } from './api';
@@ -29,11 +30,9 @@ export const useSearch = (w: string, text: string, kind: 'search' | 'suggest' = 
 export function useLiveEvents() {
   const qc = useQueryClient();
   useEffect(() => {
-    const cfg = window.worldloom ?? { baseUrl: '', token: 'dev-token' };
-    const es = new EventSource(`${cfg.baseUrl}/api/v1/events?access_token=${cfg.token}`);
     let t: number | undefined;
     // coalesce bursts of file/page events into one refresh
-    es.onmessage = () => { window.clearTimeout(t); t = window.setTimeout(() => void qc.invalidateQueries(), 300); };
-    return () => { window.clearTimeout(t); es.close(); };
+    const off = subscribeEvents(() => { window.clearTimeout(t); t = window.setTimeout(() => void qc.invalidateQueries(), 300); });
+    return () => { window.clearTimeout(t); off(); };
   }, [qc]);
 }

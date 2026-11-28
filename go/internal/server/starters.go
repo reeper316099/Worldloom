@@ -15,7 +15,7 @@ import (
 func countPages(dir string) int {
 	n := 0
 	_ = filepath.WalkDir(dir, func(_ string, d fs.DirEntry, err error) error {
-		if err == nil && !d.IsDir() && strings.HasSuffix(d.Name(), ".md") {
+		if err == nil && !d.IsDir() && strings.HasSuffix(d.Name(), ".md") && !iCloudDupRe.MatchString(d.Name()) {
 			n++
 		}
 		return nil

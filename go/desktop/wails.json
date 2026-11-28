@@ -1,0 +1,18 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Worldloom",
+  "outputfilename": "Worldloom",
+  "frontend:dir": "..",
+  "frontend:install": "",
+  "frontend:build": "go run ./cmd/webbuild && go run ./cmd/syncstarters",
+  "frontend:dev:watcher": "",
+  "frontend:dev:serverUrl": "",
+  "wailsjsdir": "",
+  "info": {
+    "companyName": "Worldloom",
+    "productName": "Worldloom",
+    "productVersion": "0.2.0",
+    "copyright": "",
+    "comments": "A local-first wiki for fictional worlds"
+  }
+}
