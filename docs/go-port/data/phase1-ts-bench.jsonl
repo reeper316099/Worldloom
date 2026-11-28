@@ -1,0 +1,7 @@
+{"name":"Slugify","nsPerOp":1065}
+{"name":"IsVisibleCheckpoint","nsPerOp":354}
+{"name":"CoerceFields","nsPerOp":662}
+{"name":"DecodeWorld","nsPerOp":12420}
+{"name":"StableStringify","nsPerOp":2817}
+{"name":"AESRoundTrip64K","nsPerOp":80650}
+{"name":"AtomicWrite4K","nsPerOp":4903235}

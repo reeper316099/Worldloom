@@ -1,0 +1,2 @@
+ts_tests_ms 1830
+go_tests_ms 1605
