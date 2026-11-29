@@ -15,7 +15,7 @@ func TestStarterPagesSerializeIdentically(t *testing.T) {
 	dup := regexp.MustCompile(` \d+\.md$`)
 	n := 0
 	_ = filepath.WalkDir("../../../starter-worlds", func(p string, d fs.DirEntry, err error) error {
-		if err != nil || d.IsDir() || !strings.HasSuffix(p, ".md") || !strings.Contains(p, "/pages/") || dup.MatchString(p) {
+		if err != nil || d.IsDir() || !strings.HasSuffix(p, ".md") || !strings.Contains(filepath.ToSlash(p), "/pages/") || dup.MatchString(p) {
 			return nil
 		}
 		b, _ := os.ReadFile(p)
