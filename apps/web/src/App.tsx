@@ -61,7 +61,7 @@ function useHotkeys(slug?: string) {
     const onKey = (e: KeyboardEvent) => {
       const mod = e.metaKey || e.ctrlKey;
       const t = e.target as HTMLElement;
-      const typing = t.matches('input, textarea, select') || t.closest('.cm-editor');
+      const typing = t.matches('input, textarea, select') || t.isContentEditable || !!t.closest('.cm-editor, [contenteditable="true"]');
       const k = e.key.toLowerCase();
       if (mod && k === 'k') { e.preventDefault(); s.openPalette('command'); }
       else if (mod && k === 'p' && slug) { e.preventDefault(); s.openPalette('open'); }

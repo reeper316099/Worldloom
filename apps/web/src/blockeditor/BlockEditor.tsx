@@ -20,6 +20,27 @@ interface Cmd { id: string; label: string; hint: string; icon: string; keywords?
 const para = (text = ''): PMNode => ({ type: 'paragraph', ...(text ? { content: [{ type: 'text', text }] } : {}) });
 const directive = (name: string, params = '', fence = ':::'): PMNode => ({ type: 'directive', attrs: { name, params, fence }, content: [para()] });
 
+/**
+ * Insert a block from the slash menu: it replaces the (now empty) line the command was typed on, and the cursor
+ * goes into the new block's first text position so you can type straight away.
+ */
+function insertBlock(e: Editor, node: PMNode | PMNode[]) {
+  const { $from } = e.state.selection;
+  const emptyLine = $from.parent.type.name === 'paragraph' && $from.parent.content.size === 0 && $from.depth > 0;
+  const from = emptyLine ? $from.before() : e.state.selection.from;
+  const to = emptyLine ? $from.after() : e.state.selection.to;
+  e.chain().focus().insertContentAt({ from, to }, node as never).run();
+  // first position inside the inserted block that can hold text
+  const doc = e.state.doc;
+  let target = -1;
+  doc.nodesBetween(from, Math.min(doc.content.size, from + 4 + JSON.stringify(node).length), (n, pos) => {
+    if (target >= 0) return false;
+    if (n.isTextblock && pos >= from) { target = pos + 1; return false; }
+    return true;
+  });
+  if (target > 0) e.chain().setTextSelection(target).focus().run();
+}
+
 function commands(world?: World): Cmd[] {
   const firstSource = world?.sources[0]?.id ?? 'wn';
   const cont = world?.continuities.map((c) => c.id) ?? ['canon'];
@@ -34,17 +55,17 @@ function commands(world?: World): Cmd[] {
     { id: 'quote', label: 'Quote', hint: '> quote', icon: '❝', run: (e) => e.chain().focus().toggleBlockquote().run() },
     { id: 'code', label: 'Code', hint: 'Code block', icon: '</>', run: (e) => e.chain().focus().toggleCodeBlock().run() },
     { id: 'hr', label: 'Divider', hint: '---', icon: '—', keywords: 'line rule', run: (e) => e.chain().focus().setHorizontalRule().run() },
-    { id: 'spoiler', label: 'Spoiler block', hint: 'Hidden until the reader gets there', icon: '▧', keywords: 'gate reveal', run: (e) => e.chain().focus().insertContent(directive('spoiler', `{src="${firstSource}" at=1}`)).run() },
-    { id: 'continuity', label: 'Continuity block', hint: 'Only in some continuities', icon: '⑂', keywords: 'canon version', run: (e) => e.chain().focus().insertContent(directive('continuity', `{ids="${cont[0]}"}`)).run() },
-    { id: 'diff', label: 'Continuity diff', hint: 'Side-by-side per continuity', icon: '⇄', keywords: 'compare', run: (e) => e.chain().focus().insertContent({ type: 'directive', attrs: { name: 'diff', params: '', fence: '::::' }, content: cont.slice(0, 2).map((c) => directive('continuity', `{ids="${c}"}`)) }).run() },
-    { id: 'dm', label: 'DM-only block', hint: 'Hidden in player view', icon: '🎲', keywords: 'gm secret', run: (e) => e.chain().focus().insertContent(directive('dm')).run() },
-    { id: 'callout', label: 'Callout', hint: 'Highlighted note', icon: '💡', keywords: 'note tip warning', run: (e) => e.chain().focus().insertContent(directive('callout', '{type="note"}')).run() },
-    { id: 'infobox', label: 'Infobox', hint: 'The page’s field box', icon: '▤', run: (e) => e.chain().focus().insertContent({ type: 'macroBlock', attrs: { raw: '{{infobox}}' } }).run() },
-    { id: 'toc', label: 'Table of contents', hint: 'Lists the headings', icon: '☰', run: (e) => e.chain().focus().insertContent({ type: 'macroBlock', attrs: { raw: '{{toc}}' } }).run() },
-    { id: 'embed', label: 'Embed a page', hint: 'Show another page’s section', icon: '⧉', keywords: 'transclude', run: (e) => e.chain().focus().insertContent({ type: 'macroBlock', attrs: { raw: '{{embed: Page#Section}}' } }).run() },
+    { id: 'spoiler', label: 'Spoiler block', hint: 'Hidden until the reader gets there', icon: '▧', keywords: 'gate reveal', run: (e) => insertBlock(e, directive('spoiler', `{src="${firstSource}" at=1}`)) },
+    { id: 'continuity', label: 'Continuity block', hint: 'Only in some continuities', icon: '⑂', keywords: 'canon version', run: (e) => insertBlock(e, directive('continuity', `{ids="${cont[0]}"}`)) },
+    { id: 'diff', label: 'Continuity diff', hint: 'Side-by-side per continuity', icon: '⇄', keywords: 'compare', run: (e) => insertBlock(e, { type: 'directive', attrs: { name: 'diff', params: '', fence: '::::' }, content: cont.slice(0, 2).map((c) => directive('continuity', `{ids="${c}"}`)) }) },
+    { id: 'dm', label: 'DM-only block', hint: 'Hidden in player view', icon: '🎲', keywords: 'gm secret', run: (e) => insertBlock(e, directive('dm')) },
+    { id: 'callout', label: 'Callout', hint: 'Highlighted note', icon: '💡', keywords: 'note tip warning', run: (e) => insertBlock(e, directive('callout', '{type="note"}')) },
+    { id: 'infobox', label: 'Infobox', hint: 'The page’s field box', icon: '▤', run: (e) => insertBlock(e, [{ type: 'macroBlock', attrs: { raw: '{{infobox}}' } }, para()]) },
+    { id: 'toc', label: 'Table of contents', hint: 'Lists the headings', icon: '☰', run: (e) => insertBlock(e, [{ type: 'macroBlock', attrs: { raw: '{{toc}}' } }, para()]) },
+    { id: 'embed', label: 'Embed a page', hint: 'Show another page’s section', icon: '⧉', keywords: 'transclude', run: (e) => insertBlock(e, [{ type: 'macroBlock', attrs: { raw: '{{embed: Page#Section}}' } }, para()]) },
     { id: 'cite', label: 'Citation', hint: 'Source chip', icon: '📖', keywords: 'source src', run: (e) => e.chain().focus().insertContent({ type: 'macro', attrs: { raw: `{{src: ${world?.sources[0]?.name ?? 'Source'} 1}}` } }).run() },
     { id: 'claim', label: 'Claim', hint: 'Mark a confirmed / theory claim', icon: '⟨⟩', keywords: 'theory fact', run: (e) => e.chain().focus().insertContent([{ type: 'macro', attrs: { raw: '{{claim: confirmed}}' } }, { type: 'text', text: 'claim' }, { type: 'macro', attrs: { raw: '{{/claim}}' } }]).run() },
-    { id: 'raw', label: 'Markdown block', hint: 'Write raw Markdown (tables, footnotes…)', icon: 'M↓', keywords: 'table raw source', run: (e) => e.chain().focus().insertContent({ type: 'rawBlock', content: [{ type: 'text', text: '| a | b |\n| - | - |\n|   |   |' }] }).run() },
+    { id: 'raw', label: 'Markdown block', hint: 'Write raw Markdown (tables, footnotes…)', icon: 'M↓', keywords: 'table raw source', run: (e) => insertBlock(e, { type: 'rawBlock', content: [{ type: 'text', text: '| a | b |\n| - | - |\n|   |   |' }] }) },
   ];
 }
 
@@ -189,7 +210,7 @@ export function BlockEditor({ value, onChange, world, w, spell }: { value: strin
       </div>
       {/* tippy moves the bubble element out of the tree, so it gets a wrapper of its own */}
       <div>{editor && (
-        <BubbleMenu editor={editor} tippyOptions={{ duration: 120 }} shouldShow={({ editor: e, state }) => !state.selection.empty && !e.isActive('codeBlock') && !e.isActive('rawBlock') && !(state.selection instanceof NodeSelection)}>
+        <BubbleMenu editor={editor} tippyOptions={{ duration: 120, aria: { content: null, expanded: false } }} shouldShow={({ editor: e, state }) => !state.selection.empty && !e.isActive('codeBlock') && !e.isActive('rawBlock') && !(state.selection instanceof NodeSelection)}>
           <div className="be-bubble">
             <button type="button" className={editor.isActive('bold') ? 'on' : ''} onClick={() => editor.chain().focus().toggleBold().run()}><b>B</b></button>
             <button type="button" className={editor.isActive('italic') ? 'on' : ''} onClick={() => editor.chain().focus().toggleItalic().run()}><i>I</i></button>

@@ -1,4 +1,5 @@
-import { test, expect, _electron as electron, type ElectronApplication, type Page } from '@playwright/test';
+import { test, expect, chromium, webkit, type Browser, type Page } from '@playwright/test';
+import { spawn, type ChildProcess } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { mkdtempSync, rmSync, existsSync } from 'node:fs';
@@ -9,16 +10,35 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = mkdtempSync(path.join(os.tmpdir(), 'wl-e2e-'));
 const W = 'the-ashen-ascent';
-let app: ElectronApplication;
+let browser: Browser;
+let server: ChildProcess | undefined;
 let page: Page;
+const TOKEN = 'e2e-' + Math.random().toString(36).slice(2);
+const bin = path.join(root, 'go', 'bin', process.platform === 'win32' ? 'worldloom-server.exe' : 'worldloom-server');
 
+/**
+ * The desktop shell (Wails) uses the OS webview, which Playwright cannot drive; it has its own hidden smoke test
+ * (go/desktop/smoke.sh). Here the same Go server + embedded UI runs headless in Chromium, with the token injected
+ * the way the desktop bridge injects it.
+ */
 async function launch() {
-  app = await electron.launch({
-    args: [path.join(root, 'apps/desktop'), ...(process.env.CI ? ['--no-sandbox'] : [])],
-    env: { ...process.env, WORLDLOOM_DATA_DIR: dataDir },
+  server = spawn(bin, ['-data', dataDir, '-port', '0', '-token', TOKEN, '-starters', path.join(root, 'starter-worlds')], { stdio: ['ignore', 'pipe', 'inherit'] });
+  const port: number = await new Promise((resolve, reject) => {
+    server!.once('error', reject);
+    server!.stdout!.once('data', (d: Buffer) => resolve(JSON.parse(d.toString().split('\n')[0]!).port));
   });
-  page = await app.firstWindow();
-  await page.setViewportSize({ width: 1400, height: 900 });
+  browser ??= await (process.env.E2E_BROWSER === 'webkit' ? webkit : chromium).launch(); // webkit ~ the macOS desktop webview
+  page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+  await page.addInitScript((tok) => { (window as unknown as { worldloom: object }).worldloom = { baseUrl: '', token: tok }; }, TOKEN);
+  await page.goto(`http://127.0.0.1:${port}/`);
+}
+async function stop() {
+  await page?.close().catch(() => undefined);
+  if (server && server.exitCode === null) {
+    const done = new Promise((r) => server!.once('exit', r));
+    server.kill();
+    await done;
+  }
 }
 const api = (p: string) => page.evaluate(async (path) => {
   const c = (window as unknown as { worldloom: { baseUrl: string; token: string } }).worldloom;
@@ -26,7 +46,7 @@ const api = (p: string) => page.evaluate(async (path) => {
   return { status: r.status, text: await r.text() };
 }, p);
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
-// Electron pages cannot open extra targets, so run axe in-page (CDP evaluate is not subject to the app's CSP).
+// run axe in-page (CDP evaluate is not subject to the app's CSP)
 const shot = async (name: string) => { if (process.env.SCREENSHOTS) await page.screenshot({ path: path.join(root, 'docs/screenshots', `${name}.png`) }); };
 const a11y = async (label: string) => {
   await page.evaluate(axeSource);
@@ -39,7 +59,7 @@ const a11y = async (label: string) => {
 };
 
 test.describe.configure({ mode: 'serial' });
-test.afterAll(async () => { await app?.close().catch(() => undefined); rmSync(dataDir, { recursive: true, force: true }); });
+test.afterAll(async () => { await stop(); await browser?.close(); rmSync(dataDir, { recursive: true, force: true }); });
 
 test('first run: onboarding, demo world, progress, spoiler hiding', async () => {
   const t0 = Date.now();
@@ -90,22 +110,36 @@ test('first run: onboarding, demo world, progress, spoiler hiding', async () => 
   await expect(prose).toContainText('splinter of the Cold Furnace');
 });
 
-test('editing: [[ autocomplete, autosave, rename with link rewrite, continuity switch', async () => {
+test('editing: block editor, [[ autocomplete, autosave, rename with link rewrite, continuity switch', async () => {
   await page.getByRole('button', { name: /Reader mode/ }).click(); // back to author
   await page.goto(`${page.url().split('#')[0]}#/w/${W}/p/tamsin-quill/edit`);
-  const editor = page.locator('.cm-content');
+  const editor = page.locator('.be-doc');
+  await expect(editor).toBeVisible();
+  await expect(page.getByText('Saved', { exact: true })).toBeVisible(); // opening a page is not an edit
   await editor.click();
-  await page.keyboard.press('Control+End');
-  await page.keyboard.type('\n\nShe lives in [[Ashm');
-  // wait until the completion list is settled and the right entry is selected (slow CI otherwise turns Enter into a newline)
-  await expect(page.locator('.cm-tooltip-autocomplete li[aria-selected="true"]')).toContainText('Ashmere');
-  // Accept by clicking: keyboard accept is ignored for a moment after each (re)render of the list (interactionDelay),
-  // which makes Enter racy on slow runners; the mouse path has no such delay.
-  await page.locator('.cm-tooltip-autocomplete li[aria-selected="true"]').click();
-  await expect(editor).toContainText('[[Ashmere]]');
-  await expect(page.locator('.prose a.wikilink', { hasText: 'Ashmere' })).toBeVisible(); // live preview
+  await page.keyboard.press('ControlOrMeta+End'); // end of the document
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('She lives in [[Ashm');
+  const opt = page.locator('.be-menu button.on');
+  await expect(opt).toContainText('Ashmere');
+  await opt.click();
+  await expect(editor.locator('.be-wiki', { hasText: 'Ashmere' })).toBeVisible();
+  // slash menu: a spoiler block, gated by default
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('/spoil');
+  await expect(page.locator('.be-menu button.on')).toContainText('Spoiler block');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('E2E hidden note');
+  await expect(editor.locator('.be-directive', { hasText: 'E2E hidden note' })).toContainText('until');
   await expect(page.getByText('Saved', { exact: true })).toBeVisible({ timeout: 15_000 });
+  const body = JSON.parse((await api(`/worlds/${W}/pages/tamsin-quill/raw?mode=author`)).text).body as string;
+  expect(body).toContain('She lives in [[Ashmere]]');
+  expect(body).toMatch(/:::spoiler\{src="wn" at=1\}\nE2E hidden note\n:::/);
   await a11y('editor');
+  // the Source view still edits raw Markdown
+  await page.getByRole('button', { name: 'Source', exact: true }).click();
+  await expect(page.locator('.cm-content')).toContainText('E2E hidden note');
+  await page.getByRole('button', { name: 'Blocks', exact: true }).click();
 
   // rename "Ember Ledger" -> "Ash Ledger" and rewrite inbound links
   await page.goto(`${page.url().split('#')[0]}#/w/${W}/p/ember-ledger`);
@@ -141,7 +175,7 @@ test('timeline and graph render; restart persists everything', async () => {
   await page.goto(`${page.url().split('#')[0]}#/w/${W}/tiers`);
   await expect(page.locator('.ladder .tier').first()).toBeVisible();
 
-  await app.close();
+  await stop();
   expect(existsSync(path.join(dataDir, 'worlds', W, 'pages', 'item', 'ash-ledger.md'))).toBe(true);
   await launch();
   await expect(page.getByRole('heading', { name: 'Your worlds' })).toBeVisible();
@@ -153,7 +187,7 @@ test('timeline and graph render; restart persists everything', async () => {
   // security: the API refuses requests without the per-launch token
   const noAuth = await page.evaluate(async () => (await fetch(`${(window as unknown as { worldloom: { baseUrl: string } }).worldloom.baseUrl}/api/v1/worlds`)).status);
   expect(noAuth).toBe(401);
-  // renderer is sandboxed: no Node globals
+  // the page has no Node globals
   expect(await page.evaluate(() => typeof (window as unknown as { require?: unknown }).require + typeof (window as unknown as { process?: unknown }).process)).toBe('undefinedundefined');
 });
 
@@ -189,4 +223,37 @@ test('encrypted world: encrypt, lock, unlock (UI), files unreadable on disk', as
   await expect(page.getByRole('heading', { name: 'The Ashen Ascent' })).toBeVisible();
   await page.goto(`${base}#/w/${W}/p/kael-marrow`);
   await expect(page.getByRole('heading', { name: 'Kael Marrow' })).toBeVisible();
+});
+
+test('world folders: nest, move by drag and drop and by menu, survive restart', async () => {
+  const base = page.url().split('#')[0];
+  await page.goto(`${base}#/`);
+  await page.getByRole('button', { name: 'All worlds' }).first().click();
+  await page.getByRole('button', { name: 'New folder', exact: true }).click();
+  await page.getByLabel('Folder name').fill('Series');
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: '📁 Series', exact: true }).click();
+  await page.getByRole('button', { name: 'New folder', exact: true }).click();
+  await page.getByLabel('Folder name').fill('Manhwa');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('treeitem', { name: '📁 Manhwa' })).toBeVisible();
+  await a11y('folders');
+  // move by drag and drop onto the nested folder
+  await page.getByRole('button', { name: 'All worlds' }).first().click();
+  const card = page.locator('.world-card').first();
+  const name = (await card.locator('h3').textContent())!.replace(/^[🔒🔓] /u, '');
+  await card.dragTo(page.locator('.ft-row', { hasText: 'Manhwa' }));
+  await page.getByRole('button', { name: '📁 Manhwa', exact: true }).click();
+  await expect(page.locator('.world-card', { hasText: name })).toBeVisible();
+  await expect(page.locator('.folder-crumbs')).toContainText('Series');
+  // and back out with the keyboard-friendly menu
+  await page.locator('.world-card', { hasText: name }).getByLabel('Move to folder').selectOption({ label: 'No folder' });
+  await expect(page.locator('.world-card', { hasText: name })).toHaveCount(0);
+  const folders = JSON.parse((await api('/folders')).text) as { folders: Array<{ name: string; parentId?: string }> };
+  const series = folders.folders.find((f) => f.name === 'Series')!;
+  expect(folders.folders.find((f) => f.name === 'Manhwa')?.parentId).toBeTruthy();
+  expect(series.parentId).toBeUndefined();
+  await stop();
+  await launch();
+  expect(JSON.parse((await api('/folders')).text).folders.map((f: { name: string }) => f.name).sort()).toEqual(['Manhwa', 'Series']);
 });

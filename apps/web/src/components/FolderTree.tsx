@@ -101,10 +101,10 @@ export function FolderTree({ folders, worlds, selected, onSelect }: { folders: F
 
   return (
     <nav className="folder-tree" aria-label="World folders">
-      <div className="ft-head"><span>Folders</span><button type="button" className="btn ghost" title="New folder" onClick={() => void create(selected !== ALL && selected !== UNFILED ? selected : undefined)}>＋ Folder</button></div>
+      <div className="ft-head"><span>Folders</span><button type="button" className="btn ghost" title="New folder" aria-label="New folder" onClick={() => void create(selected !== ALL && selected !== UNFILED ? selected : undefined)}>＋ Folder</button></div>
       <ul role="tree">
-        <li><div className={`ft-row ${selected === ALL ? 'on' : ''}`}><span className="ft-chev" /><button type="button" className="ft-name" onClick={() => onSelect(ALL)}>🌐 All worlds</button><span className="ft-count">{worlds.length}</span></div></li>
-        <li><div className={`ft-row ${selected === UNFILED ? 'on' : ''} ${over === UNFILED ? 'drop' : ''}`} {...dropProps(null)}><span className="ft-chev" /><button type="button" className="ft-name" onClick={() => onSelect(UNFILED)} title="Worlds not in any folder (drop here to take a world out of its folder)">🗂 Unfiled</button><span className="ft-count">{worlds.filter((w) => !w.folder).length || ''}</span></div></li>
+        <li role="treeitem" aria-selected={selected === ALL}><div className={`ft-row ${selected === ALL ? 'on' : ''}`}><span className="ft-chev" /><button type="button" className="ft-name" onClick={() => onSelect(ALL)}>🌐 All worlds</button><span className="ft-count">{worlds.length}</span></div></li>
+        <li role="treeitem" aria-selected={selected === UNFILED}><div className={`ft-row ${selected === UNFILED ? 'on' : ''} ${over === UNFILED ? 'drop' : ''}`} {...dropProps(null)}><span className="ft-chev" /><button type="button" className="ft-name" onClick={() => onSelect(UNFILED)} title="Worlds not in any folder (drop here to take a world out of its folder)">🗂 Unfiled</button><span className="ft-count">{worlds.filter((w) => !w.folder).length || ''}</span></div></li>
         {childrenOf(folders, undefined).map((f) => node(f, 0))}
       </ul>
       {folders.length === 0 && <p className="muted ft-hint">Make folders to sort your worlds. Drag a world onto a folder to move it; folders can go inside folders.</p>}
