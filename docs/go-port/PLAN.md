@@ -20,4 +20,4 @@ Goal: replace Electron + Node with Go, keep every feature and the on-disk format
 | 3 | Server: manager, repo, search, visibility, infobox, visual tools, transfer, sync, encryption, Lorekeeper link, all routes | ported API and leak suites pass; the same black-box HTTP parity script passes against both servers |
 | 4 | Wails desktop shell, menus, window state, single instance, token bridge, Node-free web build, AppFlowy-style block editor | the app runs from `wails build`, with no Node anywhere; Markdown round-trips losslessly through the block editor for every starter page |
 | 5 | Virtual nested folders for worlds (API + UI) | tests and an e2e check pass |
-| 6 | Packaging for 3 OSes + CI, e2e against the Go app, remove the TypeScript/Electron code, final docs | CI green, final report |
+| 6 | Packaging for 3 OSes + CI, e2e against the Go app, remove the TypeScript/Electron code, final docs | done: see phase-6-final.md |

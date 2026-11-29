@@ -11,7 +11,7 @@ Filtering happens in the API (`mode=reader` is the default; `mode=author` must b
 
 Config endpoints (`/worlds/:w`, `/arcs`) mask arc names/summaries and gated tier systems in reader mode; the UI requests `mode=author` for them only on configuration screens (canon manager, progress panel).
 
-## Leak suite (`packages/server/test/leaks.test.ts`)
+## Leak suite (`go/internal/server/leaks_test.go`)
 Installs both demo worlds at zero progress with `hideTitles` on, walks **every registered GET route** (all pages × ids/slugs, search with probe terms, compare, cards, relations…) in default and player mode, and fails on any gated string or gated title. A route table check fails the build if a GET route is added without being classified `filtered`, `author-only`, `safe` or `skip`. A control test proves the check can fail (with `showAll` every secret renders), and mutating the visibility code makes the suite fail.
 
 Not yet covered because the features don't exist yet: graph, timeline, tier ladders (M7), exports (M8). They must be added to the classification table when built.

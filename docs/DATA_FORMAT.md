@@ -1,4 +1,4 @@
-# Data format (M1–M2)
+# Data format
 
 Data dir: `WORLDLOOM_DATA_DIR`, else `%APPDATA%\Worldloom` / `~/Library/Application Support/Worldloom` / `$XDG_CONFIG_HOME|~/.config/Worldloom`.
 
@@ -9,6 +9,8 @@ worlds/<slug>/pages/<type>/<slug>.md
 worlds/<slug>/relations.json
 worlds/<slug>/assets/<hash>.<ext>
 worlds/<slug>/history/<page-id>/<ts>.json    revisions (+ _tx/ undo journals)
+config/settings.json                app settings
+config/folders.json                 world folders: { folders: [{id, name, parentId?, order}], worlds: {slug: folderId} }
 backups/                            rolling zips (keep 20) + per-file .bak snapshots
 ```
 
@@ -23,6 +25,8 @@ Syntax: `[[Page]]`, `[[Page|label]]`, `[[Page#Section]]`, `[[type:Character/Name
 ## Type packs & starter worlds
 
 A type pack is JSON: `{ kind: "worldloom-type-pack", name, description, types: [EntityType] }`; import modes: add new only, overwrite same slug, replace all (blocked if pages still use a removed type).
-Built-in packs live in `packages/server/src/packs.ts` and are exported to `starter-worlds/type-packs/`.
-Starter worlds (100% original content) are authored in `starter-worlds/src/*.ts` and generated into world folders with `npx tsx starter-worlds/src/build.ts`; a test fails if the committed files drift from the definitions.
+Built-in packs ship inside the server (`go/internal/server/data/packs.json`) and are also in `starter-worlds/type-packs/`.
+Starter worlds (100% original content) are plain world folders in `starter-worlds/`; edit them like any world. `go test` checks that every starter page loads, renders without stray directive fences, and re-serializes byte for byte.
 `:::dm` blocks and `dmOnly: true` pages are hidden in player view (`player=1`).
+
+World folders are virtual: a world's files never move when you put it in a folder. Deleting a folder moves its worlds and subfolders up one level; nesting is limited to 8 levels.

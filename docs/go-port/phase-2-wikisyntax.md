@@ -51,3 +51,5 @@ The first Go link extractor was 3× **slower** than the TS one. Go's regex engin
 
 ## Raw data
 [data/phase2-ts-bench.jsonl](data/phase2-ts-bench.jsonl), [data/phase2-go-bench.txt](data/phase2-go-bench.txt), [data/phase2-tests.txt](data/phase2-tests.txt). Regenerate the fixture with `npx tsx go/bench/gen-wikisyntax-fixture.ts`. Re-run the benchmarks with `go/bench/run-phase2.sh`.
+
+> The TypeScript side of these benchmarks was removed in Phase 6; check out the `ts-final` tag to re-run it.

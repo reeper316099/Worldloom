@@ -38,3 +38,5 @@ The Go source is longer. Go has no zod, so the validation rules are written out 
 
 ## Raw data
 [data/phase1-ts-bench.jsonl](data/phase1-ts-bench.jsonl), [data/phase1-go-bench.txt](data/phase1-go-bench.txt), [data/phase1-tests.txt](data/phase1-tests.txt). Reproduce with `go/bench/run-phase1.sh`.
+
+> The TypeScript side of these benchmarks was removed in Phase 6; check out the `ts-final` tag to re-run it.

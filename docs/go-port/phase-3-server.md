@@ -110,3 +110,5 @@ The Go code has more lines because `gofmt` puts one statement per line and Go sp
 - Test log: [data/phase3-tests.txt](data/phase3-tests.txt).
 
 Re-run everything with `go/bench/run-phase3.sh`. The parity harness needs the bundled TS server (`go/bin/ts-server.mjs`, see Phase 0).
+
+> The TypeScript side of these benchmarks was removed in Phase 6; check out the `ts-final` tag to re-run it.

@@ -7,6 +7,7 @@ A local-first desktop wiki builder for deep fictional lore: manhwa / manhua / an
 - **Real wiki mechanics** — `[[links]]`, backlinks, aliases/redirects, red links, infoboxes, categories, page history, rename-with-link-rewrite (undoable).
 - **Visual lore tools** — relationship graph, hierarchies, parallel-track timeline, power-tier ladders, compare tool, tier-list boards.
 - **Private** — no accounts, no telemetry, **zero network calls** (the optional Lorekeeper link is loopback-only and off by default). Worlds are plain Markdown + JSON in your app-data folder, optionally **encrypted** per world.
+- **Block editor** — an AppFlowy-style editor with a slash menu, `[[link]]` chips, drag handles and spoiler / continuity / DM blocks, saving to plain Markdown (with a Source view for raw editing).
 - **Share & sync without a cloud** — spoiler-safe bundles, three-way merges with conflict pages, shared-folder sync, and a Lorekeeper progress link ([details](docs/PRIVACY_AND_SYNC.md)).
 
 | Reader mode (spoilers hidden) | Timeline (one track per continuity) |
@@ -18,16 +19,19 @@ A local-first desktop wiki builder for deep fictional lore: manhwa / manhua / an
 
 ## Run it
 
+You need **Go 1.26+** (and the [Wails CLI](https://wails.io) for the desktop app). No Node is needed to build or run Worldloom.
+
 ```bash
-npm install
-npm run dev          # API (127.0.0.1:4777) + web UI (http://localhost:5173); data in ./.dev-data
-npm start            # build and launch the Electron app (apps/desktop)
-npm test             # unit, API, spoiler-leak and performance suites
-npm run e2e          # Playwright against the built Electron app (needs a display; xvfb on Linux)
-npm run dist         # installers for the current OS (apps/desktop/release)
+cd go
+go run ./cmd/webbuild                 # build the web UI (downloads the locked UI packages once, checks their hashes)
+go run ./cmd/worldloom-server         # API + UI in your browser at the printed port
+cd desktop && wails build             # the desktop app (go/desktop/build/bin)
+go test ./...                         # unit, API, spoiler-leak, sync, encryption and performance suites
 ```
 
-Requires Node 22. Open a **demo world** from the home screen, or create your own from a template.
+For UI work with hot reload (this part uses Node 22): `npm install && npm run dev` runs the Go server on `127.0.0.1:4777` and Vite on `http://localhost:5173`. `npm run e2e` runs the Playwright end-to-end tests in headless Chromium against the Go server.
+
+Open a **demo world** from the home screen, or create your own from a template. Sort worlds into **folders** (folders can be nested) from the sidebar on the home screen.
 
 ## Where is my data?
 
@@ -39,7 +43,11 @@ Requires Node 22. Open a **demo world** from the home screen, or create your own
 
 ## Builds are unsigned
 
-Installers are not notarized yet. The macOS app is **ad-hoc signed** (a build hook does this), so Gatekeeper shows “unidentified developer” instead of “damaged”: right-click the app → Open, or allow it in System Settings → Privacy & Security. If macOS still says the app is damaged (a quarantine flag on a downloaded copy), run `xattr -cr /Applications/Worldloom.app` once. Windows SmartScreen will warn (More info → Run anyway). To add signing later: set `CSC_LINK`/`CSC_KEY_PASSWORD` (+ `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID` for notarization) as GitHub secrets and add a `mac.notarize` block / Windows certificate to the `build` section of `apps/desktop/package.json`; the release workflow already passes them through.
+Release builds (macOS universal `.app`, Windows `.exe`, Linux binary) come from the release workflow and are not signed or notarized yet. On macOS right-click the app → Open, or allow it in System Settings → Privacy & Security; if macOS says the app is damaged (a quarantine flag on a downloaded copy), run `xattr -cr /Applications/Worldloom.app` once. Windows SmartScreen will warn (More info → Run anyway). The Linux build needs the system WebKitGTK 4.1 library (`libwebkit2gtk-4.1`).
+
+## History
+
+Worldloom started as a TypeScript/Electron app and was ported to Go in six phases; the reports with speed and size comparisons are in [docs/go-port](docs/go-port/). The last TypeScript version is tagged `ts-final`.
 
 ## License / content
 

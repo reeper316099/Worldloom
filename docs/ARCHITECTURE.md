@@ -1,125 +1,37 @@
 # Architecture
 
 ```
-apps/desktop    Electron shell: main (window, menu, hardening) + preload (token bridge)
-apps/web        React 18 + Vite + TS UI (TanStack Query, Zustand, CodeMirror 6, sigma.js)
-packages/server Fastify API on 127.0.0.1 (ephemeral port, per-launch bearer token) + domain logic
-packages/jsonstore  Standalone storage engine (extractable; atomic writes, mutex, watcher, migrations, backups)
-packages/wikisyntax Markdown + wiki extensions: parse, render (sanitized), redact, link extract/rewrite
-packages/shared Zod schemas/types, reveal evaluator, field coercion, APP_NAME
-starter-worlds  Original demo worlds (TS definitions -> generated world folders) + type packs
-e2e             Playwright tests that drive the built Electron app
+go/internal/shared      data model, validation, slugs, the spoiler reveal evaluator, field coercion, APP_NAME
+go/internal/jsonstore   storage engine: atomic writes, per-key locks, encryption codec, backups, watcher, migrations
+go/internal/wikisyntax  Markdown + wiki extensions (goldmark): render (sanitized), redact, link extract/rewrite, claims
+go/internal/server      worlds, pages, search, spoiler filtering, visual tools, import/export, sync, encryption,
+                        Lorekeeper link, world folders, and the /api/v1 HTTP API
+go/internal/ui          the built web UI, embedded into the binaries
+go/cmd/worldloom-server the API + UI as a standalone server (browser use, development, e2e)
+go/desktop              the desktop app (Wails v2, OS webview)
+go/cmd/webbuild         Node-free UI build: locked npm packages (hash-checked) + esbuild's Go API
+apps/web                React 18 UI (TanStack Query, Zustand, TipTap block editor, CodeMirror 6, sigma.js)
+starter-worlds          original demo worlds (plain Markdown + JSON) and type packs
+e2e                     Playwright tests: the Go server + UI in headless Chromium
 ```
 
-## Runtime
-1. `desktop.ts` takes the single-instance lock, resolves the data dir, starts the server in-process (`startServer`) on port 0 with a random 24-byte token, and serves the built UI **from the same origin** with a strict CSP header.
-2. The preload asks the main process for `{baseUrl, token}` over sync IPC (answered only to our window) and exposes it with `contextBridge`. The renderer has no Node access (`sandbox`, `contextIsolation`, no `nodeIntegration`).
-3. The UI talks to `/api/v1/...` with the bearer token. SSE (`/events`) pushes id-only change notifications; the UI coalesces them into refetches.
+## Runtime (desktop)
+1. `go/desktop` resolves the data folder (`WORLDLOOM_DATA_DIR`, the folder chosen in Settings, or the OS app-data folder), takes the instance lock, unpacks the embedded starter worlds and starts the world manager.
+2. The UI and `/api/v1` are served **in-process** through Wails' asset handler, so no TCP port is opened. Every API request still carries a per-launch random bearer token, which the page gets from a Go binding (`window.go.main.Desktop.Config()`).
+3. Live updates (`page-changed`, `world-changed`, `folders-changed`, …) are pushed as Wails runtime events; they carry ids only. In a browser (`worldloom-server`) the same events arrive over SSE.
+4. Native menus send actions to the page as events; folder pickers, "show data folder" and "change data folder" are bindings. Window geometry is saved in `window-state.json`.
 
 ## Server
-- `manager.ts` owns the data dir: worlds, settings, starter installs, backup import. One `WorldRepo` per world (in-flight opens are shared).
-- `repo.ts` is the heart: pages as `.md` files ⇄ in-memory maps; name/alias/redirect resolution; incremental link index; MiniSearch (author index + per-viewer reader indexes updated incrementally); revisions; undo journals; health report; import/rename transactions.
-- `visibility.ts` / `visual.ts` / `transfer.ts` apply the spoiler model to every read path (see SPOILERS.md). Every route declares a `mode` (`reader` default, `author` explicit).
-- Storage: all writes go through `jsonstore` (tmp → fsync → rename, per-key mutex). Corrupt JSON is quarantined and restored from rolling backups; invalid hand edits are reported with file/line and never replace in-memory state.
+- `manager.go` owns the data folder: worlds (one `WorldRepo` each; concurrent first opens share one load), settings, starter installs, backup import, encryption (lock/unlock/enable/disable, auto-lock) and **world folders** (`folders.go`, `config/folders.json`; worlds stay flat on disk).
+- `repo.go` / `repo_write.go` are the core: page files ⇄ in-memory maps (loaded with a parallel reader), name/alias/redirect resolution with a cache, incremental link index, the BM25 search index (author index + per-viewer reader indexes updated incrementally; scores match MiniSearch), revisions, undo journals, rename with link rewrite, health report and imports. Each repo serializes its operations with one mutex.
+- `visibility.go`, `visual.go` and `transfer.go` apply the spoiler model to every read path (see SPOILERS.md). Every route takes a `mode` (`reader` by default, `author` explicitly); `leaks_test.go` walks every GET route as a reader and fails on any gated text, and fails when a new route is not classified.
+- All writes go through `jsonstore` (temp file → fsync → rename, per-key lock). Corrupt JSON is quarantined and restored from rolling backups; invalid hand edits are reported with file and line and never replace in-memory state. Saving a page keeps untouched frontmatter byte-for-byte (key order, number and date formatting).
 
 ## Frontend
-Hash-routed SPA. World config (`useWorld`) is fetched with `mode=author` only on configuration screens; all content queries are keyed by mode/continuity so switching spoiler mode refetches from the server.
+Hash-routed SPA. Content queries are keyed by mode and continuity, so switching spoiler mode refetches from the server. Page bodies are edited in a block editor (`apps/web/src/blockeditor`) that converts Markdown to blocks and back losslessly: any block it cannot round-trip exactly is kept as an editable raw-Markdown block.
 
 ## Build / release
-`scripts/build-desktop.mjs`: `vite build` → esbuild bundles main + preload (CJS) → copies renderer and starter worlds into `apps/desktop/dist`. `electron-builder` packages that (asar disabled so starter worlds copy as plain files). No native modules.
+`go run ./cmd/webbuild` reads `package-lock.json`, downloads only the UI's production packages from their `resolved` URLs, checks every tarball against the lockfile integrity hash, and bundles the UI with esbuild into `go/internal/ui/dist` (hashed file names). `wails build` (in `go/desktop`) runs that and `syncstarters`, then compiles the app. The release workflow builds macOS (universal), Windows and Linux.
 
-## Performance (tested in `packages/server/test/perf.test.ts`)
-5,000 pages / 20,000 edges: open ≈ 1.8 s, author search ≈ 2 ms, reader search ≈ 20 ms, page view ≈ 1 ms, 5k-node graph query ≈ 30 ms; Electron cold start to first paint ≈ 1 s.
-
-
-
-## Diagram
-
-```mermaid
-%% Generated by https://gitdiagram.com/reeper316099/worldloom
-flowchart TD
-
-subgraph group_client["Desktop and web"]
-  node_desktop["Desktop shell<br/>[desktop.ts]"]
-  node_webapp["Web application<br/>[App.tsx]"]
-  node_screens["Wiki and lore tools"]
-  node_clientapi["API client<br/>[api.ts]"]
-end
-
-subgraph group_server["World services"]
-  node_serverapp["HTTP API<br/>[app.ts]"]
-  node_manager["World manager<br/>[manager.ts]"]
-  node_visual["Lore visualizations<br/>[visual.ts]"]
-  node_crypto["World encryption<br/>[crypto-world.ts]"]
-end
-
-subgraph group_content["Wiki content"]
-  node_repo["World repository<br/>[repo.ts]"]
-  node_syntax["Wiki syntax renderer<br/>[render.ts]"]
-  node_shared["Domain schemas<br/>[schemas.ts]"]
-  node_starters["Starter world definitions<br/>[dsl.ts]"]
-end
-
-subgraph group_persistence["World storage"]
-  node_jsonstore["Atomic file storage<br/>[store.ts]"]
-  node_worldfiles[("Markdown and JSON worlds")]
-end
-
-subgraph group_sharing["Sharing and progress"]
-  node_sync["Bundles and sync<br/>[sync.ts]"]
-  node_transfer["Import and export<br/>[transfer.ts]"]
-  node_lorekeeper["Lorekeeper link<br/>[lorekeeper.ts]"]
-end
-
-node_user(("Worldloom user"))
-
-node_user -->|"uses"| node_webapp
-node_webapp -->|"routes to"| node_screens
-node_screens -.->|"requests data"| node_clientapi
-node_clientapi -.->|"calls local API"| node_serverapp
-node_desktop -->|"hosts"| node_serverapp
-node_serverapp -->|"gets worlds"| node_manager
-node_manager -->|"opens worlds"| node_repo
-node_repo -->|"reads and writes"| node_jsonstore
-node_jsonstore -.->|"persists"| node_worldfiles
-node_repo -->|"renders pages"| node_syntax
-node_serverapp -->|"builds ladders"| node_visual
-node_serverapp -->|"handles bundles"| node_sync
-node_serverapp -->|"handles transfers"| node_transfer
-node_manager -->|"manages encryption"| node_crypto
-node_serverapp -.->|"offers progress link"| node_lorekeeper
-node_manager -->|"loads starters"| node_starters
-node_repo -->|"uses schemas"| node_shared
-node_starters -->|"uses domain types"| node_shared
-node_user -.->|"launches"| node_desktop
-
-click node_desktop "https://github.com/reeper316099/worldloom/blob/main/apps/desktop/src/desktop.ts"
-click node_webapp "https://github.com/reeper316099/worldloom/blob/main/apps/web/src/App.tsx"
-click node_screens "https://github.com/reeper316099/worldloom/tree/main/apps/web/src/screens"
-click node_clientapi "https://github.com/reeper316099/worldloom/blob/main/apps/web/src/api.ts"
-click node_serverapp "https://github.com/reeper316099/worldloom/blob/main/packages/server/src/app.ts"
-click node_manager "https://github.com/reeper316099/worldloom/blob/main/packages/server/src/manager.ts"
-click node_repo "https://github.com/reeper316099/worldloom/blob/main/packages/server/src/repo.ts"
-click node_syntax "https://github.com/reeper316099/worldloom/blob/main/packages/wikisyntax/src/render.ts"
-click node_shared "https://github.com/reeper316099/worldloom/blob/main/packages/shared/src/schemas.ts"
-click node_visual "https://github.com/reeper316099/worldloom/blob/main/packages/server/src/visual.ts"
-click node_crypto "https://github.com/reeper316099/worldloom/blob/main/packages/server/src/crypto-world.ts"
-click node_sync "https://github.com/reeper316099/worldloom/blob/main/packages/server/src/sync.ts"
-click node_transfer "https://github.com/reeper316099/worldloom/blob/main/packages/server/src/transfer.ts"
-click node_lorekeeper "https://github.com/reeper316099/worldloom/blob/main/packages/server/src/lorekeeper.ts"
-click node_jsonstore "https://github.com/reeper316099/worldloom/blob/main/packages/jsonstore/src/store.ts"
-click node_starters "https://github.com/reeper316099/worldloom/blob/main/starter-worlds/src/dsl.ts"
-
-classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
-classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
-classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
-classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
-classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
-classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
-classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
-class node_desktop,node_webapp,node_screens,node_clientapi,node_user toneBlue
-class node_serverapp,node_manager,node_visual,node_crypto toneAmber
-class node_repo,node_syntax,node_shared,node_starters toneMint
-class node_jsonstore,node_worldfiles toneRose
-class node_sync,node_transfer,node_lorekeeper toneIndigo
-```
+## Performance (`go/internal/server/perf_test.go`, 5,000 pages / 20,000 edges)
+Open ≈ 1.4 s (≈ 0.5 s with a warm disk cache), author/reader search ≈ 2 ms, page view ≈ 0.05 ms, backlinks ≈ 10 ms, full graph ≈ 20 ms, health report ≈ 10 ms, save ≈ 10 ms. Comparisons with the TypeScript version are in [go-port](go-port/).

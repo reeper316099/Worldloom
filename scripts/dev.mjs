@@ -1,17 +1,18 @@
-// Runs the API (fixed dev token/port, ./.dev-data) and Vite together.
-import { spawn } from 'node:child_process';
+// Development: the Go API server (fixed dev token/port, ./.dev-data) plus Vite with hot reload for the UI.
+// (Node is only needed for this hot-reload loop; building and running the app needs Go only.)
+import { spawn, execFileSync } from 'node:child_process';
 import net from 'node:net';
 
-// Fail early with a clear message if another dev session already owns the API port (a second `npm run dev` otherwise looks like "cannot reach the local API").
 await new Promise((resolve) => {
   const probe = net.createServer().once('error', (e) => {
-    if (e.code === 'EADDRINUSE') { console.error('\n[worldloom] Port 4777 is already in use: another dev session (or an old preview) is running. Stop it first, then run `npm run dev` again.\n'); process.exit(1); }
+    if (e.code === 'EADDRINUSE') { console.error('\n[worldloom] Port 4777 is already in use: another dev session is running. Stop it first.\n'); process.exit(1); }
     resolve();
   }).once('listening', () => probe.close(resolve)).listen(4777, '127.0.0.1');
 });
-const env = { ...process.env, WORLDLOOM_DATA_DIR: process.env.WORLDLOOM_DATA_DIR ?? '.dev-data', WORLDLOOM_DEV_TOKEN: 'dev-token', WORLDLOOM_DEV_PORT: '4777' };
-const run = (cmd, args, cwd) => spawn(cmd, args, { stdio: 'inherit', env, cwd, shell: process.platform === 'win32' });
-const api = run('npx', ['tsx', 'packages/server/src/dev.ts']);
+const exe = process.platform === 'win32' ? 'worldloom-server.exe' : 'worldloom-server';
+execFileSync('go', ['build', '-o', `bin/${exe}`, './cmd/worldloom-server'], { cwd: 'go', stdio: 'inherit' });
+const run = (cmd, args, cwd) => spawn(cmd, args, { stdio: 'inherit', cwd, shell: process.platform === 'win32' });
+const api = run(`go/bin/${exe}`, ['-data', process.env.WORLDLOOM_DATA_DIR ?? '.dev-data', '-port', '4777', '-token', 'dev-token', '-starters', 'starter-worlds']);
 const web = run('npx', ['vite'], 'apps/web');
 const stop = () => { api.kill(); web.kill(); process.exit(0); };
 process.on('SIGINT', stop); process.on('SIGTERM', stop);
