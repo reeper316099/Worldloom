@@ -1,3 +1,5 @@
+//go:build !windows
+
 // Command wlbench drives a Worldloom server (the TypeScript one or the Go one) over HTTP with the
 // same synthetic workload, so both implementations are measured the same way.
 //

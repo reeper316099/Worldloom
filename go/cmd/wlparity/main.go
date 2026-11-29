@@ -1,3 +1,5 @@
+//go:build !windows
+
 // Command wlparity runs the TypeScript and Go servers side by side on identical copies of the starter
 // worlds and compares every read endpoint (all pages, all viewer modes) plus a scripted edit session.
 package main
