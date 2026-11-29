@@ -43,6 +43,8 @@ jobs:
           VERSION="${TAG#v}"; VERSION="${VERSION:-dev}"
           TAGS=""
           if [ "$RUNNER_OS" = "Linux" ]; then TAGS="-tags webkit2_41"; fi
+          go run ./cmd/webbuild   # wails compiles the app (bindings) before its frontend step, so the UI must exist first
+          go run ./cmd/syncstarters
           cd desktop
           wails build -clean -trimpath -platform ${{ matrix.platform }} $TAGS -ldflags "-s -w"
           mkdir -p ../dist
