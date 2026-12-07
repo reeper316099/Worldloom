@@ -1,9 +1,23 @@
 package server
 
 import (
+	"github.com/reeper316099/worldloom/internal/shared"
 	"strings"
 	"testing"
 )
+
+func TestWorldHomeSettings(t *testing.T) {
+	e := newEnv(t)
+	rp, err := e.m.Create(CreateWorldInput{Name: "Home check"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := rp.World()
+	w.Featured = make([]string, shared.MaxFeatured+1)
+	if err := w.Validate(); err == nil {
+		t.Error("too many pinned pages should be rejected")
+	}
+}
 
 func TestWorldCategoriesAndTags(t *testing.T) {
 	e := newEnv(t)

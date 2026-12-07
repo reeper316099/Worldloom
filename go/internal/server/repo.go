@@ -1158,6 +1158,7 @@ type listItem struct {
 	Hidden    bool      `json:"hidden"`
 	Folder    string    `json:"folder,omitempty"`
 	Icon      string    `json:"icon,omitempty"`
+	Cover     string    `json:"cover,omitempty"`
 }
 
 // ListFilter is the query of GET /pages.
@@ -1222,7 +1223,7 @@ func (r *WorldRepo) List(v Viewer, f ListFilter) map[string]any {
 	out := []listItem{}
 	for _, p := range items[start:end] {
 		if pageVisible(v, p) {
-			out = append(out, listItem{ID: p.ID, Title: p.Title, Slug: p.Slug, Type: p.Type, Status: p.Status, Tags: ptr(nonNil(p.Tags)), Aliases: ptr(nonNil(p.Aliases)), UpdatedAt: p.UpdatedAt, Folder: p.Folder, Icon: p.Icon})
+			out = append(out, listItem{ID: p.ID, Title: p.Title, Slug: p.Slug, Type: p.Type, Status: p.Status, Tags: ptr(nonNil(p.Tags)), Aliases: ptr(nonNil(p.Aliases)), UpdatedAt: p.UpdatedAt, Folder: p.Folder, Icon: p.Icon, Cover: p.Cover})
 		} else {
 			slug := p.Slug
 			if v.HideTitles {

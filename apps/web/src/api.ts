@@ -65,10 +65,10 @@ export interface LkLink { app: 'lorekeeper'; entryId: string; title?: string; fi
 export interface SourceT { id: string; name: string; kind: string; continuityId: string; units: { label: string; count?: number }; link?: LkLink }
 export interface ArcT { id: string; name: string; order: number }
 export interface Progress { sources: Record<string, number>; arcCheckpoint?: string; showAll: boolean; revealed: string[] }
-export interface World { slug: string; name: string; description: string; accent: string; icon?: string; category?: string; tags?: string[]; theme: { readingFont: 'serif' | 'sans' }; continuities: Continuity[]; sources: SourceT[]; arcs: ArcT[]; progress: Progress }
+export interface World { cover?: string; homePage?: string; featured?: string[]; slug: string; name: string; description: string; accent: string; icon?: string; category?: string; tags?: string[]; theme: { readingFont: 'serif' | 'sans' }; continuities: Continuity[]; sources: SourceT[]; arcs: ArcT[]; progress: Progress }
 export interface FieldDef { key: string; label: string; type: string; options?: string[]; multiple?: boolean; relationTo?: string; relationKind?: string; perContinuity?: boolean }
 export interface EntityType { id: string; name: string; slug: string; color?: string; fields: FieldDef[]; bodyTemplate: string }
-export interface ListItem { folder?: string; icon?: string; id: string; title: string; slug: string; type?: string; status?: string; hidden: boolean; updatedAt?: string; aliases?: string[] }
+export interface ListItem { folder?: string; icon?: string; cover?: string; id: string; title: string; slug: string; type?: string; status?: string; hidden: boolean; updatedAt?: string; aliases?: string[] }
 export interface InfoRow { key: string; label: string; type: string; value: unknown; hidden?: boolean; revealKey?: string }
 export interface PageView {
   icon?: string; cover?: string; hidden: false; id: string; title: string; slug: string; type: string; typeName: string; status: string; aliases: string[]; tags: string[];

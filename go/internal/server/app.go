@@ -419,6 +419,8 @@ func (a *App) routes() {
 			Description *string   `json:"description"`
 			Accent      *string   `json:"accent"`
 			Cover       *string   `json:"cover"`
+			HomePage    *string   `json:"homePage"`
+			Featured    *[]string `json:"featured"`
 			Icon        *string   `json:"icon"`
 			Category    *string   `json:"category"`
 			Tags        *[]string `json:"tags"`
@@ -447,6 +449,12 @@ func (a *App) routes() {
 			}
 			if in.Cover != nil {
 				w.Cover = *in.Cover
+			}
+			if in.HomePage != nil {
+				w.HomePage = *in.HomePage
+			}
+			if in.Featured != nil {
+				w.Featured = *in.Featured
 			}
 			if in.Icon != nil {
 				w.Icon = strings.TrimSpace(*in.Icon)

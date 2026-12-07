@@ -26,7 +26,7 @@ Syntax: `[[Page]]`, `[[Page|label]]`, `[[Page#Section]]`, `[[type:Character/Name
 - `cover` (optional): a built-in cover, `c1` to `c8`.
 - `folder` (optional): the page's sidebar folder as a path, such as `Keep/Lower levels`, at most 8 levels. Folders exist because pages name them; an empty folder is remembered only on the device where you made it. Readers see only folders that hold pages visible to them.
 
-`world.json` can also hold `icon`, `category` (such as `TV show` or `Game`) and `tags`, which organize worlds on the home screen.
+`world.json` can also hold `cover`, `homePage` (a page id shown as the welcome section), `featured` (up to 12 pinned page ids), `icon`, `category` (such as `TV show` or `Game`) and `tags`, which organize worlds on the home screen.
 
 ## Type packs & starter worlds
 

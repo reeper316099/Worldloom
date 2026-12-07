@@ -293,6 +293,8 @@ type World struct {
 	Category      string          `json:"category,omitempty"` // what kind of world: "TV show", "Game", …
 	Tags          []string        `json:"tags,omitempty"`
 	Accent        string          `json:"accent"`
+	HomePage      string          `json:"homePage,omitempty"` // page shown as the welcome text on the world home
+	Featured      []string        `json:"featured,omitempty"` // page ids pinned to the world home
 	Theme         Theme           `json:"theme"`
 	CreatedAt     string          `json:"createdAt"`
 	Continuities  []Continuity    `json:"continuities"`
@@ -346,6 +348,7 @@ const (
 	MaxTags     = 20
 	MaxTag      = 30
 	MaxIcon     = 16
+	MaxFeatured = 12
 )
 
 // CleanTags trims, drops empties and removes case-insensitive duplicates (first spelling wins).
@@ -365,6 +368,14 @@ func CleanTags(tags []string) []string {
 }
 
 func (w *World) validateLibrary() error {
+	if len(w.Featured) > MaxFeatured {
+		return verr("featured", "at most %d pinned pages", MaxFeatured)
+	}
+	for _, id := range append([]string{w.HomePage}, w.Featured...) {
+		if len(id) > 64 {
+			return verr("featured", "invalid page id")
+		}
+	}
 	if utf8.RuneCountInString(w.Category) > MaxCategory {
 		return verr("category", "at most %d characters", MaxCategory)
 	}
