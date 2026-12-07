@@ -4,6 +4,7 @@ import { useTypes, useWorld } from '../hooks';
 import { useApp } from '../store';
 import { categoryIcon } from '../library';
 import { Icon } from './Icon';
+import { PageTree } from './PageTree';
 
 const SECTIONS: Array<{ title: string; items: Array<[string, string, string]> }> = [
   { title: 'World', items: [['', 'Overview', 'home'], ['timeline', 'Timeline', 'timeline'], ['graph', 'Graph', 'graph'], ['tree', 'Trees', 'tree']] },
@@ -33,9 +34,10 @@ export function WorldNav({ slug }: { slug: string }) {
             ))}
           </div>
         ))}
+        <PageTree key={slug} w={slug} />
         {!!types.data?.length && (
           <div className="side-section">
-            <div className="side-title">Pages</div>
+            <div className="side-title">Page types</div>
             {types.data.map((t) => <a key={t.slug} className="side-link" href={`#/w/${slug}/search?q=${encodeURIComponent('type:' + t.slug)}`}><span className="side-dot" style={{ background: t.color ?? 'var(--primary)' }} /><span>{t.name}</span></a>)}
           </div>
         )}

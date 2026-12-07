@@ -51,6 +51,9 @@ type PageInput struct {
 	Type        *string           `json:"type"`
 	Title       *string           `json:"title"`
 	Slug        *string           `json:"slug"`
+	Icon        *string           `json:"icon"`
+	Cover       *string           `json:"cover"`
+	Folder      *string           `json:"folder"`
 	Aliases     *[]string         `json:"aliases"`
 	Status      *string           `json:"status"`
 	Tags        *[]string         `json:"tags"`
@@ -329,6 +332,8 @@ func (r *WorldRepo) Create(in PageInput, template bool) (*shared.Page, error) {
 		m.DmOnly = *in.DmOnly
 	}
 	m.RedirectsTo = str(in.RedirectsTo)
+	m.Icon, m.Cover = strings.TrimSpace(str(in.Icon)), str(in.Cover)
+	m.Folder = shared.CleanFolder(str(in.Folder))
 	if err := validateMeta(&m); err != nil {
 		return nil, err
 	}
@@ -361,6 +366,15 @@ func (r *WorldRepo) Patch(id string, in PageInput, summary string) (*shared.Page
 	}
 	next := *cur
 	m := &next.PageMeta
+	if in.Icon != nil {
+		m.Icon = strings.TrimSpace(*in.Icon)
+	}
+	if in.Folder != nil {
+		m.Folder = shared.CleanFolder(*in.Folder)
+	}
+	if in.Cover != nil {
+		m.Cover = *in.Cover
+	}
 	if in.Aliases != nil {
 		m.Aliases = *in.Aliases
 	}

@@ -1,9 +1,9 @@
 /**
  * AppFlowy/Notion-style block editor for page bodies. Edits the same Markdown the files hold
  * (see markdown.ts for the lossless conversion): slash menu, [[ autocomplete, drag handles,
- * a selection toolbar, and spoiler / continuity / DM / callout blocks as real blocks.
+ * a block menu on the drag handle, tables, toggles, an outline, and spoiler / continuity / DM / callout blocks.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { EditorContent, useEditor, BubbleMenu, type Editor } from '@tiptap/react';
 import { Extension } from '@tiptap/core';
 import { NodeSelection, TextSelection } from '@tiptap/pm/state';
@@ -11,11 +11,62 @@ import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
 import TaskList from '@tiptap/extension-task-list';
 import TaskItem from '@tiptap/extension-task-item';
+import Table from '@tiptap/extension-table';
+import TableRow from '@tiptap/extension-table-row';
+import TableCell from '@tiptap/extension-table-cell';
+import TableHeader from '@tiptap/extension-table-header';
 import { api, q, type Hit, type World } from '../api';
 import { docToMd, mdToDoc, type PMNode } from './markdown';
 import { Directive, FencedCode, LinkMark, Macro, MacroBlock, RawBlock, Spacing, WikiLink, directiveContext } from './nodes';
 
-interface Cmd { id: string; label: string; hint: string; icon: string; keywords?: string; run: (e: Editor) => void }
+interface Cmd { id: string; label: string; hint: string; icon: string; keywords?: string; group?: string; shortcut?: string; run: (e: Editor) => void }
+
+const GROUPS: Record<string, string[]> = {
+  Basic: ['p', 'h1', 'h2', 'h3', 'quote', 'hr', 'code'],
+  Lists: ['ul', 'ol', 'todo', 'toggle'],
+  Insert: ['table', 'callout', 'infobox', 'toc', 'embed', 'raw'],
+  Lore: ['spoiler', 'continuity', 'diff', 'dm', 'cite', 'claim'],
+};
+const SHORTCUTS: Record<string, string> = { h1: '#', h2: '##', h3: '###', ul: '-', ol: '1.', todo: '[ ]', quote: '>', code: '```', hr: '---' };
+
+const cell = (type: 'tableHeader' | 'tableCell'): PMNode => ({ type, content: [{ type: 'paragraph' }] });
+const row = (type: 'tableHeader' | 'tableCell', n: number): PMNode => ({ type: 'tableRow', content: Array.from({ length: n }, () => cell(type)) });
+
+/** Position and node of the top-level block at `pos`. */
+const blockAt = (e: Editor, pos: number) => ({ pos, node: e.state.doc.nodeAt(pos) });
+
+const TURN_INTO: Array<[string, string]> = [['p', 'Text'], ['h1', 'Heading 1'], ['h2', 'Heading 2'], ['h3', 'Heading 3'], ['ul', 'Bulleted list'], ['ol', 'Numbered list'], ['todo', 'To-do list'], ['quote', 'Quote'], ['toggle', 'Toggle'], ['callout', 'Callout'], ['spoiler', 'Spoiler']];
+
+function turnInto(e: Editor, pos: number, to: string, source: string) {
+  const { node } = blockAt(e, pos);
+  if (!node) return;
+  if (to === 'toggle' || to === 'callout' || to === 'spoiler') { // wrap the whole block
+    const params = to === 'toggle' ? '{title="Toggle"}' : to === 'callout' ? '{type="note"}' : `{src="${source}" at=1}`;
+    e.chain().focus().insertContentAt({ from: pos, to: pos + node.nodeSize }, { type: 'directive', attrs: { name: to, params, fence: node.type.name === 'directive' ? '::::' : ':::', gap: node.attrs.gap }, content: [node.toJSON()] }).run();
+    return;
+  }
+  const chain = e.chain().focus().setTextSelection({ from: pos + 1, to: pos + node.nodeSize - 1 }).clearNodes();
+  if (to === 'p') chain.setParagraph();
+  else if (to === 'ul') chain.toggleBulletList();
+  else if (to === 'ol') chain.toggleOrderedList();
+  else if (to === 'todo') chain.toggleTaskList();
+  else if (to === 'quote') chain.toggleBlockquote();
+  else chain.setHeading({ level: Number(to[1]) as 1 | 2 | 3 });
+  chain.run();
+}
+
+function moveBlock(e: Editor, pos: number, dir: -1 | 1) {
+  const { doc } = e.state;
+  const node = doc.nodeAt(pos);
+  if (!node) return;
+  const $pos = doc.resolve(pos);
+  const index = $pos.index(0);
+  if (index + dir < 0 || index + dir >= doc.childCount) return;
+  const other = doc.child(index + dir);
+  const target = dir < 0 ? pos - other.nodeSize : pos + other.nodeSize;
+  const tr = e.state.tr.delete(pos, pos + node.nodeSize).insert(target, node);
+  e.view.dispatch(tr.scrollIntoView());
+}
 
 const para = (text = ''): PMNode => ({ type: 'paragraph', ...(text ? { content: [{ type: 'text', text }] } : {}) });
 const directive = (name: string, params = '', fence = ':::'): PMNode => ({ type: 'directive', attrs: { name, params, fence }, content: [para()] });
@@ -65,7 +116,9 @@ function commands(world?: World): Cmd[] {
     { id: 'embed', label: 'Embed a page', hint: 'Show another page’s section', icon: '⧉', keywords: 'transclude', run: (e) => insertBlock(e, [{ type: 'macroBlock', attrs: { raw: '{{embed: Page#Section}}' } }, para()]) },
     { id: 'cite', label: 'Citation', hint: 'Source chip', icon: '📖', keywords: 'source src', run: (e) => e.chain().focus().insertContent({ type: 'macro', attrs: { raw: `{{src: ${world?.sources[0]?.name ?? 'Source'} 1}}` } }).run() },
     { id: 'claim', label: 'Claim', hint: 'Mark a confirmed / theory claim', icon: '⟨⟩', keywords: 'theory fact', run: (e) => e.chain().focus().insertContent([{ type: 'macro', attrs: { raw: '{{claim: confirmed}}' } }, { type: 'text', text: 'claim' }, { type: 'macro', attrs: { raw: '{{/claim}}' } }]).run() },
-    { id: 'raw', label: 'Markdown block', hint: 'Write raw Markdown (tables, footnotes…)', icon: 'M↓', keywords: 'table raw source', run: (e) => insertBlock(e, { type: 'rawBlock', content: [{ type: 'text', text: '| a | b |\n| - | - |\n|   |   |' }] }) },
+    { id: 'toggle', label: 'Toggle section', hint: 'Collapsible block', icon: '▸', keywords: 'collapse details fold', run: (e) => insertBlock(e, directive('toggle', '{title="Details"}')) },
+    { id: 'table', label: 'Table', hint: 'Rows and columns', icon: '▦', keywords: 'grid', run: (e) => insertBlock(e, [{ type: 'table', content: [row('tableHeader', 3), row('tableCell', 3), row('tableCell', 3)] }, para()]) },
+    { id: 'raw', label: 'Markdown block', hint: 'Write raw Markdown (footnotes…)', icon: 'M↓', keywords: 'table raw source', run: (e) => insertBlock(e, { type: 'rawBlock', content: [{ type: 'text', text: '| a | b |\n| - | - |\n|   |   |' }] }) },
   ];
 }
 
@@ -80,7 +133,7 @@ const MenuKeys = Extension.create({
   },
 });
 
-interface Trigger { kind: 'slash' | 'link'; query: string; from: number; to: number; x: number; y: number }
+interface Trigger { up?: boolean; kind: 'slash' | 'link'; query: string; from: number; to: number; x: number; y: number }
 
 function findTrigger(e: Editor): Trigger | undefined {
   const { state, view } = e;
@@ -97,7 +150,22 @@ function findTrigger(e: Editor): Trigger | undefined {
   const from = sel.from - len;
   const c = view.coordsAtPos(from);
   const box = view.dom.closest('.be-wrap')!.getBoundingClientRect();
-  return { kind, query: m[1]!, from, to: sel.from, x: c.left - box.left, y: c.bottom - box.top + 4 };
+  // Open upwards when the menu would not fit below the cursor.
+  const pane = view.dom.closest('.pane');
+  const floor = Math.min(window.innerHeight, pane?.getBoundingClientRect().bottom ?? window.innerHeight);
+  const up = floor - c.bottom < 340 && c.top > floor - c.bottom;
+  return { kind, query: m[1]!, from, to: sel.from, x: c.left - box.left, y: up ? c.top - box.top - 4 : c.bottom - box.top + 4, up };
+}
+
+/** Where the table toolbar floats: just above the table holding the cursor, so showing it never moves the text. */
+function tableTopOf(editor: Editor, wrap: HTMLElement | null) {
+  const { $from } = editor.state.selection;
+  for (let d = $from.depth; d > 0; d--) {
+    if ($from.node(d).type.name !== 'table') continue;
+    const el = editor.view.nodeDOM($from.before(d)) as HTMLElement | null;
+    return el && wrap ? Math.max(0, el.getBoundingClientRect().top - wrap.getBoundingClientRect().top - 36) : 0;
+  }
+  return 0;
 }
 
 export function BlockEditor({ value, onChange, world, w, spell }: { value: string; onChange: (md: string) => void; world?: World; w: string; spell: boolean }) {
@@ -109,12 +177,20 @@ export function BlockEditor({ value, onChange, world, w, spell }: { value: strin
   const [hits, setHits] = useState<Hit[]>([]);
   const [handle, setHandle] = useState<{ top: number; pos: number }>();
   const wrap = useRef<HTMLDivElement>(null);
-  const cmds = useMemo(() => commands(world), [world]);
+  const tableTop = () => (editor ? tableTopOf(editor, wrap.current) : 0);
+  const [blockMenu, setBlockMenu] = useState<{ pos: number; top: number; turn: boolean }>();
+  const [linking, setLinking] = useState<string>();
+  const [, setTick] = useState(0); // re-render for the outline, word count and table toolbar
+  const cmds = useMemo(() => {
+    const all = commands(world);
+    // grouped order, which is also the keyboard order
+    return Object.entries(GROUPS).flatMap(([group, ids]) => ids.map((id) => ({ ...all.find((c) => c.id === id)!, group, shortcut: SHORTCUTS[id] })));
+  }, [world]);
 
   const editor = useEditor({
     extensions: [
       StarterKit.configure({ codeBlock: false, dropcursor: { color: 'var(--primary)', width: 2 } }),
-      FencedCode, TaskList, TaskItem.configure({ nested: true }), LinkMark, Spacing, RawBlock, Directive, MacroBlock, WikiLink, Macro, MenuKeys,
+      FencedCode, TaskList, TaskItem.configure({ nested: true }), Table.configure({ resizable: false }), TableRow, TableHeader, TableCell, LinkMark, Spacing, RawBlock, Directive, MacroBlock, WikiLink, Macro, MenuKeys,
       Placeholder.configure({ placeholder: ({ node }) => (node.type.name === 'heading' ? 'Heading' : "Type '/' for blocks, '[[' to link a page"), includeChildren: true }),
     ],
     content: mdToDoc(value) as never,
@@ -122,8 +198,9 @@ export function BlockEditor({ value, onChange, world, w, spell }: { value: strin
     onUpdate: ({ editor: e }) => {
       cb.current(docToMd(e.getJSON() as PMNode));
       setTrigger(findTrigger(e));
+      setTick((n) => n + 1);
     },
-    onSelectionUpdate: ({ editor: e }) => setTrigger(findTrigger(e)),
+    onSelectionUpdate: ({ editor: e }) => { setTrigger(findTrigger(e)); setTick((n) => n + 1); },
   }, [w]);
 
   useEffect(() => { editor?.setOptions({ editorProps: { attributes: { class: 'be-doc prose', spellcheck: String(spell), 'aria-label': 'Page body' } } }); }, [editor, spell]);
@@ -142,7 +219,31 @@ export function BlockEditor({ value, onChange, world, w, spell }: { value: strin
   const filtered = trigger?.kind === 'slash'
     ? cmds.filter((c) => !trigger.query || `${c.label} ${c.keywords ?? ''} ${c.id}`.toLowerCase().includes(trigger.query.toLowerCase()))
     : [];
-  const items = trigger?.kind === 'link' ? [...hits.map((h) => ({ key: h.id, label: h.title, hint: h.alias ? `alias “${h.alias}”` : h.type })), ...(trigger.query.trim() ? [{ key: '__new', label: trigger.query.trim(), hint: 'link to a new page' }] : [])] : filtered.map((c) => ({ key: c.id, label: c.label, hint: c.hint, icon: c.icon }));
+  useEffect(() => {
+    if (!blockMenu) return;
+    const close = (e: Event) => { if (!(e.target as HTMLElement).closest?.('.be-block-menu')) setBlockMenu(undefined); };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setBlockMenu(undefined); };
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', esc); };
+  }, [blockMenu]);
+
+  const headings: Array<{ level: number; text: string; pos: number }> = [];
+  let words = 0;
+  editor?.state.doc.descendants((n, pos) => {
+    if (n.type.name === 'heading') headings.push({ level: n.attrs.level as number, text: n.textContent, pos });
+    if (n.isText) words += (n.text!.match(/[\p{L}\p{N}'’-]+/gu) ?? []).length;
+    return true;
+  });
+  const blockAction = (run: (e: Editor, pos: number) => void) => () => { if (editor && blockMenu) run(editor, blockMenu.pos); setBlockMenu(undefined); };
+  const applyLink = () => {
+    const href = (linking ?? '').trim();
+    if (editor && /^(https?:\/\/|mailto:)\S+$/.test(href)) editor.chain().focus().extendMarkRange('link').setMark('link', { href }).run();
+    else if (editor && !href) editor.chain().focus().extendMarkRange('link').unsetMark('link').run();
+    setLinking(undefined);
+  };
+
+  const items = trigger?.kind === 'link' ? [...hits.map((h) => ({ key: h.id, label: h.title, hint: h.alias ? `alias “${h.alias}”` : h.type })), ...(trigger.query.trim() ? [{ key: '__new', label: trigger.query.trim(), hint: 'link to a new page' }] : [])] : filtered.map((c) => ({ key: c.id, label: c.label, hint: c.hint, icon: c.icon, group: c.group, shortcut: c.shortcut }));
 
   const choose = (i: number) => {
     if (!editor || !trigger) return;
@@ -194,6 +295,7 @@ export function BlockEditor({ value, onChange, world, w, spell }: { value: strin
     if (dom) ev.dataTransfer.setDragImage(dom, 0, 0);
     view.dragging = { slice, move: true };
   };
+  const openBlockMenu = () => { if (handle) setBlockMenu({ pos: handle.pos, top: handle.top + 26, turn: false }); };
   const insertBelow = () => {
     if (!editor || !handle) return;
     const node = editor.state.doc.nodeAt(handle.pos);
@@ -206,39 +308,96 @@ export function BlockEditor({ value, onChange, world, w, spell }: { value: strin
       {/* always mounted (only hidden): conditional siblings next to the bubble menu break React's DOM bookkeeping */}
       <div className="be-handle" style={{ top: handle?.top ?? 0, visibility: handle ? 'visible' : 'hidden' }} contentEditable={false}>
         <button type="button" className="be-handle-btn" title="Add a block below" onClick={insertBelow}>+</button>
-        <span className="be-handle-btn grip" draggable onDragStart={dragStart} title="Drag to move">⋮⋮</span>
+        {/* not a <button>: dragging one never starts in some engines */}
+        <span role="button" tabIndex={0} className="be-handle-btn grip" draggable onDragStart={dragStart} title="Drag to move, click for options" aria-label="Block options"
+          onClick={openBlockMenu} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBlockMenu(); } }}>⋮⋮</span>
       </div>
+      {blockMenu && (
+        <div className="be-block-menu" role="menu" aria-label="Block options" style={{ top: blockMenu.top }}>
+          {!blockMenu.turn ? (
+            <>
+              <button type="button" role="menuitem" onClick={() => setBlockMenu({ ...blockMenu, turn: true })}>⟳ Turn into <span className="be-menu-hint">›</span></button>
+              <button type="button" role="menuitem" onClick={blockAction((e, pos) => { const n = e.state.doc.nodeAt(pos); if (n) e.chain().focus().insertContentAt(pos + n.nodeSize, { ...n.toJSON(), attrs: { ...n.attrs, gap: null } }).run(); })}>⧉ Duplicate</button>
+              <button type="button" role="menuitem" onClick={blockAction((e, pos) => moveBlock(e, pos, -1))}>↑ Move up</button>
+              <button type="button" role="menuitem" onClick={blockAction((e, pos) => moveBlock(e, pos, 1))}>↓ Move down</button>
+              <button type="button" role="menuitem" className="danger" onClick={blockAction((e, pos) => { const n = e.state.doc.nodeAt(pos); if (n) e.chain().focus().deleteRange({ from: pos, to: pos + n.nodeSize }).run(); })}>🗑 Delete</button>
+            </>
+          ) : TURN_INTO.map(([id, label]) => (
+            <button type="button" role="menuitem" key={id} onClick={blockAction((e, pos) => turnInto(e, pos, id, world?.sources[0]?.id ?? 'wn'))}>{label}</button>
+          ))}
+        </div>
+      )}
       {/* tippy moves the bubble element out of the tree, so it gets a wrapper of its own */}
       <div>{editor && (
-        <BubbleMenu editor={editor} tippyOptions={{ duration: 120, aria: { content: null, expanded: false } }} shouldShow={({ editor: e, state }) => !state.selection.empty && !e.isActive('codeBlock') && !e.isActive('rawBlock') && !(state.selection instanceof NodeSelection)}>
+        <BubbleMenu editor={editor} tippyOptions={{ duration: 120, aria: { content: null, expanded: false }, maxWidth: 'none', onHidden: () => setLinking(undefined) }} shouldShow={({ editor: e, state }) => !state.selection.empty && !e.isActive('codeBlock') && !e.isActive('rawBlock') && !(state.selection instanceof NodeSelection)}>
           <div className="be-bubble">
-            <button type="button" className={editor.isActive('bold') ? 'on' : ''} onClick={() => editor.chain().focus().toggleBold().run()}><b>B</b></button>
-            <button type="button" className={editor.isActive('italic') ? 'on' : ''} onClick={() => editor.chain().focus().toggleItalic().run()}><i>I</i></button>
-            <button type="button" className={editor.isActive('strike') ? 'on' : ''} onClick={() => editor.chain().focus().toggleStrike().run()}><s>S</s></button>
-            <button type="button" className={editor.isActive('code') ? 'on' : ''} onClick={() => editor.chain().focus().toggleCode().run()}>{'</>'}</button>
-            <button type="button" title="Link to a wiki page" onClick={() => {
-              const { from, to } = editor.state.selection;
-              const text = editor.state.doc.textBetween(from, to, ' ');
-              editor.chain().focus().insertContentAt({ from, to }, { type: 'wikiLink', attrs: { raw: `[[${text}]]` } }).run();
-            }}>[[ ]]</button>
-            <button type="button" title="Web link" className={editor.isActive('link') ? 'on' : ''} onClick={() => {
-              if (editor.isActive('link')) { editor.chain().focus().unsetMark('link').run(); return; }
-              const href = window.prompt('Link address (https://…)');
-              if (href && /^https?:\/\//.test(href)) editor.chain().focus().setMark('link', { href }).run();
-            }}>🔗</button>
+            {linking !== undefined ? (
+              <form onSubmit={(e) => { e.preventDefault(); applyLink(); }}>
+                <input autoFocus aria-label="Link address" placeholder="https://…  (empty removes)" value={linking} onChange={(e) => setLinking(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') setLinking(undefined); }} />
+                <button type="submit">Apply</button>
+              </form>
+            ) : (
+              <>
+                <select aria-label="Text style" value={editor.isActive('heading') ? `h${editor.getAttributes('heading').level as number}` : 'p'} onChange={(e) => {
+                  const v = e.target.value;
+                  if (v === 'p') editor.chain().focus().setParagraph().run(); else editor.chain().focus().setHeading({ level: Number(v[1]) as 1 | 2 | 3 }).run();
+                }}>
+                  <option value="p">Text</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option>
+                </select>
+                <button type="button" aria-label="Bold" className={editor.isActive('bold') ? 'on' : ''} onClick={() => editor.chain().focus().toggleBold().run()}><b>B</b></button>
+                <button type="button" aria-label="Italic" className={editor.isActive('italic') ? 'on' : ''} onClick={() => editor.chain().focus().toggleItalic().run()}><i>I</i></button>
+                <button type="button" aria-label="Strikethrough" className={editor.isActive('strike') ? 'on' : ''} onClick={() => editor.chain().focus().toggleStrike().run()}><s>S</s></button>
+                <button type="button" aria-label="Code" className={editor.isActive('code') ? 'on' : ''} onClick={() => editor.chain().focus().toggleCode().run()}>{'</>'}</button>
+                <button type="button" title="Link to a wiki page" onClick={() => {
+                  const { from, to } = editor.state.selection;
+                  const text = editor.state.doc.textBetween(from, to, ' ');
+                  editor.chain().focus().insertContentAt({ from, to }, { type: 'wikiLink', attrs: { raw: `[[${text}]]` } }).run();
+                }}>[[ ]]</button>
+                <button type="button" aria-label="Web link" title="Web link" className={editor.isActive('link') ? 'on' : ''} onClick={() => setLinking((editor.getAttributes('link').href as string | undefined) ?? '')}>🔗</button>
+              </>
+            )}
           </div>
         </BubbleMenu>
       )}</div>
+      {editor?.isActive('table') && (
+        <div className="be-table-bar" role="toolbar" aria-label="Table" style={{ top: tableTop() }}>
+          <button type="button" onClick={() => editor.chain().focus().addRowAfter().run()}>＋ Row</button>
+          <button type="button" onClick={() => editor.chain().focus().addColumnAfter().run()}>＋ Column</button>
+          <button type="button" onClick={() => editor.chain().focus().deleteRow().run()}>− Row</button>
+          <button type="button" onClick={() => editor.chain().focus().deleteColumn().run()}>− Column</button>
+          <button type="button" className="danger" onClick={() => editor.chain().focus().deleteTable().run()}>Delete table</button>
+        </div>
+      )}
       <EditorContent editor={editor} />
-      {trigger && items.length > 0 && (
-        <div className="be-menu" style={{ left: trigger.x, top: trigger.y }} role="listbox" aria-label={trigger.kind === 'slash' ? 'Insert block' : 'Link to page'}>
-          {items.map((it, i) => (
-            <button type="button" key={it.key} role="option" aria-selected={i === active} className={`${i === active ? 'on' : ''} ${'icon' in it ? '' : 'no-icon'}`} onMouseEnter={() => setActive(i)} onMouseDown={(e) => { e.preventDefault(); choose(i); }}>
-              {'icon' in it && <span className="be-menu-icon">{(it as { icon?: string }).icon}</span>}
-              <span className="be-menu-label">{it.label}</span>
-              <span className="be-menu-hint">{it.hint}</span>
-            </button>
+      <div className="be-count">{words} {words === 1 ? 'word' : 'words'}</div>
+      {headings.length > 1 && (
+        <nav className="be-outline" aria-label="Outline">
+          {headings.map((h) => (
+            <button type="button" key={h.pos} className={`d${h.level}`} onClick={() => {
+              (editor!.view.nodeDOM(h.pos) as HTMLElement | null)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              editor!.chain().setTextSelection(h.pos + 1).focus(undefined, { scrollIntoView: false }).run();
+            }}>{h.text || 'Untitled'}</button>
           ))}
+        </nav>
+      )}
+      {trigger && items.length > 0 && (
+        <div className="be-menu" style={{ left: trigger.x, top: trigger.y, transform: trigger.up ? 'translateY(-100%)' : undefined }} role="listbox" aria-label={trigger.kind === 'slash' ? 'Insert block' : 'Link to page'}>
+          {items.map((it, i) => {
+            const group = (it as { group?: string }).group;
+            const prev = i > 0 ? (items[i - 1] as { group?: string }).group : undefined;
+            const shortcut = (it as { shortcut?: string }).shortcut;
+            return (
+              <Fragment key={it.key}>
+                {group && group !== prev && <div className="be-menu-group" role="presentation">{group}</div>}
+                <button type="button" role="option" aria-selected={i === active} ref={i === active ? (el) => el?.scrollIntoView({ block: 'nearest' }) : undefined} className={`${i === active ? 'on' : ''} ${'icon' in it ? '' : 'no-icon'}`} onMouseMove={() => setActive(i)} onMouseDown={(e) => { e.preventDefault(); choose(i); }}>
+                  {'icon' in it && <span className="be-menu-icon">{(it as { icon?: string }).icon}</span>}
+                  <span className="be-menu-label">{it.label}</span>
+                  {shortcut && <kbd>{shortcut}</kbd>}
+                  <span className="be-menu-hint">{it.hint}</span>
+                </button>
+              </Fragment>
+            );
+          })}
         </div>
       )}
     </div>

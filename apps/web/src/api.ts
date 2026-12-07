@@ -68,13 +68,13 @@ export interface Progress { sources: Record<string, number>; arcCheckpoint?: str
 export interface World { slug: string; name: string; description: string; accent: string; icon?: string; category?: string; tags?: string[]; theme: { readingFont: 'serif' | 'sans' }; continuities: Continuity[]; sources: SourceT[]; arcs: ArcT[]; progress: Progress }
 export interface FieldDef { key: string; label: string; type: string; options?: string[]; multiple?: boolean; relationTo?: string; relationKind?: string; perContinuity?: boolean }
 export interface EntityType { id: string; name: string; slug: string; color?: string; fields: FieldDef[]; bodyTemplate: string }
-export interface ListItem { id: string; title: string; slug: string; type?: string; status?: string; hidden: boolean; updatedAt?: string; aliases?: string[] }
+export interface ListItem { folder?: string; icon?: string; id: string; title: string; slug: string; type?: string; status?: string; hidden: boolean; updatedAt?: string; aliases?: string[] }
 export interface InfoRow { key: string; label: string; type: string; value: unknown; hidden?: boolean; revealKey?: string }
 export interface PageView {
-  hidden: false; id: string; title: string; slug: string; type: string; typeName: string; status: string; aliases: string[]; tags: string[];
+  icon?: string; cover?: string; hidden: false; id: string; title: string; slug: string; type: string; typeName: string; status: string; aliases: string[]; tags: string[];
   categories: string[]; breadcrumbs: Array<{ id: string; title: string; slug: string }>; appliesToSelected: boolean; html: string; headings: Array<{ depth: number; text: string; id: string }>; infobox: { rows: InfoRow[] };
   claims: Array<{ kind: string; text: string; cited: boolean }>; updatedAt: string; dmOnly: boolean;
 }
 export interface PageHidden { hidden: true; id: string; title: string; message: string }
-export interface RawPage { id: string; type: string; title: string; slug: string; aliases: string[]; status: string; tags: string[]; fields: Record<string, unknown>; appliesTo: 'all' | string[]; reveal?: { sourceId: string; at: number } | { arcId: string }; dmOnly?: boolean; body: string }
+export interface RawPage { folder?: string; icon?: string; cover?: string; id: string; type: string; title: string; slug: string; aliases: string[]; status: string; tags: string[]; fields: Record<string, unknown>; appliesTo: 'all' | string[]; reveal?: { sourceId: string; at: number } | { arcId: string }; dmOnly?: boolean; body: string }
 export interface Hit { id: string; title: string; slug: string; type: string; snippet?: string; alias?: string }

@@ -423,7 +423,7 @@ func newMarkdown(s *state) goldmark.Markdown {
 
 var policy = func() *bluemonday.Policy {
 	p := bluemonday.UGCPolicy()
-	p.AllowElements("nav", "aside", "section", "mark", "div", "span", "sup", "sub", "del", "input")
+	p.AllowElements("nav", "aside", "section", "mark", "div", "span", "sup", "sub", "del", "input", "details", "summary")
 	p.AllowAttrs("class", "id", "title").Globally()
 	p.AllowDataAttributes()
 	p.AllowAttrs("type", "checked", "disabled").OnElements("input")
@@ -501,6 +501,14 @@ func renderBlocks(out *bytes.Buffer, blocks []block, source string, s *state, md
 			out.WriteString(`<div class="diff">`)
 			renderBlocks(out, b.children, source, s, md)
 			out.WriteString("</div>")
+		case "toggle": // a collapsible section; the title is plain text
+			title := strings.TrimSpace(b.attrs["title"])
+			if title == "" {
+				title = "Details"
+			}
+			fmt.Fprintf(out, `<details class="toggle"><summary>%s</summary>`, EscapeHTML(title))
+			renderBlocks(out, b.children, source, s, md)
+			out.WriteString("</details>")
 		case "callout":
 			typ := b.attrs["type"]
 			if typ == "" {

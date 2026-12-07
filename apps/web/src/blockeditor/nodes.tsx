@@ -14,9 +14,10 @@ export const Spacing = Extension.create({
   addGlobalAttributes() {
     return [
       {
-        types: ['paragraph', 'heading', 'bulletList', 'orderedList', 'taskList', 'blockquote', 'codeBlock', 'horizontalRule', 'rawBlock', 'directive', 'macroBlock'],
+        types: ['paragraph', 'heading', 'bulletList', 'orderedList', 'taskList', 'blockquote', 'codeBlock', 'horizontalRule', 'rawBlock', 'directive', 'macroBlock', 'table'],
         attributes: { gap: { default: null, rendered: false, keepOnSplit: false } },
       },
+      { types: ['table'], attributes: { delim: { default: null, rendered: false } } },
       { types: ['bulletList'], attributes: { bullet: { default: '-', rendered: false } } },
       { types: ['orderedList'], attributes: { delim: { default: '.', rendered: false } } },
       { types: ['taskItem'], attributes: { mark: { default: null, rendered: false } } },
@@ -130,6 +131,7 @@ export const DIRECTIVES: Record<string, { label: string; icon: string; tone: str
   continuity: { label: 'Continuity', icon: '⑂', tone: 'secondary' },
   dm: { label: 'DM only', icon: '🎲', tone: 'danger' },
   callout: { label: 'Callout', icon: '💡', tone: 'primary' },
+  toggle: { label: 'Toggle', icon: '▸', tone: 'primary' },
   diff: { label: 'Continuity diff', icon: '⇄', tone: 'secondary' },
 };
 
@@ -153,6 +155,7 @@ function DirectiveView({ node, updateAttributes }: NodeViewProps) {
   const d = DIRECTIVES[name] ?? { label: name, icon: '◇', tone: 'primary' };
   const world = directiveContext.world;
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const ids = (attr(params, 'ids') ?? '').split(',').map((s) => s.trim()).filter(Boolean);
   const summary = name === 'spoiler' ? (() => {
     const g = gateOf(params);
@@ -161,6 +164,19 @@ function DirectiveView({ node, updateAttributes }: NodeViewProps) {
     const s = world?.sources.find((x) => x.id === g.sourceId);
     return `until ${s?.name ?? g.sourceId} ${s?.units.label.toLowerCase() ?? ''} ${g.at}`;
   })() : name === 'continuity' ? (ids.map((id) => world?.continuities.find((c) => c.id === id)?.name ?? id).join(', ') || 'no continuity') : name === 'callout' ? (attr(params, 'type') ?? 'note') : params;
+  if (name === 'toggle') {
+    const title = attr(params, 'title') ?? '';
+    return (
+      <NodeViewWrapper className={`be-toggle ${collapsed ? 'collapsed' : ''}`}>
+        <div className="be-toggle-head" contentEditable={false}>
+          <button type="button" className="be-toggle-chev" aria-label={collapsed ? 'Expand section' : 'Collapse section'} aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)}>{collapsed ? '▸' : '▾'}</button>
+          {/* quotes and braces would break the directive line, so they are left out of titles */}
+          <input aria-label="Toggle title" value={title} placeholder="Toggle title" onChange={(e) => updateAttributes({ params: `{title="${e.target.value.replace(/["{}]/g, '')}"}` })} />
+        </div>
+        <NodeViewContent className="be-directive-body" />
+      </NodeViewWrapper>
+    );
+  }
   return (
     <NodeViewWrapper className={`be-directive tone-${d.tone}`}>
       <div className="be-directive-head" contentEditable={false}>

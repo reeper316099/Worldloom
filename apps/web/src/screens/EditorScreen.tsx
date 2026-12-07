@@ -9,6 +9,11 @@ import { BlockEditor } from '../blockeditor/BlockEditor';
 import { RenameDialog } from '../components/RenameDialog';
 import { RevealPicker, type Reveal } from '../components/RevealPicker';
 import type { World } from '../api';
+import { EmojiPicker } from '../components/EmojiPicker';
+import { CoverPicker } from '../components/PageCover';
+import { Icon } from '../components/Icon';
+import { usePageTree } from '../components/PageTree';
+import { allFolders } from '../pagefolders';
 
 interface Wrapped { value?: unknown; byContinuity?: Record<string, unknown>; reveal?: unknown; cite?: unknown }
 const isWrapped = (v: unknown): v is Wrapped => !!v && typeof v === 'object' && !Array.isArray(v) && ('value' in v || 'byContinuity' in v);
@@ -45,6 +50,18 @@ function Editor({ w, page }: { w: string; page: RawPage }) {
   const [html, setHtml] = useState('');
   const [state, setState] = useState<'saved' | 'saving' | 'dirty' | 'error'>('saved');
   const [renaming, setRenaming] = useState(false);
+  const [icon, setIcon] = useState(page.icon ?? '');
+  const [cover, setCover] = useState(page.cover ?? '');
+  const [picking, setPicking] = useState(false);
+  // The folder is saved on its own (not by autosave), so moving the page in the sidebar is never overwritten.
+  const tree = usePageTree(w);
+  const folder = tree.data?.find((p) => p.id === page.id)?.folder ?? (tree.data ? '' : page.folder ?? '');
+  const saveFolder = async (v: string) => {
+    if (v.trim() === folder) return;
+    try { await api.patch(`/worlds/${w}/pages/${page.id}`, { folder: v }); await tree.refetch(); } catch (e) { useApp.getState().toast((e as Error).message); }
+  };
+  const [props, setProps] = useState(() => localStorage.getItem('wl-editor-props') !== '0');
+  const toggleProps = () => { setProps(!props); try { localStorage.setItem('wl-editor-props', props ? '0' : '1'); } catch { /* private mode */ } };
   const [vim, setVim] = useState(false);
   const [view, setView] = useState<'blocks' | 'source'>(() => (localStorage.getItem('wl-editor-view') === 'source' ? 'source' : 'blocks'));
   const [preview, setPreview] = useState(() => localStorage.getItem('wl-editor-preview') === '1');
@@ -85,7 +102,7 @@ function Editor({ w, page }: { w: string; page: RawPage }) {
             f[k] = { ...v, ...(val !== undefined ? { value: val } : { value: undefined }), ...(Object.keys(by).length ? { byContinuity: by } : { byContinuity: undefined }) };
           } else if (v !== '') f[k] = conv(def, v);
         }
-        await api.patch(`/worlds/${w}/pages/${page.id}`, { body, fields: f, status: meta.status, aliases: split(meta.aliases), tags: split(meta.tags), appliesTo: applies, reveal: reveal ?? null, dmOnly });
+        await api.patch(`/worlds/${w}/pages/${page.id}`, { body, icon, cover, fields: f, status: meta.status, aliases: split(meta.aliases), tags: split(meta.tags), appliesTo: applies, reveal: reveal ?? null, dmOnly });
         dirty.current = false;
         setState('saved');
         void qc.invalidateQueries({ queryKey: ['page'] });
@@ -96,26 +113,26 @@ function Editor({ w, page }: { w: string; page: RawPage }) {
     }, 1200);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [body, fields, meta, applies, reveal, dmOnly]);
+  }, [body, fields, meta, applies, reveal, dmOnly, icon, cover]);
 
   const touch = () => { dirty.current = true; };
   return (
     <>
-      <div className="row" style={{ marginBottom: 12 }}>
-        <a className="btn" href={`#/w/${w}/p/${page.slug}`}>← Done</a>
-        <h2 style={{ margin: 0 }}>{page.title}</h2>
-        <span className="muted" aria-live="polite">{state === 'saved' ? 'Saved' : state === 'saving' ? 'Saving…' : state === 'error' ? 'Error' : 'Unsaved changes'}</span>
+      <div className="editor-bar">
+        <a className="btn ghost" href={`#/w/${w}/p/${page.slug}`}>← Done</a>
+        <span className={`save-state ${state}`} aria-live="polite">{state === 'saved' ? 'Saved' : state === 'saving' ? 'Saving…' : state === 'error' ? 'Error' : 'Unsaved changes'}</span>
         <span className="grow" />
         <div className="seg" role="group" aria-label="Editor view">
           <button type="button" className={view === 'blocks' ? 'on' : ''} onClick={() => setView('blocks')} title="Block editor">Blocks</button>
           <button type="button" className={view === 'source' ? 'on' : ''} onClick={() => setView('source')} title="Edit the Markdown source">Source</button>
         </div>
-        {view === 'blocks' && <label className="row muted" style={{ fontSize: '.8rem' }}><input type="checkbox" style={{ width: 'auto' }} checked={preview} onChange={(e) => setPreview(e.target.checked)} />Preview</label>}
-        {view === 'source' && <label className="row muted" style={{ fontSize: '.8rem' }}><input type="checkbox" style={{ width: 'auto' }} checked={vim} onChange={(e) => setVim(e.target.checked)} />Vim</label>}
-        <label className="row muted" style={{ fontSize: '.8rem' }}><input type="checkbox" style={{ width: 'auto' }} checked={spell} onChange={(e) => setSpell(e.target.checked)} />Spellcheck</label>
+        {view === 'blocks' && <label className="row muted opt"><input type="checkbox" checked={preview} onChange={(e) => setPreview(e.target.checked)} />Preview</label>}
+        {view === 'source' && <label className="row muted opt"><input type="checkbox" checked={vim} onChange={(e) => setVim(e.target.checked)} />Vim</label>}
+        <label className="row muted opt"><input type="checkbox" checked={spell} onChange={(e) => setSpell(e.target.checked)} />Spellcheck</label>
         {world && view === 'source' && <button className="btn ghost" title="Wrap the selection in a spoiler block" onClick={() => setBlockGate(blockGate === false ? undefined : false)}>▧ Spoiler block</button>}
         <button className="btn ghost" onClick={() => useApp.getState().toggleFocus()}>{focus ? 'Exit focus' : 'Focus'}</button>
         <button className="btn ghost" onClick={() => setRenaming(true)}>Rename</button>
+        <button className={`btn ghost ${props ? 'on' : ''}`} aria-pressed={props} onClick={toggleProps}><Icon name="panel" /> Properties</button>
       </div>
       {world && blockGate !== false && (
         <div className="card row" style={{ marginBottom: 12 }}>
@@ -130,12 +147,31 @@ function Editor({ w, page }: { w: string; page: RawPage }) {
           <button className="btn ghost" onClick={() => setBlockGate(false)}>Cancel</button>
         </div>
       )}
-      <div className={`editor ${showPreview ? '' : 'no-preview'}`}>
-        <div className="pane form">
+      <div className={`editor doc ${showPreview ? '' : 'no-preview'} ${props ? '' : 'no-props'}`}>
+        <div className="pane main-pane">
+          {cover && <div className={`page-cover cover-${cover}`} />}
+          <div className={`doc-head ${cover ? 'has-cover' : ''}`}>
+            <div className="doc-tools">
+              <EmojiPicker value={icon} onChange={(v) => { touch(); setIcon(v); }} label="Page icon" fallback="☺" className={`doc-icon ${icon ? 'set' : ''}`} />
+              <button type="button" className="btn ghost small" aria-expanded={picking} onClick={() => setPicking(!picking)}>{cover ? 'Change cover' : 'Add cover'}</button>
+            </div>
+            {picking && <CoverPicker value={cover} onChange={(v) => { touch(); setCover(v); setPicking(false); }} />}
+            <h1 className="doc-title">{page.title}</h1>
+          </div>
+          {view === 'blocks'
+            ? <BlockEditor key={`blocks-${page.id}`} value={body} w={w} world={world} spell={spell} onChange={(v) => { if (v !== body) { touch(); setBody(v); } }} />
+            : <CodeEditor key={`source-${page.id}`} apiRef={editorApi} value={body} world={w} vimMode={vim} spell={spell} onChange={(v) => { touch(); setBody(v); }} />}
+        </div>
+        {showPreview && <div className="pane prev"><article className="prose" dangerouslySetInnerHTML={{ __html: html }} /></div>}
+        {props && <aside className="pane form" aria-label="Page properties">
           <label className="f">Status
             <select value={meta.status} onChange={(e) => { touch(); setMeta({ ...meta, status: e.target.value }); }}>
               <option>stub</option><option>draft</option><option>complete</option>
             </select>
+          </label>
+          <label className="f">Folder
+            <input key={folder} defaultValue={folder} list="wl-page-folders" placeholder="Outer/Inner" onBlur={(e) => void saveFolder(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
+            <datalist id="wl-page-folders">{allFolders((tree.data ?? []).map((p) => p.folder ?? '')).map((f) => <option key={f} value={f} />)}</datalist>
           </label>
           <label className="f">Aliases (comma separated)<input value={meta.aliases} onChange={(e) => { touch(); setMeta({ ...meta, aliases: e.target.value }); }} /></label>
           <label className="f">Tags<input value={meta.tags} onChange={(e) => { touch(); setMeta({ ...meta, tags: e.target.value }); }} /></label>
@@ -165,13 +201,7 @@ function Editor({ w, page }: { w: string; page: RawPage }) {
               onReveal={(r) => { touch(); setFields({ ...fields, [d.key]: withReveal(fields[d.key], r) }); }} />
           ))}
           {!type?.fields.length && <div className="muted">This type has no fields.</div>}
-        </div>
-        <div className="pane">
-          {view === 'blocks'
-            ? <BlockEditor key={`blocks-${page.id}`} value={body} w={w} world={world} spell={spell} onChange={(v) => { if (v !== body) { touch(); setBody(v); } }} />
-            : <CodeEditor key={`source-${page.id}`} apiRef={editorApi} value={body} world={w} vimMode={vim} spell={spell} onChange={(v) => { touch(); setBody(v); }} />}
-        </div>
-        {showPreview && <div className="pane prev"><article className="prose" dangerouslySetInnerHTML={{ __html: html }} /></div>}
+        </aside>}
       </div>
       {renaming && <RenameDialog w={w} id={page.id} title={page.title} close={() => setRenaming(false)} onDone={(slug) => go(wPath(w, 'p', slug, 'edit'))} />}
     </>

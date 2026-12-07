@@ -172,6 +172,52 @@ function splitBlocks(md: string): Array<{ src: string; gap: number }> {
   return out;
 }
 
+/** Cells of one table line: split on unescaped pipes, but not inside [[wiki|links]]. */
+function cells(line: string): string[] {
+  const out: string[] = [];
+  let cur = '';
+  let depth = 0;
+  const inner = line.slice(1, -1);
+  for (let i = 0; i < inner.length; i++) {
+    if (inner.startsWith('[[', i)) { depth++; cur += '[['; i++; continue; }
+    if (inner.startsWith(']]', i) && depth) { depth--; cur += ']]'; i++; continue; }
+    if (inner[i] === '\\' && inner[i + 1] === '|') { cur += '\\|'; i++; continue; }
+    if (inner[i] === '|' && !depth) { out.push(cur); cur = ''; continue; }
+    cur += inner[i];
+  }
+  out.push(cur);
+  return out.map((c) => c.trim());
+}
+
+function tableNode(lines: string[]): PMNode | undefined {
+  if (lines.length < 2 || !lines.every((l) => l.startsWith('|') && l.endsWith('|') && l.length > 1)) return undefined;
+  const head = cells(lines[0]!);
+  const delim = cells(lines[1]!);
+  if (delim.length !== head.length || !delim.every((d) => /^:?-+:?$/.test(d))) return undefined;
+  const rows = [head, ...lines.slice(2).map(cells)];
+  if (!rows.every((r) => r.length === head.length)) return undefined;
+  return {
+    type: 'table',
+    attrs: { delim },
+    content: rows.map((r, i) => ({
+      type: 'tableRow',
+      content: r.map((c) => ({ type: i === 0 ? 'tableHeader' : 'tableCell', content: [{ type: 'paragraph', ...(c ? { content: inline(c) } : {}) }] })),
+    })),
+  };
+}
+
+function serializeTable(n: PMNode): string {
+  const rows = (n.content ?? []).map((row) => (row.content ?? []).map((cell) =>
+    (cell.content ?? []).map((p) => serializeInline(p.content)).join(' ').replace(/\n/g, ' ')));
+  const width = Math.max(1, ...rows.map((r) => r.length));
+  const delim = Array.isArray(n.attrs?.delim) ? (n.attrs.delim as string[]) : [];
+  // a pipe typed into a cell must be escaped (pipes inside [[links]] are kept as they are)
+  const esc = (c: string) => c.replace(/(\[\[[^\]]*\]\])|(?<!\\)\|/g, (_m, link: string | undefined) => link ?? '\\|');
+  const line = (r: string[]) => `| ${Array.from({ length: width }, (_, k) => esc(r[k] ?? '')).join(' | ')} |`;
+  const sep = `| ${Array.from({ length: width }, (_, k) => delim[k] ?? '---').join(' | ')} |`;
+  return [line(rows[0] ?? []), sep, ...rows.slice(1).map(line)].join('\n');
+}
+
 /** One block source -> node (before the round-trip guard). */
 function blockNode(src: string): PMNode {
   const first = src.split('\n')[0]!;
@@ -196,6 +242,8 @@ function blockNode(src: string): PMNode {
   if (/^(\*\*\*|---|___)\s*$/.test(src)) return { type: 'horizontalRule', attrs: { raw: src } };
   if (/^\{\{[^{}]*\}\}\s*$/.test(src) && !/^\{\{\s*\/?claim/.test(src)) return { type: 'macroBlock', attrs: { raw: src } };
   const lines = src.split('\n');
+  const table = tableNode(lines);
+  if (table) return table;
   if (lines.every((l) => /^- \[[ xX]\] /.test(l))) {
     return { type: 'taskList', content: lines.map((l) => ({ type: 'taskItem', attrs: { checked: l[3] !== ' ', mark: l[3] }, content: [{ type: 'paragraph', content: inline(l.slice(6)) }] })) };
   }
@@ -232,6 +280,7 @@ function serializeBlock(n: PMNode): string {
       return `${fence}${info}\n${text ? text + '\n' : ''}${fence}`;
     }
     case 'rawBlock': return text;
+    case 'table': return serializeTable(n);
     case 'horizontalRule': return String(n.attrs?.raw ?? '---');
     case 'macroBlock': return String(n.attrs?.raw ?? '');
     case 'directive': {

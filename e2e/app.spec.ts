@@ -27,7 +27,7 @@ async function launch() {
     server!.once('error', reject);
     server!.stdout!.once('data', (d: Buffer) => resolve(JSON.parse(d.toString().split('\n')[0]!).port));
   });
-  browser ??= await (process.env.E2E_BROWSER === 'webkit' ? webkit : chromium).launch(); // webkit ~ the macOS desktop webview
+  browser ??= await (process.env.E2E_BROWSER === 'webkit' ? webkit : chromium).launch({ channel: process.env.E2E_CHANNEL }); // webkit ~ the macOS desktop webview; E2E_CHANNEL=chrome uses an installed Chrome
   page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
   await page.addInitScript((tok) => { (window as unknown as { worldloom: object }).worldloom = { baseUrl: '', token: tok }; }, TOKEN);
   await page.goto(`http://127.0.0.1:${port}/`);

@@ -177,7 +177,7 @@ func orderedKeys(m map[string]any, hint []string) []string {
 
 var tsLike = regexp.MustCompile(`^\d{4}-\d\d?-\d\d?([Tt ]|$)`)
 
-var keyOrder = []string{"id", "type", "title", "slug", "aliases", "redirectsTo", "status", "tags", "categories", "appliesTo", "reveal", "dmOnly", "fields", "createdAt", "updatedAt"}
+var keyOrder = []string{"id", "type", "title", "slug", "icon", "cover", "folder", "aliases", "redirectsTo", "status", "tags", "categories", "appliesTo", "reveal", "dmOnly", "fields", "createdAt", "updatedAt"}
 
 func goToYAML(v any, path string, order map[string][]string) *yaml.Node {
 	switch x := v.(type) {

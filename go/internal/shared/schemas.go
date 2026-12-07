@@ -551,6 +551,25 @@ func (p *TypePack) Validate() error {
 
 var PageStatuses = []string{"stub", "draft", "complete"}
 
+var coverRe = regexp.MustCompile(`^c[0-9]{1,2}$`)
+
+// Page folder limits.
+const (
+	MaxFolderDepth = 8
+	MaxFolderName  = 80
+)
+
+// CleanFolder tidies a page folder path: segments are trimmed and empty ones dropped.
+func CleanFolder(path string) string {
+	var out []string
+	for _, s := range strings.Split(path, "/") {
+		if s = strings.TrimSpace(s); s != "" {
+			out = append(out, s)
+		}
+	}
+	return strings.Join(out, "/")
+}
+
 // AppliesTo is either "all" or a list of continuity ids.
 type AppliesTo struct {
 	All bool
@@ -598,6 +617,9 @@ type PageMeta struct {
 	Type        string         `json:"type"`
 	Title       string         `json:"title"`
 	Slug        string         `json:"slug"`
+	Icon        string         `json:"icon,omitempty"`   // an emoji shown beside the title
+	Cover       string         `json:"cover,omitempty"`  // a cover preset id ("c1"…)
+	Folder      string         `json:"folder,omitempty"` // sidebar folder path, "Outer/Inner"
 	Aliases     []string       `json:"aliases"`
 	RedirectsTo string         `json:"redirectsTo,omitempty"`
 	Status      string         `json:"status"`
@@ -652,6 +674,7 @@ func (p *Page) UnmarshalJSON(b []byte) error {
 }
 
 func (m *PageMeta) Normalize() {
+	m.Folder = CleanFolder(m.Folder)
 	if m.Aliases == nil {
 		m.Aliases = []string{}
 	}
@@ -681,6 +704,23 @@ func (m *PageMeta) Validate() error {
 	}
 	if err := checkSlug("slug", m.Slug); err != nil {
 		return err
+	}
+	if utf8.RuneCountInString(m.Icon) > MaxIcon {
+		return verr("icon", "use a single emoji")
+	}
+	if m.Folder != "" {
+		parts := strings.Split(m.Folder, "/")
+		if len(parts) > MaxFolderDepth {
+			return &ValidationError{Path: "folder", Message: fmt.Sprintf("folders can be nested at most %d deep", MaxFolderDepth)}
+		}
+		for _, s := range parts {
+			if utf8.RuneCountInString(s) > MaxFolderName {
+				return &ValidationError{Path: "folder", Message: fmt.Sprintf("a folder name can have at most %d characters", MaxFolderName)}
+			}
+		}
+	}
+	if m.Cover != "" && !coverRe.MatchString(m.Cover) {
+		return verr("cover", "unknown cover")
 	}
 	if !contains(PageStatuses, m.Status) {
 		return verr("status", "invalid enum value %q", m.Status)

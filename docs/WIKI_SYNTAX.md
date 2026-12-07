@@ -15,6 +15,7 @@ Markdown (GFM) plus:
 | `:::spoiler{src="wn" at=120}` / `:::spoiler{arc="a3"}` | Spoiler gate; withheld content is removed from the output, not hidden by CSS. |
 | `:::dm` | DM-only block (hidden in player view). |
 | `:::callout{type="note"}` | Callout box. |
+| `:::toggle{title="Details"}` … `:::` | A section the reader can open and close. |
 
 Raw HTML is dropped, URLs are protocol-filtered, and output goes through a sanitizer; XSS payloads render inert (tested). Code spans/blocks are never parsed for wiki syntax, so documentation can show examples.
 Unknown `:name` text (e.g. "10:30") is preserved literally.

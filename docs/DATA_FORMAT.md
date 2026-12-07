@@ -14,13 +14,19 @@ config/folders.json                 world folders: { folders: [{id, name, parent
 backups/                            rolling zips (keep 20) + per-file .bak snapshots
 ```
 
-A page is YAML frontmatter + Markdown. Keys: `id type title slug aliases redirectsTo status tags categories appliesTo reveal dmOnly fields createdAt updatedAt`.
+A page is YAML frontmatter + Markdown. Keys: `id type title slug icon cover folder aliases redirectsTo status tags categories appliesTo reveal dmOnly fields createdAt updatedAt`.
 Hand edits reload live; an invalid edit is reported (file + line) and never replaces the in-memory page. Keep `id` unchanged.
 
 Field values may be wrapped: `{ value, reveal, byContinuity: { <continuityId>: value } }`.
 
 Syntax: `[[Page]]`, `[[Page|label]]`, `[[Page#Section]]`, `[[type:Character/Name]]`, `{{infobox}}`, `{{toc}}`, `{{embed: Page#Section}}`,
 `{{src: WN ch 12}}`, `{{claim: confirmed|inferred|theory|retconned}}…{{/claim}}`, `:::continuity{ids="a,b"}`, `:::spoiler{src="wn" at=120}` (or `arc="id"`), `:::diff`.
+
+- `icon` (optional): an emoji shown beside the title.
+- `cover` (optional): a built-in cover, `c1` to `c8`.
+- `folder` (optional): the page's sidebar folder as a path, such as `Keep/Lower levels`, at most 8 levels. Folders exist because pages name them; an empty folder is remembered only on the device where you made it. Readers see only folders that hold pages visible to them.
+
+`world.json` can also hold `icon`, `category` (such as `TV show` or `Game`) and `tags`, which organize worlds on the home screen.
 
 ## Type packs & starter worlds
 

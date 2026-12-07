@@ -41,7 +41,7 @@ describe('block editor markdown', () => {
     expect(serializeInline(nodes)).toBe('See **[[Kael Marrow|Kael]]** and *the `core`* {{src: Web Novel ch 3}} [site](https://x.test).');
   });
   it('keeps unusual markdown as raw blocks instead of changing it', () => {
-    for (const md of ['| a | b |\n| - | - |\n| 1 | 2 |\n', '- one\n  - nested\n', 'a  \nhard break\n', '__strong__ text\n', '1. one\n3. three\n', 'Escaped \\*not italic\\*\n']) {
+    for (const md of ['|a|b|\n|-|-|\n|1|2|\n', '- one\n  - nested\n', 'a  \nhard break\n', '__strong__ text\n', '1. one\n3. three\n', 'Escaped \\*not italic\\*\n']) {
       const doc = mdToDoc(md);
       expect(docToMd(doc), md).toBe(md);
     }
@@ -63,5 +63,20 @@ describe('serializing editor-made structures', () => {
   });
   it('quotes with several paragraphs keep the quote marker on blank lines', () => {
     expect(docToMd({ type: 'doc', content: [{ type: 'blockquote', content: [p('a'), p('b')] }] })).toBe('> a\n>\n> b\n');
+  });
+});
+
+describe('tables and toggles', () => {
+  it('turns GFM tables into table blocks and writes them back unchanged', () => {
+    const md = '| Name | Role |\n| --- | :---: |\n| [[Kael Marrow|Kael]] | **lead** |\n| a \\| b |  |\n';
+    const doc = mdToDoc(md);
+    expect(doc.content?.[0]?.type).toBe('table');
+    expect(docToMd(doc)).toBe(md);
+  });
+  it('toggle sections are directive blocks', () => {
+    const md = ':::toggle{title="Family tree"}\nInside.\n:::\n';
+    const doc = mdToDoc(md);
+    expect(doc.content?.[0]).toMatchObject({ type: 'directive', attrs: { name: 'toggle', params: '{title="Family tree"}' } });
+    expect(docToMd(doc)).toBe(md);
   });
 });

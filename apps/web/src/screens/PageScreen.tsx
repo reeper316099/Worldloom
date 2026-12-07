@@ -58,7 +58,9 @@ export function PageScreen({ w, ref_ }: { w: string; ref_: string }) {
   };
   return (
     <>
-      <div className="hero">
+      <div className={`hero page-hero ${d.cover ? 'has-cover' : ''}`}>
+        {d.cover && <div className={`page-cover cover-${d.cover}`} />}
+        {d.icon && <div className="page-icon" aria-hidden="true">{d.icon}</div>}
         {d.breadcrumbs.length > 0 && <nav className="crumbs" aria-label="Location" style={{ marginBottom: 6 }}>{d.breadcrumbs.map((b) => <span key={b.id}><a href={`#/w/${w}/p/${b.slug}`}>{b.title}</a> ›</span>)}</nav>}
         <div className="row">
           <span className="badge">{d.typeName}</span><span className={`badge ${d.status}`}>{d.status}</span>

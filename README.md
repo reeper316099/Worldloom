@@ -7,7 +7,7 @@ A local-first desktop wiki builder for deep fictional lore: manhwa / manhua / an
 - **Real wiki mechanics** — `[[links]]`, backlinks, aliases/redirects, red links, infoboxes, categories, page history, rename-with-link-rewrite (undoable).
 - **Visual lore tools** — relationship graph, hierarchies, parallel-track timeline, power-tier ladders, compare tool, tier-list boards.
 - **Private** — no accounts, no telemetry, **zero network calls** (the optional Lorekeeper link is loopback-only and off by default). Worlds are plain Markdown + JSON in your app-data folder, optionally **encrypted** per world.
-- **Block editor** — an AppFlowy-style editor with a slash menu, `[[link]]` chips, drag handles and spoiler / continuity / DM blocks, saving to plain Markdown (with a Source view for raw editing).
+- **Block editor** — an AppFlowy-style editor with a page icons and covers, a slash menu, a block menu, tables, toggles, an outline, `[[link]]` chips, drag handles and spoiler / continuity / DM blocks, saving to plain Markdown (with a Source view for raw editing).
 - **Share & sync without a cloud** — spoiler-safe bundles, three-way merges with conflict pages, shared-folder sync, and a Lorekeeper progress link ([details](docs/PRIVACY_AND_SYNC.md)).
 
 | Reader mode (spoilers hidden) | Timeline (one track per continuity) |
@@ -31,7 +31,7 @@ go test ./...                         # unit, API, spoiler-leak, sync, encryptio
 
 For UI work with hot reload (this part uses Node 22): `npm install && npm run dev` runs the Go server on `127.0.0.1:4777` and Vite on `http://localhost:5173`. `npm run e2e` runs the Playwright end-to-end tests in headless Chromium against the Go server.
 
-Open a **demo world** from the home screen, or create your own from a template. Sort worlds into **folders** (folders can be nested) from the sidebar on the home screen.
+Open a **demo world** from the home screen, or create your own from a template. Sort worlds into **folders** (folders can be nested) from the sidebar on the home screen, and give each world a category and tags. Inside a world, the sidebar sorts **pages** into nested folders too.
 
 ## Where is my data?
 
