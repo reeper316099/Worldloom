@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"regexp"
+	"strings"
+	"unicode/utf8"
 )
 
 var (
@@ -287,6 +289,9 @@ type World struct {
 	Slug          string          `json:"slug"`
 	Description   string          `json:"description"`
 	Cover         string          `json:"cover,omitempty"`
+	Icon          string          `json:"icon,omitempty"`     // an emoji shown on the world card
+	Category      string          `json:"category,omitempty"` // what kind of world: "TV show", "Game", …
+	Tags          []string        `json:"tags,omitempty"`
 	Accent        string          `json:"accent"`
 	Theme         Theme           `json:"theme"`
 	CreatedAt     string          `json:"createdAt"`
@@ -335,7 +340,52 @@ func (w *World) Normalize() {
 	w.Progress.Normalize()
 }
 
+// Limits for the library fields (category, tags, icon).
+const (
+	MaxCategory = 40
+	MaxTags     = 20
+	MaxTag      = 30
+	MaxIcon     = 16
+)
+
+// CleanTags trims, drops empties and removes case-insensitive duplicates (first spelling wins).
+func CleanTags(tags []string) []string {
+	var out []string
+	seen := map[string]bool{}
+	for _, t := range tags {
+		t = strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(t), "#"))
+		k := strings.ToLower(t)
+		if t == "" || seen[k] {
+			continue
+		}
+		seen[k] = true
+		out = append(out, t)
+	}
+	return out
+}
+
+func (w *World) validateLibrary() error {
+	if utf8.RuneCountInString(w.Category) > MaxCategory {
+		return verr("category", "at most %d characters", MaxCategory)
+	}
+	if len(w.Tags) > MaxTags {
+		return verr("tags", "at most %d tags", MaxTags)
+	}
+	for _, t := range w.Tags {
+		if utf8.RuneCountInString(t) > MaxTag {
+			return verr("tags", "a tag has at most %d characters", MaxTag)
+		}
+	}
+	if utf8.RuneCountInString(w.Icon) > MaxIcon {
+		return verr("icon", "use a single emoji")
+	}
+	return nil
+}
+
 func (w *World) Validate() error {
+	if err := w.validateLibrary(); err != nil {
+		return err
+	}
 	if w.Name == "" {
 		return verr("name", "required")
 	}

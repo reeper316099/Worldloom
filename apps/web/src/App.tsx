@@ -19,6 +19,7 @@ import { TiersScreen } from './screens/TiersScreen';
 import { CompareManyScreen } from './screens/CompareManyScreen';
 import { BoardsScreen } from './screens/BoardsScreen';
 import { WorldNav } from './components/WorldNav';
+import { Icon } from './components/Icon';
 import { DataScreen } from './screens/DataScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { Palette } from './components/Palette';
@@ -146,34 +147,34 @@ export function App() {
   else screen = <Dashboard w={slug} />;
 
   return (
-    <div className={`shell ${focus ? 'focus' : ''}`}>
+    <div className={`shell ${slug ? 'with-side' : ''} ${focus ? 'focus' : ''}`}>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
+      {slug && <WorldNav slug={slug} />}
       <header className="topbar">
         <a className="brand" href="#/">Worldloom</a>
         {slug && (
-          <nav className="crumbs">
+          <nav className="crumbs" aria-label="Breadcrumb">
             <span>/</span>
             <a href={`#/w/${slug}`}>{world?.name ?? slug}</a>
           </nav>
         )}
         <span className="grow" />
         {slug && world && world.continuities.length > 1 && (
-          <select aria-label="Continuity" style={{ width: 'auto' }} value={continuity ?? ''} onChange={(e) => useApp.getState().setContinuity(e.target.value || undefined)}>
+          <select aria-label="Continuity" className="compact" value={continuity ?? ''} onChange={(e) => useApp.getState().setContinuity(e.target.value || undefined)}>
             <option value="">All continuities</option>
             {world.continuities.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         )}
-        {slug && <button className="btn ghost" onClick={() => useApp.getState().setProgress(true)}>Progress</button>}
-        <a className="btn ghost" href="#/settings" aria-label="Settings">⚙</a>
-        <button className="btn ghost" onClick={() => useApp.getState().openPalette('command')} aria-label="Open command palette">⌘K</button>
+        {slug && <button className="btn ghost" onClick={() => useApp.getState().setProgress(true)}><Icon name="progress" /> Progress</button>}
+        <button className="btn ghost icon-btn" onClick={() => useApp.getState().openPalette('command')} aria-label="Open command palette" title="Command palette (⌘K)"><Icon name="command" /></button>
         <button className={`pill ${mode}`} title="Toggle spoiler mode (Ctrl/Cmd+Shift+S)" onClick={() => { toggleMode(); void qc.invalidateQueries(); }}>
           {mode === 'author' ? '✎ Author mode' : '👁 Reader mode'}
         </button>
-        <button className="btn ghost" aria-label="Toggle theme" onClick={() => setTheme(theme === 'dark' ? 'light' : theme === 'light' ? 'system' : 'dark')}>
+        <button className="btn ghost icon-btn" aria-label="Toggle theme" onClick={() => setTheme(theme === 'dark' ? 'light' : theme === 'light' ? 'system' : 'dark')}>
           {theme === 'dark' ? '🌙' : theme === 'light' ? '☀️' : '🖥'}
         </button>
+        <a className="btn ghost icon-btn" href="#/settings" aria-label="Settings"><Icon name="settings" /></a>
       </header>
-      {slug ? <WorldNav slug={slug} /> : <div />}
       <main className="main" id="main" tabIndex={-1}><div className="wrap"><Boundary resetKey={location.hash}>{screen}</Boundary></div></main>
       <Palette slug={slug} />
       <Help />

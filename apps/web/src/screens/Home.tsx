@@ -1,28 +1,17 @@
 import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { api } from '../api';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { api, type Folder, type WorldSummary } from '../api';
 import { go } from '../router';
 import { useFolders, useWorlds } from '../hooks';
-import { ALL, UNFILED, FolderTree, MoveToFolder, childrenOf, dragWorld, pathTo } from '../components/FolderTree';
-import { useQuery } from '@tanstack/react-query';
 import { useApp } from '../store';
+import { ALL, UNFILED, FolderTree, MoveToFolder, childrenOf, dragWorld, pathTo } from '../components/FolderTree';
+import { WorldDialog } from '../components/WorldDialog';
+import { Icon } from '../components/Icon';
+import { CATEGORIES, UNCATEGORIZED, categoryIcon } from '../library';
 
-const TEMPLATES = {
-  series: {
-    label: 'Series lore (manhwa / anime / novel)',
-    continuities: [{ id: 'wn', name: 'Web Novel', isPrimary: true }, { id: 'adaptation', name: 'Adaptation' }],
-    sources: [
-      { id: 'wn', name: 'Web Novel', kind: 'web_novel', continuityId: 'wn', units: { label: 'Chapter' } },
-      { id: 'adaptation', name: 'Adaptation', kind: 'anime', continuityId: 'adaptation', units: { label: 'Episode' } },
-    ],
-  },
-  campaign: {
-    label: 'TTRPG campaign',
-    continuities: [{ id: 'campaign', name: 'Campaign canon', isPrimary: true }],
-    sources: [{ id: 'sessions', name: 'Sessions', kind: 'campaign', continuityId: 'campaign', units: { label: 'Session' } }],
-  },
-  blank: { label: 'Blank', continuities: undefined, sources: undefined },
-} as const;
+type Sort = 'edited' | 'name' | 'pages';
+const remember = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
+const recall = (k: string, d: string) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 
 function JoinDialog({ close }: { close: () => void }) {
   const [folder, setFolder] = useState('');
@@ -52,17 +41,43 @@ function JoinDialog({ close }: { close: () => void }) {
 
 export function Home() {
   const [joining, setJoining] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const [editing, setEditing] = useState<WorldSummary>();
   const { data, isLoading, error } = useWorlds();
   const folders = useFolders().data?.folders ?? [];
-  const [selected, setSelected] = useState<string>(() => localStorage.getItem('wl-folder') ?? ALL);
-  const select = (id: string) => { setSelected(id); try { localStorage.setItem('wl-folder', id); } catch { /* private mode */ } };
-  const current = folders.find((f) => f.id === selected);
-  const folderOk = selected === ALL || selected === UNFILED || !!current;
-  const shown = (data ?? []).filter((w) => !folderOk || selected === ALL || (selected === UNFILED ? !w.folder : w.folder === selected));
-  const subfolders = current ? childrenOf(folders, current.id) : [];
-  const [creating, setCreating] = useState(false);
+  const [selected, setSelected] = useState(() => recall('wl-folder', ALL));
+  const [category, setCategory] = useState<string>();
+  const [tag, setTag] = useState<string>();
+  const [text, setText] = useState('');
+  const [sort, setSort] = useState<Sort>(() => recall('wl-sort', 'edited') as Sort);
+  const [grouped, setGrouped] = useState(() => recall('wl-group', '0') === '1');
   const qc = useQueryClient();
   const starters = useQuery({ queryKey: ['starters'], queryFn: () => api.get<Array<{ id: string; name: string; description: string; accent: string; pages: number }>>('/starter-worlds') });
+
+  const select = (id: string) => { setSelected(id); remember('wl-folder', id); if (id === ALL) { setCategory(undefined); setTag(undefined); } };
+  const current = folders.find((f) => f.id === selected);
+  const folderOk = selected === ALL || selected === UNFILED || !!current;
+  const worlds = data ?? [];
+  const catOf = (w: WorldSummary) => w.category || UNCATEGORIZED;
+  const needle = text.trim().toLowerCase();
+  const shown = worlds
+    .filter((w) => !folderOk || selected === ALL || (selected === UNFILED ? !w.folder : w.folder === selected))
+    .filter((w) => !category || catOf(w) === category)
+    .filter((w) => !tag || (w.tags ?? []).includes(tag))
+    .filter((w) => !needle || [w.name, w.description, w.category ?? '', ...(w.tags ?? [])].join(' ').toLowerCase().includes(needle))
+    .sort((a, b) => (sort === 'name' ? a.name.localeCompare(b.name) : sort === 'pages' ? b.pageCount - a.pageCount : b.lastEdited.localeCompare(a.lastEdited)));
+  const subfolders = current && !category && !tag && !needle ? childrenOf(folders, current.id) : [];
+
+  const categoryCounts = new Map<string, number>();
+  const tagCounts = new Map<string, number>();
+  for (const w of worlds) {
+    categoryCounts.set(catOf(w), (categoryCounts.get(catOf(w)) ?? 0) + 1);
+    for (const t of w.tags ?? []) tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
+  }
+  const order = [...CATEGORIES.map((c) => c.name), ...[...categoryCounts.keys()].filter((c) => c !== UNCATEGORIZED && !CATEGORIES.some((x) => x.name === c)).sort(), UNCATEGORIZED];
+  const usedCategories = order.filter((c) => categoryCounts.has(c));
+  const knownCategories = usedCategories.filter((c) => c !== UNCATEGORIZED);
+
   const install = async (id: string) => {
     try { const w = await api.post<{ slug: string }>(`/starter-worlds/${id}/install`); await qc.invalidateQueries(); go(`/w/${w.slug}`); }
     catch (e) { useApp.getState().toast((e as Error).message); }
@@ -77,121 +92,133 @@ export function Home() {
     };
     inp.click();
   };
+
+  const cards = (list: WorldSummary[]) => (
+    <div className="grid world-grid">
+      {list.map((w) => <WorldCard key={w.slug} w={w} folders={folders} onEdit={() => setEditing(w)} onTag={setTag} />)}
+    </div>
+  );
   const demos = starters.data && starters.data.length > 0 && (
-        <>
-          <h3 style={{ margin: '32px 0 12px' }}>Demo worlds</h3>
-          <div className="grid">
-            {starters.data.map((s) => (
-              <div key={s.id} className="card">
-                <strong>{s.name}</strong> <span className="muted">· {s.pages} pages</span>
-                <div className="muted" style={{ margin: '6px 0 12px' }}>{s.description}</div>
-                <button className="btn" onClick={() => void install(s.id)}>Open demo world</button>
-              </div>
-            ))}
+    <section className="demos">
+      <h3>Demo worlds</h3>
+      <div className="grid">
+        {starters.data.map((s) => (
+          <div key={s.id} className="card demo-card" style={{ ['--card' as string]: s.accent }}>
+            <strong>{s.name}</strong> <span className="muted">· {s.pages} pages</span>
+            <div className="muted demo-text">{s.description}</div>
+            <button className="btn" onClick={() => void install(s.id)}>Open demo world</button>
           </div>
-        </>
-      );
+        ))}
+      </div>
+    </section>
+  );
+
   return (
     <>
-      <div className="row" style={{ marginBottom: 24 }}>
+      <header className="lib-head">
         <div className="grow">
           <h1 className="title">Your worlds</h1>
-          <div className="muted">One wiki per series or campaign. Everything is stored locally as Markdown and JSON.</div>
+          <div className="muted">One wiki per series, game or campaign, stored on this computer as Markdown and JSON.</div>
         </div>
-        <button className="btn" onClick={() => setJoining(true)}>Join synced world…</button>
-        <button className="btn" onClick={() => void importBackup()}>Import backup…</button>
+        <button className="btn ghost" onClick={() => setJoining(true)}>Join synced world…</button>
+        <button className="btn ghost" onClick={() => void importBackup()}>Import backup…</button>
         <button className="btn primary" onClick={() => setCreating(true)}>＋ New world</button>
-      </div>
+      </header>
       {error && <div className="card">Could not reach the local API: {(error as Error).message}. If you started the dev server twice, stop the other copy (only one can own the API port and the data folder) and reload.</div>}
       {isLoading && <div className="muted">Loading…</div>}
       {data && data.length === 0 && (
-        <div className="card" style={{ textAlign: 'center', padding: 48 }}>
-          <h2 style={{ marginTop: 0 }}>Welcome to Worldloom</h2>
+        <div className="empty">
+          <div className="empty-icon" aria-hidden="true">🌐</div>
+          <h2>Welcome to Worldloom</h2>
           <p className="muted">Build a spoiler-aware wiki for any fictional world. Open a demo world below, or start your own.</p>
           <button className="btn primary" onClick={() => setCreating(true)}>Create my first world</button>
         </div>
       )}
-      {(!data || data.length === 0) && demos}
-      {data && data.length > 0 && (
-      <div className="home-split">
-        <FolderTree folders={folders} worlds={data} selected={folderOk ? selected : ALL} onSelect={select} />
-        <div>
-          <div className="row folder-crumbs" aria-label="Current folder">
-            <button type="button" className="btn ghost" onClick={() => select(ALL)}>All worlds</button>
-            {selected === UNFILED && <><span className="muted">/</span><strong>Unfiled</strong></>}
-            {current && pathTo(folders, current.id).map((f, i, all) => (
-              <span key={f.id} className="row" style={{ gap: 6 }}><span className="muted">/</span>{i === all.length - 1 ? <strong>{f.name}</strong> : <button type="button" className="btn ghost" onClick={() => select(f.id)}>{f.name}</button>}</span>
-            ))}
-          </div>
-          {subfolders.length > 0 && (
-            <div className="grid folder-grid">
-              {subfolders.map((f) => (
-                <button type="button" key={f.id} className="card folder-card" onClick={() => select(f.id)}>📁 <strong>{f.name}</strong></button>
+      {worlds.length > 0 && (
+        <div className="home-split">
+          <aside className="lib-side">
+            <FolderTree folders={folders} worlds={worlds} selected={folderOk ? selected : ALL} onSelect={select} />
+            <nav className="side-box" aria-label="Categories">
+              <div className="ft-head"><span>Categories</span></div>
+              {usedCategories.map((c) => (
+                <button type="button" key={c} className={`side-item ${category === c ? 'on' : ''}`} aria-pressed={category === c} onClick={() => setCategory(category === c ? undefined : c)}>
+                  <span aria-hidden="true">{c === UNCATEGORIZED ? '▫️' : categoryIcon(c)}</span><span className="grow">{c}</span><span className="ft-count">{categoryCounts.get(c)}</span>
+                </button>
               ))}
+            </nav>
+            {tagCounts.size > 0 && (
+              <nav className="side-box" aria-label="Tags">
+                <div className="ft-head"><span>Tags</span></div>
+                <div className="chips">
+                  {[...tagCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([t, n]) => (
+                    <button type="button" key={t} className={`chip pick ${tag === t ? 'on' : ''}`} aria-pressed={tag === t} onClick={() => setTag(tag === t ? undefined : t)}>#{t} <span className="muted">{n}</span></button>
+                  ))}
+                </div>
+              </nav>
+            )}
+          </aside>
+          <div className="lib-main">
+            <div className="lib-tools">
+              <div className="search-box"><Icon name="search" /><input aria-label="Search worlds" placeholder="Search worlds, categories, tags…" value={text} onChange={(e) => setText(e.target.value)} /></div>
+              <select aria-label="Sort worlds" value={sort} onChange={(e) => { setSort(e.target.value as Sort); remember('wl-sort', e.target.value); }}>
+                <option value="edited">Recently edited</option><option value="name">Name</option><option value="pages">Most pages</option>
+              </select>
+              <button type="button" className={`btn ${grouped ? 'on' : ''}`} aria-pressed={grouped} onClick={() => { setGrouped(!grouped); remember('wl-group', grouped ? '0' : '1'); }}>Group by category</button>
             </div>
-          )}
-          {shown.length === 0 && subfolders.length === 0 && <div className="muted" style={{ padding: '24px 4px' }}>{selected === UNFILED ? 'Every world is in a folder.' : 'No worlds in this folder yet. Drag a world onto it in the sidebar, or create one here.'}</div>}
-      <div className="grid">
-        {shown.map((w) => (
-          <a key={w.slug} className="card world-card" href={`#/w/${w.slug}`} draggable onDragStart={(e) => dragWorld(e, w.slug)} onClick={w.locked ? (e) => { e.preventDefault(); useApp.getState().setUnlock(w.slug); } : undefined}>
-            <div className="cover" style={{ background: `linear-gradient(135deg, ${w.accent}, var(--accent))` }} />
-            <div className="body">
-              <h3 style={{ margin: '0 0 4px' }}>{w.locked ? '🔒 ' : w.encrypted ? '🔓 ' : ''}{w.name}</h3>
-              <div className="muted" style={{ minHeight: 40 }}>{w.locked ? 'Locked — click to enter your passphrase.' : w.description || 'No description'}</div>
-              <div className="row muted" style={{ fontSize: '.8rem', margin: '10px 0 6px' }}>
-                <span>{w.pageCount} pages</span><span className="grow" /><span>{w.completeness}% complete</span>
-              </div>
-              <div className="bar"><i style={{ width: `${w.completeness}%` }} /></div>
-              <div className="row muted" style={{ fontSize: '.75rem', marginTop: 8 }}>
-                <span className="grow">{w.lastEdited ? `Edited ${new Date(w.lastEdited).toLocaleDateString()}` : ''}</span>
-                {folders.length > 0 && <MoveToFolder slug={w.slug} folder={w.folder} folders={folders} />}
-              </div>
+            <div className="row folder-crumbs" aria-label="Current folder">
+              <button type="button" className="btn ghost" onClick={() => select(ALL)}>All worlds</button>
+              {selected === UNFILED && <><span className="muted">/</span><strong>Unfiled</strong></>}
+              {current && pathTo(folders, current.id).map((f, i, all) => (
+                <span key={f.id} className="row" style={{ gap: 6 }}><span className="muted">/</span>{i === all.length - 1 ? <strong>{f.name}</strong> : <button type="button" className="btn ghost" onClick={() => select(f.id)}>{f.name}</button>}</span>
+              ))}
+              {category && <button type="button" className="chip on" onClick={() => setCategory(undefined)} aria-label={`Remove category filter ${category}`}>{category} ✕</button>}
+              {tag && <button type="button" className="chip on" onClick={() => setTag(undefined)} aria-label={`Remove tag filter ${tag}`}>#{tag} ✕</button>}
             </div>
-          </a>
-        ))}
-      </div>
+            {subfolders.length > 0 && (
+              <div className="grid folder-grid">
+                {subfolders.map((f) => <button type="button" key={f.id} className="card folder-card" onClick={() => select(f.id)}>📁 <strong>{f.name}</strong></button>)}
+              </div>
+            )}
+            {shown.length === 0 && subfolders.length === 0 && (
+              <div className="muted none">{needle || category || tag ? 'No worlds match these filters.' : selected === UNFILED ? 'Every world is in a folder.' : 'No worlds in this folder yet. Drag a world onto it in the sidebar, or create one here.'}</div>
+            )}
+            {grouped
+              ? order.map((c) => {
+                  const list = shown.filter((w) => catOf(w) === c);
+                  return list.length > 0 && <section key={c} className="group"><h3>{c === UNCATEGORIZED ? '▫️' : categoryIcon(c)} {c} <span className="muted">{list.length}</span></h3>{cards(list)}</section>;
+                })
+              : cards(shown)}
+          </div>
         </div>
-      </div>
       )}
-      {data && data.length > 0 && demos}
-      {creating && <NewWorld close={() => setCreating(false)} folder={current?.id} />}
+      {demos}
+      {creating && <WorldDialog close={() => setCreating(false)} folders={folders} folder={current?.id} knownCategories={knownCategories} />}
+      {editing && <WorldDialog close={() => setEditing(undefined)} world={editing} folders={folders} knownCategories={knownCategories} />}
       {joining && <JoinDialog close={() => setJoining(false)} />}
     </>
   );
 }
 
-function NewWorld({ close, folder }: { close: () => void; folder?: string }) {
-  const [name, setName] = useState('');
-  const [tpl, setTpl] = useState<keyof typeof TEMPLATES>('series');
-  const [accent, setAccent] = useState('#7c5cff');
-  const [busy, setBusy] = useState(false);
-  const qc = useQueryClient();
-  const create = async () => {
-    setBusy(true);
-    try {
-      const t = TEMPLATES[tpl];
-      const w = await api.post<{ slug: string }>('/worlds', { name, accent, pack: tpl === 'campaign' ? 'ttrpg-campaign' : tpl === 'series' ? 'series-lore' : undefined, continuities: t.continuities, sources: t.sources, folder });
-      await qc.invalidateQueries();
-      close();
-      go(`/w/${w.slug}`);
-    } catch (e) {
-      useApp.getState().toast((e as Error).message);
-      setBusy(false);
-    }
-  };
+/** The card is a plain box with one stretched link; edit and move controls sit above it (no nested controls). */
+function WorldCard({ w, folders, onEdit, onTag }: { w: WorldSummary; folders: Folder[]; onEdit: () => void; onTag: (t: string) => void }) {
+  const unlock = (e: React.MouseEvent) => { e.preventDefault(); useApp.getState().setUnlock(w.slug); };
   return (
-    <div className="overlay" onMouseDown={close}>
-      <form className="dialog" role="dialog" aria-modal="true" aria-label="New world" onMouseDown={(e) => e.stopPropagation()} onSubmit={(e) => { e.preventDefault(); if (name.trim()) void create(); }}>
-        <h3 style={{ margin: 0 }}>New world</h3>
-        <label className="f">Name<input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="My Series" /></label>
-        <label className="f">Template
-          <select value={tpl} onChange={(e) => setTpl(e.target.value as keyof typeof TEMPLATES)}>
-            {Object.entries(TEMPLATES).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
-          </select>
-        </label>
-        <label className="f">Accent color<input type="color" value={accent} onChange={(e) => setAccent(e.target.value)} style={{ height: 36, padding: 2 }} /></label>
-        <div className="row"><span className="grow" /><button type="button" className="btn ghost" onClick={close}>Cancel</button><button className="btn primary" disabled={!name.trim() || busy}>Create</button></div>
-      </form>
-    </div>
+    <article className="card world-card" draggable onDragStart={(e) => dragWorld(e, w.slug)} style={{ ['--card' as string]: w.accent }}>
+      <div className="cover"><span className="cover-icon" aria-hidden="true">{w.locked ? '🔒' : w.icon || categoryIcon(w.category)}</span>
+        {w.category && <span className="cat-badge">{w.category}</span>}
+      </div>
+      <div className="body">
+        <h3><a className="card-link" href={`#/w/${w.slug}`} onClick={w.locked ? unlock : undefined}>{w.locked ? '🔒 ' : w.encrypted ? '🔓 ' : ''}{w.name}</a></h3>
+        <div className="muted desc">{w.locked ? 'Locked — click to enter your passphrase.' : w.description || 'No description'}</div>
+        {(w.tags ?? []).length > 0 && <div className="chips tags">{w.tags.map((t) => <button type="button" key={t} className="chip" onClick={() => onTag(t)}>#{t}</button>)}</div>}
+        <div className="row muted meta"><span>{w.pageCount} pages</span><span className="grow" /><span>{w.completeness}% complete</span></div>
+        <div className="bar"><i style={{ width: `${w.completeness}%` }} /></div>
+        <div className="row muted foot">
+          <span className="grow">{w.lastEdited ? `Edited ${new Date(w.lastEdited).toLocaleDateString()}` : ''}</span>
+          {folders.length > 0 && <MoveToFolder slug={w.slug} folder={w.folder} folders={folders} />}
+          {!w.locked && <button type="button" className="btn ghost icon-btn" aria-label={`Edit ${w.name}`} title="Edit world" onClick={onEdit}><Icon name="more" /></button>}
+        </div>
+      </div>
+    </article>
   );
 }

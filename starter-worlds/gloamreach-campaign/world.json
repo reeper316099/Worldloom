@@ -64,5 +64,11 @@
   "theme": {
     "readingFont": "sans"
   },
-  "tierSystems": []
+  "tierSystems": [],
+  "category": "Tabletop",
+  "icon": "🎲",
+  "tags": [
+    "campaign",
+    "demo"
+  ]
 }

@@ -57,7 +57,7 @@ export const q = (o: Record<string, string | number | undefined | null>) => {
   return s ? '?' + s : '';
 };
 
-export interface WorldSummary { encrypted?: boolean; locked?: boolean; slug: string; name: string; description: string; accent: string; pageCount: number; completeness: number; lastEdited: string; folder?: string }
+export interface WorldSummary { encrypted?: boolean; locked?: boolean; slug: string; name: string; description: string; accent: string; pageCount: number; completeness: number; lastEdited: string; folder?: string; icon?: string; category?: string; tags: string[] }
 export interface Folder { id: string; name: string; parentId?: string; order: number }
 export interface FoldersView { folders: Folder[]; worlds: Record<string, string> }
 export interface Continuity { id: string; name: string; color: string; isPrimary: boolean }
@@ -65,9 +65,9 @@ export interface LkLink { app: 'lorekeeper'; entryId: string; title?: string; fi
 export interface SourceT { id: string; name: string; kind: string; continuityId: string; units: { label: string; count?: number }; link?: LkLink }
 export interface ArcT { id: string; name: string; order: number }
 export interface Progress { sources: Record<string, number>; arcCheckpoint?: string; showAll: boolean; revealed: string[] }
-export interface World { slug: string; name: string; description: string; accent: string; theme: { readingFont: 'serif' | 'sans' }; continuities: Continuity[]; sources: SourceT[]; arcs: ArcT[]; progress: Progress }
+export interface World { slug: string; name: string; description: string; accent: string; icon?: string; category?: string; tags?: string[]; theme: { readingFont: 'serif' | 'sans' }; continuities: Continuity[]; sources: SourceT[]; arcs: ArcT[]; progress: Progress }
 export interface FieldDef { key: string; label: string; type: string; options?: string[]; multiple?: boolean; relationTo?: string; relationKind?: string; perContinuity?: boolean }
-export interface EntityType { id: string; name: string; slug: string; fields: FieldDef[]; bodyTemplate: string }
+export interface EntityType { id: string; name: string; slug: string; color?: string; fields: FieldDef[]; bodyTemplate: string }
 export interface ListItem { id: string; title: string; slug: string; type?: string; status?: string; hidden: boolean; updatedAt?: string; aliases?: string[] }
 export interface InfoRow { key: string; label: string; type: string; value: unknown; hidden?: boolean; revealKey?: string }
 export interface PageView {

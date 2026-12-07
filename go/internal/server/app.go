@@ -415,10 +415,13 @@ func (a *App) routes() {
 			return nil, err
 		}
 		var in struct {
-			Name        *string `json:"name"`
-			Description *string `json:"description"`
-			Accent      *string `json:"accent"`
-			Cover       *string `json:"cover"`
+			Name        *string   `json:"name"`
+			Description *string   `json:"description"`
+			Accent      *string   `json:"accent"`
+			Cover       *string   `json:"cover"`
+			Icon        *string   `json:"icon"`
+			Category    *string   `json:"category"`
+			Tags        *[]string `json:"tags"`
 			Theme       *struct {
 				ReadingFont string `json:"readingFont"`
 			} `json:"theme"`
@@ -444,6 +447,15 @@ func (a *App) routes() {
 			}
 			if in.Cover != nil {
 				w.Cover = *in.Cover
+			}
+			if in.Icon != nil {
+				w.Icon = strings.TrimSpace(*in.Icon)
+			}
+			if in.Category != nil {
+				w.Category = strings.TrimSpace(*in.Category)
+			}
+			if in.Tags != nil {
+				w.Tags = shared.CleanTags(*in.Tags)
 			}
 			if in.Theme != nil {
 				w.Theme.ReadingFont = in.Theme.ReadingFont

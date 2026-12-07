@@ -283,18 +283,21 @@ func (m *WorldManager) Get(slug string) (*WorldRepo, error) {
 }
 
 type WorldSummary struct {
-	Slug         string `json:"slug"`
-	Name         string `json:"name"`
-	Description  string `json:"description"`
-	Accent       string `json:"accent"`
-	Cover        string `json:"cover,omitempty"`
-	PageCount    int    `json:"pageCount"`
-	Completeness int    `json:"completeness"`
-	CreatedAt    string `json:"createdAt"`
-	LastEdited   string `json:"lastEdited"`
-	Encrypted    bool   `json:"encrypted"`
-	Locked       bool   `json:"locked"`
-	Folder       string `json:"folder,omitempty"`
+	Slug         string   `json:"slug"`
+	Name         string   `json:"name"`
+	Description  string   `json:"description"`
+	Accent       string   `json:"accent"`
+	Cover        string   `json:"cover,omitempty"`
+	Icon         string   `json:"icon,omitempty"`
+	Category     string   `json:"category,omitempty"`
+	Tags         []string `json:"tags"`
+	PageCount    int      `json:"pageCount"`
+	Completeness int      `json:"completeness"`
+	CreatedAt    string   `json:"createdAt"`
+	LastEdited   string   `json:"lastEdited"`
+	Encrypted    bool     `json:"encrypted"`
+	Locked       bool     `json:"locked"`
+	Folder       string   `json:"folder,omitempty"`
 }
 
 func (m *WorldManager) hasKey(slug string) bool {
@@ -308,7 +311,8 @@ func (m *WorldManager) Summaries() ([]WorldSummary, error) {
 	for _, s := range m.Slugs() {
 		cm, _ := readCryptoMeta(filepath.Join(m.worldsDir(), s))
 		if cm != nil && !m.hasKey(s) {
-			out = append(out, WorldSummary{Slug: s, Name: cm.Label, Accent: "#7c5cff", Encrypted: true, Locked: true, Folder: m.folderOf(s)})
+			// category and tags live inside the encrypted world.json, so a locked world shows none
+			out = append(out, WorldSummary{Slug: s, Name: cm.Label, Accent: "#7c5cff", Tags: []string{}, Encrypted: true, Locked: true, Folder: m.folderOf(s)})
 			continue
 		}
 		r, err := m.Get(s)
@@ -331,6 +335,7 @@ func (r *WorldRepo) summary(slug string, encrypted bool, folder string) WorldSum
 		}
 	}
 	return WorldSummary{Slug: slug, Name: r.world.Name, Description: r.world.Description, Accent: r.world.Accent, Cover: r.world.Cover,
+		Icon: r.world.Icon, Category: r.world.Category, Tags: nonNil(r.world.Tags),
 		PageCount: len(r.pages), Completeness: h["completeness"].(int), CreatedAt: r.world.CreatedAt, LastEdited: last, Encrypted: encrypted, Folder: folder}
 }
 
@@ -344,6 +349,9 @@ type CreateWorldInput struct {
 	Continuities []shared.Continuity `json:"continuities"`
 	Sources      []shared.Source     `json:"sources"`
 	Folder       string              `json:"folder"`
+	Icon         string              `json:"icon"`
+	Category     string              `json:"category"`
+	Tags         []string            `json:"tags"`
 }
 
 func (m *WorldManager) Create(in CreateWorldInput) (*WorldRepo, error) {
@@ -374,7 +382,7 @@ func (m *WorldManager) Create(in CreateWorldInput) (*WorldRepo, error) {
 	if sources == nil {
 		sources = []shared.Source{}
 	}
-	raw := jsonCompact(map[string]any{"name": in.Name, "slug": slug, "description": in.Description, "accent": accent, "createdAt": nowISO(), "continuities": conts, "sources": sources})
+	raw := jsonCompact(map[string]any{"icon": in.Icon, "category": strings.TrimSpace(in.Category), "tags": shared.CleanTags(in.Tags), "name": in.Name, "slug": slug, "description": in.Description, "accent": accent, "createdAt": nowISO(), "continuities": conts, "sources": sources})
 	world, err := shared.Decode[shared.World]([]byte(raw))
 	if err != nil {
 		return nil, badRequest("%s", err.Error())
@@ -434,7 +442,7 @@ func (m *WorldManager) ImportBackup(raw json.RawMessage, name string) (*WorldRep
 	if name == "" {
 		name = w.Name + " (imported)"
 	}
-	repo, err := m.Create(CreateWorldInput{Name: name, Description: w.Description, Accent: w.Accent, Continuities: w.Continuities, Sources: w.Sources})
+	repo, err := m.Create(CreateWorldInput{Name: name, Description: w.Description, Accent: w.Accent, Icon: w.Icon, Category: w.Category, Tags: w.Tags, Continuities: w.Continuities, Sources: w.Sources})
 	if err != nil {
 		return nil, err
 	}
