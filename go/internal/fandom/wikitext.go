@@ -36,6 +36,9 @@ var (
 	blockRe    = regexp.MustCompile(`(?is)<gallery[^>]*>.*?</gallery>|<references\s*/?>|</references>|<(script|style|math|timeline)[^>]*>.*?</(script|style|math|timeline)>`)
 	brRe       = regexp.MustCompile(`(?i)<\s*br\s*/?\s*>`)
 	tagRe      = regexp.MustCompile(`(?i)</?(small|big|font|center|span|div|nowiki|sup|sub|u|s|b|i|em|strong|p|poem|blockquote|noinclude|includeonly|onlyinclude|tabber|abbr|code|tt|table|tr|td|th|ul|ol|li|hr)\b[^>]*>`)
+	tabberRe   = regexp.MustCompile(`(?is)<tabber>(.*?)</tabber>`)
+	tabSplitRe = regexp.MustCompile(`\|-\|`)
+	levelRe    = regexp.MustCompile(`(?m)^(={2,6})[^=\n].*?={2,6}[ \t]*$`)
 	magicRe    = regexp.MustCompile(`__[A-Z]+__`)
 	headingRe  = regexp.MustCompile(`^(={1,6})\s*(.*?)\s*={1,6}\s*$`)
 	listRe     = regexp.MustCompile(`^([*#:;]+)\s*(.*)$`)
@@ -59,11 +62,49 @@ func Convert(title, text string) Article {
 	text = refRe.ReplaceAllString(text, "")
 	text = blockRe.ReplaceAllString(text, "")
 	text = magicRe.ReplaceAllString(text, "")
+	text = tabbers(text)
 	text = c.templates(text, 0)
 	text = c.tables(text)
 	text = c.links(text, 0)
 	a.Body = c.blocks(text)
 	return a
+}
+
+// tabbers turns <tabber>Name=text|-|Other=text</tabber> into one heading per tab,
+// a level below the section it sits in. Inside a template, headings would break the
+// value, so each tab becomes a "Name: text" line instead.
+func tabbers(s string) string {
+	var b strings.Builder
+	last := 0
+	for _, m := range tabberRe.FindAllStringSubmatchIndex(s, -1) {
+		before := s[:m[0]]
+		b.WriteString(s[last:m[0]])
+		last = m[1]
+		inTemplate := strings.Count(before, "{{") > strings.Count(before, "}}")
+		level := 2
+		if all := levelRe.FindAllStringSubmatch(before, -1); all != nil {
+			level = min(len(all[len(all)-1][1])+1, 6)
+		}
+		marks := strings.Repeat("=", level)
+		for _, part := range tabSplitRe.Split(s[m[2]:m[3]], -1) {
+			name, body, ok := strings.Cut(part, "=")
+			if !ok {
+				name, body = "", part
+			}
+			name, body = strings.TrimSpace(name), strings.TrimSpace(body)
+			switch {
+			case body == "":
+			case name == "":
+				b.WriteString("\n" + body + "\n")
+			case inTemplate:
+				b.WriteString("\n" + name + ": " + body)
+			default:
+				b.WriteString("\n" + marks + " " + name + " " + marks + "\n" + body + "\n")
+			}
+		}
+	}
+	b.WriteString(s[last:])
+	return b.String()
 }
 
 // ---------------------------------------------------------------- templates
