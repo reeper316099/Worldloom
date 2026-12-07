@@ -19,7 +19,7 @@ e2e                     Playwright tests: the Go server + UI in headless Chromiu
 1. `go/desktop` resolves the data folder (`WORLDLOOM_DATA_DIR`, the folder chosen in Settings, or the OS app-data folder), takes the instance lock, unpacks the embedded starter worlds and starts the world manager.
 2. The UI and `/api/v1` are served **in-process** through Wails' asset handler, so no TCP port is opened. Every API request still carries a per-launch random bearer token, which the page gets from a Go binding (`window.go.main.Desktop.Config()`).
 3. Live updates (`page-changed`, `world-changed`, `folders-changed`, …) are pushed as Wails runtime events; they carry ids only. In a browser (`worldloom-server`) the same events arrive over SSE.
-4. Native menus send actions to the page as events; folder pickers, "show data folder" and "change data folder" are bindings. Window geometry is saved in `window-state.json`.
+4. Native menus send actions to the page as events; folder pickers, "show data folder" and "change data folder" are bindings. Window geometry is saved in `config/window.json`.
 
 ## Server
 - `manager.go` owns the data folder: worlds (one `WorldRepo` each; concurrent first opens share one load), settings, starter installs, backup import, encryption (lock/unlock/enable/disable, auto-lock) and **world folders** (`folders.go`, `config/folders.json`; worlds stay flat on disk).

@@ -140,7 +140,6 @@ func (m *WorldManager) Init(launchBackup bool) error {
 	if err := os.MkdirAll(m.worldsDir(), 0o755); err != nil {
 		return err
 	}
-	_ = os.MkdirAll(filepath.Join(m.DataDir, "logs"), 0o755)
 	if _, err := m.Settings.Load(); err != nil {
 		return err
 	}

@@ -37,13 +37,28 @@ var starterFS embed.FS
 // appDir holds launcher state (chosen data folder, window geometry). It is the default data folder too.
 func appDir() string { return server.DefaultDataDir() }
 
+// launcherFile is a launcher file in appDir/config. Earlier versions kept it (as old) at the top level of
+// appDir; that copy is moved over the first time.
+func launcherFile(name, old string) string {
+	p := filepath.Join(appDir(), "config", name)
+	was := filepath.Join(appDir(), old)
+	if _, err := os.Stat(p); os.IsNotExist(err) {
+		if _, err := os.Stat(was); err == nil && os.MkdirAll(filepath.Dir(p), 0o755) == nil && os.Rename(was, p) != nil {
+			return was
+		}
+	}
+	return p
+}
+
+func metaFile() string { return launcherFile("launcher.json", "meta.json") }
+
 type meta struct {
 	DataDir string `json:"dataDir,omitempty"`
 }
 
 func readMeta() meta {
 	var m meta
-	if b, err := os.ReadFile(filepath.Join(appDir(), "meta.json")); err == nil {
+	if b, err := os.ReadFile(metaFile()); err == nil {
 		_ = json.Unmarshal(b, &m)
 	}
 	return m
@@ -57,7 +72,7 @@ type winState struct {
 	Max    bool `json:"max,omitempty"`
 }
 
-func stateFile() string { return filepath.Join(appDir(), "window-state.json") }
+func stateFile() string { return launcherFile("window.json", "window-state.json") }
 
 func loadState() winState {
 	s := winState{Width: 1360, Height: 880}
@@ -112,8 +127,8 @@ func (d *Desktop) ChooseDataDir() (string, error) {
 	m := readMeta()
 	m.DataDir = dir
 	b, _ := json.MarshalIndent(m, "", "  ")
-	_ = os.MkdirAll(appDir(), 0o755)
-	if err := jsonstore.AtomicWrite(filepath.Join(appDir(), "meta.json"), b, nil); err != nil {
+	_ = os.MkdirAll(filepath.Join(appDir(), "config"), 0o755)
+	if err := jsonstore.AtomicWrite(metaFile(), b, nil); err != nil {
 		return "", err
 	}
 	relaunch()
@@ -263,7 +278,7 @@ func main() {
 				s.Width, s.Height = wruntime.WindowGetSize(ctx)
 			}
 			b, _ := json.Marshal(s)
-			_ = os.MkdirAll(appDir(), 0o755)
+			_ = os.MkdirAll(filepath.Join(appDir(), "config"), 0o755)
 			_ = os.WriteFile(stateFile(), b, 0o644)
 			return false
 		},
