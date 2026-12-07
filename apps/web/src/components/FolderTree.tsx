@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { api, type Folder, type WorldSummary } from '../api';
 import { useApp } from '../store';
+import { askConfirm } from './Confirm';
 
 export const ALL = '__all';
 export const UNFILED = '__unfiled';
@@ -58,8 +59,8 @@ export function FolderTree({ folders, worlds, selected, onSelect }: { folders: F
     setEditing(f.id);
   });
   const rename = (f: Folder, name: string) => { setEditing(undefined); if (name.trim() && name.trim() !== f.name) void run(() => api.patch(`/folders/${f.id}`, { name: name.trim() })); };
-  const remove = (f: Folder) => {
-    if (!window.confirm(`Delete the folder “${f.name}”? Its worlds and subfolders move up one level; no world is deleted.`)) return;
+  const remove = async (f: Folder) => {
+    if (!(await askConfirm({ title: `Delete the folder “${f.name}”?`, message: 'Its worlds and subfolders move up one level; no world is deleted.', confirmLabel: 'Delete folder' }))) return;
     void run(async () => { await api.del(`/folders/${f.id}`); if (selected === f.id) onSelect(f.parentId ?? ALL); });
   };
   const drop = (e: React.DragEvent, target: string | null) => {
@@ -91,7 +92,7 @@ export function FolderTree({ folders, worlds, selected, onSelect }: { folders: F
           <span className="ft-actions">
             <button type="button" title="New subfolder" aria-label={`New folder inside ${f.name}`} onClick={() => void create(f.id)}>＋</button>
             <button type="button" title="Rename" aria-label={`Rename ${f.name}`} onClick={() => setEditing(f.id)}>✎</button>
-            <button type="button" title="Delete folder" aria-label={`Delete ${f.name}`} onClick={() => remove(f)}>🗑</button>
+            <button type="button" title="Delete folder" aria-label={`Delete ${f.name}`} onClick={() => void remove(f)}>🗑</button>
           </span>
         </div>
         {kids.length > 0 && isOpen && <ul role="group">{kids.map((k) => node(k, depth + 1))}</ul>}

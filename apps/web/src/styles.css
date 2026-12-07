@@ -357,3 +357,8 @@ div.f { display: grid; gap: 6px; font-size: .8rem; color: var(--text-muted); }
 .pt-page { display: flex; gap: 6px; align-items: center; padding-block: 4px; padding-right: 6px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: .84rem; }
 .pt-page:hover { background: var(--hover); } .pt-page span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pt-more { padding: 4px 24px; font-size: .76rem; }
+
+/* ---------------- confirm and delete ---------------- */
+.confirm-overlay { z-index: 70; }
+.btn.danger.solid { background: var(--danger); border-color: var(--danger); color: var(--surface); font-weight: 600; }
+.world-card .icon-btn.trash { position: relative; z-index: 1; } .world-card .icon-btn.trash:hover { color: var(--danger); }

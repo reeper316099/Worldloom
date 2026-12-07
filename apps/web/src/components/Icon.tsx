@@ -16,6 +16,7 @@ const P: Record<string, string> = {
   progress: 'M4 20V10m6 10V4m6 16v-7M3 20h18',
   edit: 'M4 20h4l11-11-4-4L4 16zM13 7l4 4',
   more: 'M5 12h.01M12 12h.01M19 12h.01',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',
   panel: 'M4 5h16v14H4zM15 5v14',
   outline: 'M4 6h16M8 12h12M12 18h8',
   command: 'M9 6a3 3 0 10-3 3h12a3 3 0 10-3-3v12a3 3 0 103-3H6a3 3 0 103 3z',

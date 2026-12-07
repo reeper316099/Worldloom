@@ -1,3 +1,4 @@
+import { askConfirm } from '../components/Confirm';
 import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, q, type Hit } from '../api';
@@ -100,7 +101,7 @@ function BoardEditor({ w, id }: { w: string; id: string }) {
         <input aria-label="Note" placeholder="Context note" style={{ width: 220 }} value={b.context.note} onChange={(e) => edit((x) => { x.context.note = e.target.value; })} />
         <span className="grow" />
         <button className="btn" onClick={exportPng}>Export PNG</button>
-        <button className="btn danger" onClick={async () => { if (confirm('Delete this tier list?')) { await api.del(`/worlds/${w}/boards/${id}`); await qc.invalidateQueries(); go(wPath(w, 'boards')); } }}>Delete</button>
+        <button className="btn danger" onClick={async () => { if (await askConfirm({ title: 'Delete this tier list?', message: 'The pages on it are not affected.', confirmLabel: 'Delete' })) { await api.del(`/worlds/${w}/boards/${id}`); await qc.invalidateQueries(); go(wPath(w, 'boards')); } }}>Delete</button>
       </div>
       <div className="ladder">
         {b.tiers.map((t, i) => (

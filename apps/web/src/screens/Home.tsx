@@ -4,6 +4,7 @@ import { api, type Folder, type WorldSummary } from '../api';
 import { go } from '../router';
 import { useFolders, useWorlds } from '../hooks';
 import { useApp } from '../store';
+import { deleteWorld } from '../deleteWorld';
 import { ALL, UNFILED, FolderTree, MoveToFolder, childrenOf, dragWorld, pathTo } from '../components/FolderTree';
 import { WorldDialog } from '../components/WorldDialog';
 import { Icon } from '../components/Icon';
@@ -201,6 +202,7 @@ export function Home() {
 
 /** The card is a plain box with one stretched link; edit and move controls sit above it (no nested controls). */
 function WorldCard({ w, folders, onEdit, onTag }: { w: WorldSummary; folders: Folder[]; onEdit: () => void; onTag: (t: string) => void }) {
+  const qc = useQueryClient();
   const unlock = (e: React.MouseEvent) => { e.preventDefault(); useApp.getState().setUnlock(w.slug); };
   return (
     <article className="card world-card" draggable onDragStart={(e) => dragWorld(e, w.slug)} style={{ ['--card' as string]: w.accent }}>
@@ -217,6 +219,7 @@ function WorldCard({ w, folders, onEdit, onTag }: { w: WorldSummary; folders: Fo
           <span className="grow">{w.lastEdited ? `Edited ${new Date(w.lastEdited).toLocaleDateString()}` : ''}</span>
           {folders.length > 0 && <MoveToFolder slug={w.slug} folder={w.folder} folders={folders} />}
           {!w.locked && <button type="button" className="btn ghost icon-btn" aria-label={`Edit ${w.name}`} title="Edit world" onClick={onEdit}><Icon name="more" /></button>}
+          <button type="button" className="btn ghost icon-btn trash" aria-label={`Delete ${w.name}`} title="Delete world" onClick={() => void deleteWorld(w, qc)}><Icon name="trash" /></button>
         </div>
       </div>
     </article>

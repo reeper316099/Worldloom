@@ -7,6 +7,7 @@ import { useApp } from '../store';
 import { CATEGORIES, categoryIcon, parseTags } from '../library';
 import { EmojiPicker } from './EmojiPicker';
 import { pathTo } from './FolderTree';
+import { deleteWorld } from '../deleteWorld';
 
 const TEMPLATES = {
   series: {
@@ -103,7 +104,7 @@ export function WorldDialog({ close, world, folders, folder, knownCategories }: 
             </label>
           )}
         </div>
-        <div className="row"><span className="grow" /><button type="button" className="btn ghost" onClick={close}>Cancel</button><button className="btn primary" disabled={!name.trim() || busy}>{world ? 'Save' : 'Create'}</button></div>
+        <div className="row">{world && <button type="button" className="btn ghost danger" onClick={() => void deleteWorld(world, qc).then((gone) => { if (gone) close(); })}>Delete world…</button>}<span className="grow" /><button type="button" className="btn ghost" onClick={close}>Cancel</button><button className="btn primary" disabled={!name.trim() || busy}>{world ? 'Save' : 'Create'}</button></div>
       </form>
     </div>
   );

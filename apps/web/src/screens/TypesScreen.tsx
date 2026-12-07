@@ -1,3 +1,4 @@
+import { askConfirm } from '../components/Confirm';
 import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { api, type EntityType, type FieldDef } from '../api';
@@ -41,7 +42,7 @@ export function TypesScreen({ w }: { w: string }) {
     let slug = `${cur.slug}-copy`; for (let i = 2; types.some((t) => t.slug === slug); i++) slug = `${cur.slug}-copy-${i}`;
     setTypes([...types, { ...structuredClone(cur), id: slug, slug, name: `${cur.name} copy` }]); setSel(types.length); setDirty(true);
   };
-  const remove = () => { if (cur && confirm(`Delete type "${cur.name}"? (Blocked by the server if pages use it.)`)) { setTypes(types.filter((_, i) => i !== sel)); setSel(0); setDirty(true); } };
+  const remove = async () => { if (cur && await askConfirm({ title: `Delete type “${cur.name}”?`, message: 'The server blocks this if pages use the type.', confirmLabel: 'Delete type' })) { setTypes(types.filter((_, i) => i !== sel)); setSel(0); setDirty(true); } };
   const exportPack = async () => {
     const pack = await api.get<object>(`/worlds/${w}/type-pack/export`);
     const a = document.createElement('a');
@@ -80,7 +81,7 @@ export function TypesScreen({ w }: { w: string }) {
             <div className="row">
               <label className="f grow">Name<input value={cur.name} onChange={(e) => edit((t) => { t.name = e.target.value; })} /></label>
               <label className="f grow">Slug (folder name)<input value={cur.slug} disabled={!!server.data.find((s) => s.slug === cur.slug)} onChange={(e) => edit((t) => { t.slug = slugify(e.target.value); t.id = t.slug; })} /></label>
-              <button className="btn" onClick={clone}>Clone</button><button className="btn danger" onClick={remove}>Delete</button>
+              <button className="btn" onClick={clone}>Clone</button><button className="btn danger" onClick={() => void remove()}>Delete</button>
             </div>
             <h3 style={{ margin: 0 }}>Fields</h3>
             <div style={{ display: 'grid', gap: 8 }}>

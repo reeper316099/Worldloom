@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, q, type ListItem } from '../api';
 import { useMode } from '../hooks';
 import { useApp } from '../store';
+import { askConfirm } from './Confirm';
 import { allFolders, height, isWithin, joinPath, MAX_DEPTH, nameOf, parentOf, repath } from '../pagefolders';
 
 const DND_PAGE = 'application/x-worldloom-page';
@@ -50,11 +51,11 @@ export function PageTree({ w }: { w: string }) {
   const file = (id: string, folder: string) => api.patch(`/worlds/${w}/pages/${id}`, { folder });
 
   /** Move or rename `from` to `to`, taking its pages and subfolders along. */
-  const relocate = (from: string, to: string) => {
+  const relocate = async (from: string, to: string) => {
     if (from === to) return;
     if (to && isWithin(to, from)) return useApp.getState().toast('A folder cannot go inside itself.');
     if (to && to.split('/').length + height(from, folders) - 1 > MAX_DEPTH) return useApp.getState().toast(`Folders can be nested at most ${MAX_DEPTH} deep.`);
-    if (to && folders.includes(to) && !window.confirm(`“${to}” already exists. Merge the two folders?`)) return;
+    if (to && folders.includes(to) && !(await askConfirm({ title: 'Merge folders?', message: `“${to}” already exists. Its pages and these will share one folder.`, confirmLabel: 'Merge' }))) return;
     void run(async () => {
       for (const p of pages) if (p.folder && isWithin(p.folder, from)) await file(p.id, repath(p.folder, from, to));
       keepEmpty(empty.map((f) => repath(f, from, to)));
@@ -71,10 +72,10 @@ export function PageTree({ w }: { w: string }) {
   const rename = (path: string, value: string) => {
     setEditing(undefined);
     const name = value.replaceAll('/', ' ').trim().slice(0, 80);
-    if (name) relocate(path, joinPath(parentOf(path), name));
+    if (name) void relocate(path, joinPath(parentOf(path), name));
   };
-  const remove = (path: string) => {
-    if (!window.confirm(`Delete the folder “${nameOf(path)}”? Its pages and subfolders move up one level; no page is deleted.`)) return;
+  const remove = async (path: string) => {
+    if (!(await askConfirm({ title: `Delete the folder “${nameOf(path)}”?`, message: 'Its pages and subfolders move up one level; no page is deleted.', confirmLabel: 'Delete folder' }))) return;
     void run(async () => {
       for (const p of pages) if (p.folder && isWithin(p.folder, path)) await file(p.id, repath(p.folder, path, parentOf(path)));
       keepEmpty(empty.filter((f) => f !== path).map((f) => repath(f, path, parentOf(path))));
@@ -94,7 +95,7 @@ export function PageTree({ w }: { w: string }) {
         keepEmpty([...empty, was]); // the folder it left stays, even if now empty
         if (target) setExpanded(target, true);
         void run(() => file(id, target));
-      } else if (from) relocate(from, joinPath(target, nameOf(from)));
+      } else if (from) void relocate(from, joinPath(target, nameOf(from)));
     },
   };
 
@@ -120,7 +121,7 @@ export function PageTree({ w }: { w: string }) {
             <span className="ft-actions">
               {path.split('/').length < MAX_DEPTH && <button type="button" className="ft-chev" aria-label={`New folder inside ${nameOf(path)}`} title="New subfolder" onClick={() => create(path)}>＋</button>}
               <button type="button" className="ft-chev" aria-label={`Rename folder ${nameOf(path)}`} title="Rename" onClick={() => setEditing(path)}>✎</button>
-              <button type="button" className="ft-chev" aria-label={`Delete folder ${nameOf(path)}`} title="Delete folder" onClick={() => remove(path)}>✕</button>
+              <button type="button" className="ft-chev" aria-label={`Delete folder ${nameOf(path)}`} title="Delete folder" onClick={() => void remove(path)}>✕</button>
             </span>
           )}
         </div>

@@ -257,3 +257,19 @@ test('world folders: nest, move by drag and drop and by menu, survive restart', 
   await launch();
   expect(JSON.parse((await api('/folders')).text).folders.map((f: { name: string }) => f.name).sort()).toEqual(['Manhwa', 'Series']);
 });
+
+test('delete: confirm in the app, cancel keeps the world, delete removes it', async () => {
+  await page.getByRole('button', { name: '＋ New world' }).click();
+  const form = page.getByRole('dialog', { name: 'New world' });
+  await form.getByLabel('Name').fill('Throwaway');
+  await form.getByRole('button', { name: 'Create' }).click();
+  await page.getByRole('link', { name: 'All worlds' }).click();
+  const remove = page.getByRole('button', { name: 'Delete Throwaway' });
+  const ask = page.getByRole('alertdialog');
+  await remove.click();
+  await ask.getByRole('button', { name: 'Cancel' }).click();
+  await expect(remove).toBeVisible();
+  await remove.click();
+  await ask.getByRole('button', { name: 'Delete world' }).click();
+  await expect(remove).toHaveCount(0);
+});

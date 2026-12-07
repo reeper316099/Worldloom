@@ -564,7 +564,9 @@ func (m *WorldManager) Remove(slug string) error {
 	if err != nil {
 		return err
 	}
-	repo.Backup("pre-world-delete")
+	if repo.Backup("pre-world-delete") == "" {
+		return errors.New("could not write the backup, so the world was not deleted")
+	}
 	m.dropRepo(slug)
 	m.mu.Lock()
 	delete(m.keys, slug)
