@@ -7,6 +7,7 @@ import { useApp } from '../store';
 import { RenameDialog } from '../components/RenameDialog';
 import { useHoverCards } from '../components/HoverCard';
 import { useEffect } from 'react';
+import { Contents, jumpTo } from '../components/Contents';
 
 export function PageScreen({ w, ref_ }: { w: string; ref_: string }) {
   const { mode, continuity } = useMode();
@@ -53,6 +54,8 @@ export function PageScreen({ w, ref_ }: { w: string; ref_: string }) {
     );
   }
   const onProseClick = (e: React.MouseEvent) => {
+    const anchor = (e.target as HTMLElement).closest('a[href^="#h-"]');
+    if (anchor) { e.preventDefault(); jumpTo(anchor.getAttribute('href')!.slice(1)); return; }
     const el = (e.target as HTMLElement).closest('.spoiler-hidden') as HTMLElement | null;
     if (el?.dataset.key) reveal.mutate(`${d.id}:${el.dataset.key}`);
   };
@@ -76,7 +79,10 @@ export function PageScreen({ w, ref_ }: { w: string; ref_: string }) {
         {!d.appliesToSelected && <div className="callout warn" style={{ marginTop: 10 }}>This page is not part of the selected continuity; showing it for reference.</div>}
       </div>
       <div className="cols">
-        <article className="prose" onClick={onProseClick} {...hover.handlers} dangerouslySetInnerHTML={{ __html: d.html }} />
+        <div className="page-main">
+          <Contents html={d.html} />
+          <article className="prose" onClick={onProseClick} {...hover.handlers} dangerouslySetInnerHTML={{ __html: d.html }} />
+        </div>
         <aside className="rail">
           <div className="sticky">
             <Infobox rows={d.infobox.rows} title={d.title} onReveal={mode === 'reader' ? (k) => reveal.mutate(k) : undefined} />
