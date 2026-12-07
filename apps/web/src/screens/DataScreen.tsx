@@ -6,6 +6,7 @@ import { useTypes } from '../hooks';
 import { useApp } from '../store';
 import { download } from './GraphScreen';
 import { SyncCard } from '../components/SyncCard';
+import { WikiImport } from '../components/WikiImport';
 
 const cfg = () => window.worldloom ?? { baseUrl: '', token: 'dev-token' };
 async function fetchBlob(path: string) {
@@ -72,6 +73,7 @@ export function DataScreen({ w }: { w: string }) {
           <button className="btn" disabled={!csvType} onClick={() => void exp('csv', `&type=${csvType}`)}>Export CSV</button>
         </div>
       </section>
+      <WikiImport w={w} types={types.data ?? []} />
       <section className="card" style={{ display: 'grid', gap: 10 }}>
         <h3 style={{ margin: 0 }}>Import into this world</h3>
         <div className="row" style={{ flexWrap: 'wrap' }}>

@@ -90,6 +90,9 @@ type ImportItem struct {
 	Source   string         `json:"source"`
 	Warnings []string       `json:"warnings"`
 	Action   string         `json:"action,omitempty"`
+	// set by the wiki importer
+	Categories []string `json:"categories,omitempty"`
+	Folder     string   `json:"folder,omitempty"`
 }
 
 // ---------------------------------------------------------------- helpers
@@ -1342,6 +1345,12 @@ func (r *WorldRepo) CommitImport(items []ImportItem, mode string) (map[string]an
 			if it.Action == "overwrite" {
 				cur := *r.clash(it.Type, it.Title)
 				cur.Aliases, cur.Tags, cur.Status, cur.Fields, cur.Body, cur.UpdatedAt = it.Aliases, it.Tags, it.Status, fields, it.Body, now
+				if it.Categories != nil {
+					cur.Categories = it.Categories
+				}
+				if it.Folder != "" {
+					cur.Folder = it.Folder
+				}
 				if err := validateMeta(&cur.PageMeta); err != nil {
 					return err
 				}
@@ -1358,7 +1367,7 @@ func (r *WorldRepo) CommitImport(items []ImportItem, mode string) (map[string]an
 				}
 			}
 			m := shared.PageMeta{ID: newID(), Type: it.Type, Title: title, Slug: r.uniqueSlug(it.Type, shared.Slugify(title), ""), Aliases: it.Aliases,
-				Status: it.Status, Tags: it.Tags, Categories: []string{}, Fields: fields, AppliesTo: shared.AllContinuities(), CreatedAt: now, UpdatedAt: now}
+				Status: it.Status, Tags: it.Tags, Categories: nonNil(it.Categories), Folder: it.Folder, Fields: fields, AppliesTo: shared.AllContinuities(), CreatedAt: now, UpdatedAt: now}
 			if err := validateMeta(&m); err != nil {
 				return err
 			}

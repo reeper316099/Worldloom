@@ -1630,6 +1630,17 @@ func (a *App) routes() {
 		}
 		return rp.CommitImport(items, mode)
 	})
+	a.handle("POST", W+"/import/fandom", 128<<20, func(c *reqCtx) (any, error) {
+		rp, err := a.repo(c)
+		if err != nil {
+			return nil, err
+		}
+		var in FandomInput
+		if err := decodeBody(c, &in); err != nil {
+			return nil, err
+		}
+		return rp.FandomImport(in)
+	})
 	a.handle("POST", r+"/import/backup", big, func(c *reqCtx) (any, error) {
 		var in struct {
 			Backup json.RawMessage `json:"backup"`

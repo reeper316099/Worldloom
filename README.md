@@ -8,6 +8,7 @@ A local-first desktop wiki builder for deep fictional lore: manhwa / manhua / an
 - **Visual lore tools** — relationship graph, hierarchies, parallel-track timeline, power-tier ladders, compare tool, tier-list boards.
 - **Private** — no accounts, no telemetry, **zero network calls** (the optional Lorekeeper link is loopback-only and off by default). Worlds are plain Markdown + JSON in your app-data folder, optionally **encrypted** per world.
 - **Block editor** — an AppFlowy-style editor with a page icons and covers, a slash menu, a block menu, tables, toggles, an outline, `[[link]]` chips, drag handles and spoiler / continuity / DM blocks, saving to plain Markdown (with a Source view for raw editing).
+- **Bring a wiki with you** — import a Fandom / MediaWiki XML export: infoboxes become fields, redirects become aliases, and you preview before anything is written.
 - **Share & sync without a cloud** — spoiler-safe bundles, three-way merges with conflict pages, shared-folder sync, and a Lorekeeper progress link ([details](docs/PRIVACY_AND_SYNC.md)).
 
 | Reader mode (spoilers hidden) | Timeline (one track per continuity) |

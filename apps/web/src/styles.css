@@ -362,3 +362,10 @@ div.f { display: grid; gap: 6px; font-size: .8rem; color: var(--text-muted); }
 .confirm-overlay { z-index: 70; }
 .btn.danger.solid { background: var(--danger); border-color: var(--danger); color: var(--surface); font-weight: 600; }
 .world-card .icon-btn.trash { position: relative; z-index: 1; } .world-card .icon-btn.trash:hover { color: var(--danger); }
+
+/* ---------------- wiki import ---------------- */
+.wiki-import { margin-bottom: 16px; display: grid; gap: 10px; } .wiki-import h3, .wiki-import p { margin: 0; }
+.file-btn { justify-self: start; cursor: pointer; position: relative; } .file-btn input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.file-btn:focus-within { outline: 2px solid var(--primary); }
+.wiki-kinds { border-collapse: collapse; max-width: 640px; } .wiki-kinds th, .wiki-kinds td { text-align: left; padding: 4px 12px 4px 0; border-bottom: 1px solid var(--border); font-size: .9rem; }
+.wiki-preview { display: grid; gap: 8px; font-size: .88rem; } .wiki-list { max-height: 260px; overflow: auto; }
