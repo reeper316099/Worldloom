@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Icon } from '../components/Icon';
 import { useState } from 'react';
 import { api, q, type PageView, type PageHidden } from '../api';
 import { go, wPath } from '../router';
@@ -70,8 +71,8 @@ export function PageScreen({ w, ref_ }: { w: string; ref_: string }) {
           {d.dmOnly && <span className="badge">DM only</span>}
           <span className="grow" />
           {mode === 'author' && <button className="btn ghost" onClick={() => setRenaming(true)}>Rename</button>}
-          {world && world.continuities.length > 1 && <a className="btn ghost" href={`#/w/${w}/p/${d.slug}/compare`}>⇄ Compare continuities</a>}
-          <a className="btn" href={`#/w/${w}/p/${d.slug}/edit`}>✎ Edit</a>
+          {world && world.continuities.length > 1 && <a className="btn ghost" href={`#/w/${w}/p/${d.slug}/compare`}><Icon name="compare" size={14} />Compare continuities</a>}
+          <a className="btn" href={`#/w/${w}/p/${d.slug}/edit`}><Icon name="edit" size={14} />Edit</a>
         </div>
         <h1 className="title">{d.title}</h1>
         {d.aliases.length > 0 && <div className="muted">Also known as {d.aliases.join(', ')}</div>}

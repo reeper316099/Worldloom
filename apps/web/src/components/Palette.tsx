@@ -61,7 +61,7 @@ function PaletteInner({ kind, slug, close }: { kind: 'command' | 'open'; slug?: 
             else if (e.key === 'ArrowUp') { e.preventDefault(); setSel((i) => Math.max(i - 1, 0)); }
             else if (e.key === 'Enter') items[sel]?.run();
           }} />
-        <div className="list" role="listbox">
+        <div className="list" role="listbox" aria-label="Results" tabIndex={0}>
           {items.slice(0, 40).map((it, i) => (
             <div key={it.key} role="option" aria-selected={i === sel} className={`item ${i === sel ? 'sel' : ''}`} onMouseEnter={() => setSel(i)} onClick={it.run}>
               <strong>{it.label}</strong>

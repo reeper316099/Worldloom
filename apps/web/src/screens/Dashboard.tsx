@@ -11,6 +11,7 @@ import { usePageTree } from '../components/PageTree';
 import { CoverPicker } from '../components/PageCover';
 import { EmojiPicker } from '../components/EmojiPicker';
 import { jumpTo } from '../components/Contents';
+import { Icon } from '../components/Icon';
 import { useHoverCards } from '../components/HoverCard';
 
 interface Health { stubs: unknown[]; redLinks: unknown[]; unsourcedClaims: unknown[]; orphans: unknown[]; completeness: number; total: number }
@@ -42,7 +43,7 @@ export function Dashboard({ w }: { w: string }) {
     <div className="home" style={{ ['--card' as string]: world.accent }}>
       <header className="home-hero">
         <div className={`home-banner ${/^c[1-8]$/.test(world.cover ?? '') ? `cover-${world.cover}` : 'cover-accent'}`}>
-          {author && <button type="button" className="btn home-customize" aria-expanded={editing} onClick={() => setEditing(!editing)}>✎ Customize</button>}
+          {author && <button type="button" className="btn home-customize" aria-expanded={editing} onClick={() => setEditing(!editing)}><Icon name="edit" size={14} />Customize</button>}
         </div>
         <div className="home-id">
           <span className="home-icon" aria-hidden="true">{world.icon || categoryIcon(world.category)}</span>
@@ -63,7 +64,7 @@ export function Dashboard({ w }: { w: string }) {
         <form className="row home-search" onSubmit={(e) => { e.preventDefault(); if (text.trim()) go(wPath(w, 'search') + `?q=${encodeURIComponent(text)}`); }}>
           <input aria-label="Search this world" placeholder="Search pages…  (type:character tag:villain)" value={text} onChange={(e) => setText(e.target.value)} />
           <button className="btn primary">Search</button>
-          <button type="button" className="btn" onClick={random}>🎲 Random</button>
+          <button type="button" className="btn" onClick={random}><Icon name="shuffle" size={14} />Random</button>
           <a className="btn" href={`#/w/${w}/new`}>＋ New page</a>
         </form>
       </header>
@@ -137,7 +138,7 @@ function Welcome({ w, id, canEdit }: { w: string; id: string; canEdit: boolean }
   };
   return (
     <section className="card home-welcome" aria-label={d.title}>
-      {canEdit && <a className="btn ghost small home-welcome-edit" href={`#/w/${w}/p/${d.slug}/edit`}>✎ Edit</a>}
+      {canEdit && <a className="btn ghost small home-welcome-edit" href={`#/w/${w}/p/${d.slug}/edit`}><Icon name="edit" size={13} />Edit</a>}
       <article className="prose" onClick={onClick} {...hover.handlers} dangerouslySetInnerHTML={{ __html: d.html || '<p><em>This welcome page is empty.</em></p>' }} />
       {hover.node}
     </section>

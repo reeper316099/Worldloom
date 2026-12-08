@@ -170,10 +170,10 @@ export function App() {
         {slug && <button className="btn ghost" onClick={() => useApp.getState().setProgress(true)}><Icon name="progress" /> Progress</button>}
         <button className="btn ghost icon-btn" onClick={() => useApp.getState().openPalette('command')} aria-label="Open command palette" title="Command palette (⌘K)"><Icon name="command" /></button>
         <button className={`pill ${mode}`} title="Toggle spoiler mode (Ctrl/Cmd+Shift+S)" onClick={() => { toggleMode(); void qc.invalidateQueries(); }}>
-          {mode === 'author' ? '✎ Author mode' : '👁 Reader mode'}
+          <Icon name={mode === 'author' ? 'edit' : 'eye'} size={14} />{mode === 'author' ? 'Author mode' : 'Reader mode'}
         </button>
         <button className="btn ghost icon-btn" aria-label="Toggle theme" onClick={() => setTheme(theme === 'dark' ? 'light' : theme === 'light' ? 'system' : 'dark')}>
-          {theme === 'dark' ? '🌙' : theme === 'light' ? '☀️' : '🖥'}
+          <Icon name={theme === 'dark' ? 'moon' : theme === 'light' ? 'sun' : 'monitor'} />
         </button>
         <a className="btn ghost icon-btn" href="#/settings" aria-label="Settings"><Icon name="settings" /></a>
       </header>
