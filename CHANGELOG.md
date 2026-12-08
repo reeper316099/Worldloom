@@ -2,7 +2,7 @@
 
 Earlier releases are described on the GitHub Releases page.
 
-## Unreleased: the glow-up
+## 2.2.0: the glow-up (2026-12-07)
 
 A new look across the whole app. Your worlds and files are unchanged.
 
