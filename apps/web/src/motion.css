@@ -1,0 +1,44 @@
+/*
+ * Motion: every animation in the app that is not a simple hover transition (those sit with their component).
+ * Rules: 220ms at most, move with transform only (no layout properties), play once, and never fade text in
+ * from transparent (half-faded text is unreadable). The reduced-motion block at the end switches it all off.
+ * The JavaScript side (theme crossfade, count-up, smooth scroll) checks the same preference in motion.ts.
+ */
+
+/* a new screen or panel settles into place; `backwards` leaves no transform behind afterwards */
+@keyframes rise { from { transform: translateY(6px); } }
+.wrap > :not(.overlay) { animation: rise var(--dur) var(--ease) backwards; }
+
+/* lists arrive one after another; only the first few are staggered so long lists never feel slow */
+.results > *, .world-grid > *, .home-pins > *, .home-types > * { animation: rise var(--dur) var(--ease) backwards; }
+:is(.results, .world-grid, .home-pins, .home-types) > :nth-child(2) { animation-delay: 25ms; }
+:is(.results, .world-grid, .home-pins, .home-types) > :nth-child(3) { animation-delay: 50ms; }
+:is(.results, .world-grid, .home-pins, .home-types) > :nth-child(4) { animation-delay: 75ms; }
+:is(.results, .world-grid, .home-pins, .home-types) > :nth-child(5) { animation-delay: 100ms; }
+:is(.results, .world-grid, .home-pins, .home-types) > :nth-child(n + 6) { animation-delay: 125ms; }
+
+/* overlays: the backdrop dims in, the box slides up to meet you */
+@keyframes dim { from { background-color: transparent; } }
+@keyframes pop { from { transform: translateY(10px); } }
+@keyframes slide-in { from { transform: translateX(16px); } }
+.overlay { animation: dim var(--dur) var(--ease) backwards; }
+.dialog, .palette { animation: pop var(--dur) var(--ease) backwards; }
+.hovercard, .be-menu { animation: rise var(--dur-fast) var(--ease) backwards; }
+.toast { animation: slide-in var(--dur) var(--ease) backwards; }
+
+/* pressing a card pushes it back down */
+a.card:active, .card.hover:active, .world-card:active, .home-tile:active { transform: translateY(0); box-shadow: var(--shadow-sm); }
+
+/* delight: progress bars fill from the left, and the welcome orbits swing into place */
+@keyframes fill-up { from { transform: scaleX(0); } }
+.bar > i { transform-origin: left; animation: fill-up var(--dur-slow) var(--ease) backwards; }
+@keyframes orbit { from { transform: rotate(-14deg) scale(.92); } }
+.empty-art { animation: orbit var(--dur-slow) var(--ease) backwards; }
+
+/* delight: switching theme crossfades, where the webview supports view transitions (elsewhere it just switches) */
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-slow); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

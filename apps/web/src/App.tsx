@@ -2,6 +2,7 @@ import { Component, useEffect, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useApp } from './store';
 import { applyWorldAccent } from './accent';
+import { crossfade } from './motion';
 import { go, useRoute } from './router';
 import { useLiveEvents, useWorld } from './hooks';
 import { Home } from './screens/Home';
@@ -34,7 +35,13 @@ function useTheme() {
   const density = useApp((s) => s.density);
   useEffect(() => {
     const mq = matchMedia('(prefers-color-scheme: dark)');
-    const apply = () => (document.documentElement.dataset.theme = theme === 'system' ? (mq.matches ? 'dark' : 'light') : theme);
+    const apply = () => {
+      const root = document.documentElement;
+      const next = theme === 'system' ? (mq.matches ? 'dark' : 'light') : theme;
+      // no crossfade on first paint, or when the resolved theme does not actually change
+      if (!root.dataset.theme || root.dataset.theme === next) root.dataset.theme = next;
+      else crossfade(() => { root.dataset.theme = next; });
+    };
     apply();
     mq.addEventListener('change', apply);
     return () => mq.removeEventListener('change', apply);

@@ -16,6 +16,7 @@ import TableRow from '@tiptap/extension-table-row';
 import TableCell from '@tiptap/extension-table-cell';
 import TableHeader from '@tiptap/extension-table-header';
 import { api, q, type Hit, type World } from '../api';
+import { scrollBehavior } from '../motion';
 import { docToMd, mdToDoc, type PMNode } from './markdown';
 import { Directive, FencedCode, LinkMark, Macro, MacroBlock, RawBlock, Spacing, WikiLink, directiveContext } from './nodes';
 
@@ -374,7 +375,7 @@ export function BlockEditor({ value, onChange, world, w, spell }: { value: strin
         <nav className="be-outline" aria-label="Outline">
           {headings.map((h) => (
             <button type="button" key={h.pos} className={`d${h.level}`} onClick={() => {
-              (editor!.view.nodeDOM(h.pos) as HTMLElement | null)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              (editor!.view.nodeDOM(h.pos) as HTMLElement | null)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
               editor!.chain().setTextSelection(h.pos + 1).focus(undefined, { scrollIntoView: false }).run();
             }}>{h.text || 'Untitled'}</button>
           ))}

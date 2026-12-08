@@ -1,13 +1,14 @@
 /** The Contents box at the top of a page, built from the headings the viewer can actually see. */
 import { useMemo, useState } from 'react';
 import { contentsTree, type Entry } from '../contents';
+import { scrollBehavior } from '../motion';
 
 /** Heading links cannot be plain anchors: the app uses the URL hash to choose the screen. */
 export function jumpTo(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
   for (let p = el.closest('details'); p; p = p.parentElement?.closest('details') ?? null) p.open = true;
-  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 }
 
 const headingsIn = (html: string) =>

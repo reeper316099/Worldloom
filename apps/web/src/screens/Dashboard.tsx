@@ -12,6 +12,7 @@ import { CoverPicker } from '../components/PageCover';
 import { EmojiPicker } from '../components/EmojiPicker';
 import { jumpTo } from '../components/Contents';
 import { Icon } from '../components/Icon';
+import { CountUp } from '../components/CountUp';
 import { useHoverCards } from '../components/HoverCard';
 
 interface Health { stubs: unknown[]; redLinks: unknown[]; unsourcedClaims: unknown[]; orphans: unknown[]; completeness: number; total: number }
@@ -63,9 +64,9 @@ export function Dashboard({ w }: { w: string }) {
             </div>
           </div>
           <dl className="home-stats">
-            <div><dt>Pages</dt><dd>{(author ? health.data?.total : undefined) ?? pages.length}</dd></div>
-            <div><dt>Complete</dt><dd>{health.data?.completeness ?? 0}%</dd></div>
-            <div><dt>Red links</dt><dd>{health.data?.redLinks.length ?? 0}</dd></div>
+            <div><dt>Pages</dt><dd><CountUp id={`${w}:pages`} value={(author ? health.data?.total : undefined) ?? pages.length} /></dd></div>
+            <div><dt>Complete</dt><dd><CountUp id={`${w}:complete`} value={health.data?.completeness ?? 0} />%</dd></div>
+            <div><dt>Red links</dt><dd><CountUp id={`${w}:red`} value={health.data?.redLinks.length ?? 0} /></dd></div>
           </dl>
         </div>
         <form className="row home-search" onSubmit={(e) => { e.preventDefault(); if (text.trim()) go(wPath(w, 'search') + `?q=${encodeURIComponent(text)}`); }}>
