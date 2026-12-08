@@ -6,6 +6,12 @@ Earlier releases are described on the GitHub Releases page.
 
 A new look across the whole app. Your worlds and files are unchanged.
 
+### Encryption fixes
+- A page file the app cannot read no longer leaves a world half encrypted and impossible to unlock. Encrypting now names the file and changes nothing until it is fixed.
+- Two files with the same page ID (such as a copied file) could silently overwrite each other while encrypting or decrypting. Both are now kept.
+- On macOS and Windows, a page file whose name differed only in letter case could be deleted while encrypting. It is now kept.
+- A world already stuck half encrypted can be unlocked again.
+
 ### Faster library
 - The list of worlds no longer opens every wiki to draw its cards; a world loads when you open it. A world you have not opened yet says "Open to measure" instead of "% complete".
 

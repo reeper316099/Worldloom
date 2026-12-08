@@ -659,9 +659,6 @@ func (m *WorldManager) Unlock(slug, pass string) (*WorldRepo, error) {
 	if err != nil {
 		return nil, err
 	}
-	m.mu.Lock()
-	m.keys[slug] = key
-	m.mu.Unlock()
 	dir, _ := m.dirOf(slug)
 	codec, _ := jsonstore.NewAESCodec(key)
 	switch meta.State {
@@ -679,6 +676,9 @@ func (m *WorldManager) Unlock(slug, pass string) (*WorldRepo, error) {
 		m.mu.Unlock()
 		return m.Get(slug)
 	}
+	m.mu.Lock()
+	m.keys[slug] = key
+	m.mu.Unlock()
 	if meta.State != "ready" {
 		meta.State = "ready"
 		if err := writeCryptoMeta(dir, *meta); err != nil {
@@ -717,6 +717,13 @@ func (m *WorldManager) EnableEncryption(slug, pass, label string, purgeBackups b
 	}
 	if _, err := m.Get(slug); err != nil { // must exist and be readable
 		return nil, err
+	}
+	if bad := pageProblems(dir); len(bad) > 0 {
+		list := strings.Join(bad[:min(len(bad), 3)], "; ")
+		if len(bad) > 3 {
+			list += fmt.Sprintf("; and %d more", len(bad)-3)
+		}
+		return nil, badRequest("%s", "Nothing was changed. Fix or move these page files, then encrypt: "+list)
 	}
 	m.dropRepo(slug)
 	dataKey := make([]byte, 32)
