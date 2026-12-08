@@ -17,6 +17,8 @@ A local-first desktop wiki builder for deep fictional lore: manhwa / manhua / an
 | ![page](docs/screenshots/page-reader-mode.png) | ![timeline](docs/screenshots/timeline.png) |
 | ![dashboard](docs/screenshots/dashboard.png) | ![graph](docs/screenshots/graph.png) |
 
+![dashboard in the light theme](docs/screenshots/dashboard-light.png)
+
 *(Screenshots show the bundled, fully invented demo worlds.)*
 
 ## Run it
@@ -41,7 +43,7 @@ Open a **demo world** from the home screen, or create your own from a template. 
 
 ## Docs
 
-[ARCHITECTURE](docs/ARCHITECTURE.md) · [PRIVACY_AND_SYNC](docs/PRIVACY_AND_SYNC.md) · [DATA_FORMAT](docs/DATA_FORMAT.md) · [WIKI_SYNTAX](docs/WIKI_SYNTAX.md) · [SPOILERS](docs/SPOILERS.md) · [SECURITY](docs/SECURITY.md)
+[ARCHITECTURE](docs/ARCHITECTURE.md) · [PRIVACY_AND_SYNC](docs/PRIVACY_AND_SYNC.md) · [DATA_FORMAT](docs/DATA_FORMAT.md) · [WIKI_SYNTAX](docs/WIKI_SYNTAX.md) · [SPOILERS](docs/SPOILERS.md) · [SECURITY](docs/SECURITY.md) · [DESIGN](docs/DESIGN.md) · [CHANGELOG](CHANGELOG.md) · [THIRD-PARTY LICENSES](THIRD-PARTY-LICENSES.md)
 
 ## Builds are unsigned
 
