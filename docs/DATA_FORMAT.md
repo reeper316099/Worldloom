@@ -11,6 +11,7 @@ worlds/<slug>/assets/<hash>.<ext>
 worlds/<slug>/history/<page-id>/<ts>.json    revisions (+ _tx/ undo journals)
 config/settings.json                app settings
 config/folders.json                 world folders: { folders: [{id, name, parentId?, order}], worlds: {slug: folderId} }
+config/summaries.json               cache for the world cards (page count, % complete); safe to delete, never lists encrypted worlds
 backups/                            rolling zips (keep 20) + per-file .bak snapshots
 ```
 

@@ -291,7 +291,7 @@ type WorldSummary struct {
 	Category     string   `json:"category,omitempty"`
 	Tags         []string `json:"tags"`
 	PageCount    int      `json:"pageCount"`
-	Completeness int      `json:"completeness"`
+	Completeness *int     `json:"completeness,omitempty"` // nil until the world has been opened once
 	CreatedAt    string   `json:"createdAt"`
 	LastEdited   string   `json:"lastEdited"`
 	Encrypted    bool     `json:"encrypted"`
@@ -305,26 +305,47 @@ func (m *WorldManager) hasKey(slug string) bool {
 	return m.keys[slug] != nil
 }
 
+// Summaries lists every world for the library. Worlds are not opened here (see summaries.go).
 func (m *WorldManager) Summaries() ([]WorldSummary, error) {
 	out := []WorldSummary{}
+	cache, kept := m.readSummaryCache(), map[string]cachedSummary{}
 	for _, s := range m.Slugs() {
-		cm, _ := readCryptoMeta(filepath.Join(m.worldsDir(), s))
+		dir := filepath.Join(m.worldsDir(), s)
+		cm, _ := readCryptoMeta(dir)
 		if cm != nil && !m.hasKey(s) {
 			// category and tags live inside the encrypted world.json, so a locked world shows none
-			out = append(out, WorldSummary{Slug: s, Name: cm.Label, Accent: "#7c5cff", Tags: []string{}, Encrypted: true, Locked: true, Folder: m.folderOf(s)})
+			zero := 0
+			out = append(out, WorldSummary{Slug: s, Name: cm.Label, Accent: "#7c5cff", Tags: []string{}, Completeness: &zero, Encrypted: true, Locked: true, Folder: m.folderOf(s)})
 			continue
 		}
-		r, err := m.Get(s)
-		if err != nil {
-			return nil, err
+		r := m.openRepo(s)
+		if r == nil && cm == nil {
+			if sum, ok := m.closedSummary(s, m.folderOf(s), cache); ok {
+				out = append(out, sum)
+				if c, ok := cache[s]; ok {
+					kept[s] = c
+				}
+				continue
+			}
 		}
-		out = append(out, r.summary(s, cm != nil, m.folderOf(s)))
+		if r == nil {
+			var err error
+			if r, err = m.Get(s); err != nil {
+				return nil, err
+			}
+		}
+		sum := r.summary(s, cm != nil, m.folderOf(s))
+		out = append(out, sum)
+		if cm == nil { // nothing about an encrypted world is written outside it
+			kept[s] = remember(dir, sum)
+		}
 	}
+	m.writeSummaryCache(kept)
 	return out, nil
 }
 
 func (r *WorldRepo) summary(slug string, encrypted bool, folder string) WorldSummary {
-	h := r.Health()
+	done := r.Health()["completeness"].(int)
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	last := r.world.CreatedAt
@@ -335,7 +356,7 @@ func (r *WorldRepo) summary(slug string, encrypted bool, folder string) WorldSum
 	}
 	return WorldSummary{Slug: slug, Name: r.world.Name, Description: r.world.Description, Accent: r.world.Accent, Cover: r.world.Cover,
 		Icon: r.world.Icon, Category: r.world.Category, Tags: nonNil(r.world.Tags),
-		PageCount: len(r.pages), Completeness: h["completeness"].(int), CreatedAt: r.world.CreatedAt, LastEdited: last, Encrypted: encrypted, Folder: folder}
+		PageCount: len(r.pages), Completeness: &done, CreatedAt: r.world.CreatedAt, LastEdited: last, Encrypted: encrypted, Folder: folder}
 }
 
 // CreateWorldInput is the body of POST /worlds.
@@ -830,6 +851,7 @@ func (m *WorldManager) Close() error {
 	m.repos = map[string]*WorldRepo{}
 	m.keys = map[string][]byte{}
 	m.mu.Unlock()
+	m.rememberOpenWorlds(repos)
 	var errs []error
 	for _, r := range repos {
 		errs = append(errs, r.Close())

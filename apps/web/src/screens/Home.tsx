@@ -217,8 +217,8 @@ function WorldCard({ w, folders, onEdit, onTag }: { w: WorldSummary; folders: Fo
         <h3><a className="card-link" href={`#/w/${w.slug}`} onClick={w.locked ? unlock : undefined}>{w.locked ? '🔒 ' : w.encrypted ? '🔓 ' : ''}{w.name}</a></h3>
         <div className="muted desc">{w.locked ? 'Locked — click to enter your passphrase.' : w.description || 'No description'}</div>
         {(w.tags ?? []).length > 0 && <div className="chips tags">{w.tags.map((t) => <button type="button" key={t} className="chip" onClick={() => onTag(t)}>#{t}</button>)}</div>}
-        <div className="row muted meta"><span>{w.pageCount} pages</span><span className="grow" /><span>{w.completeness}% complete</span></div>
-        <div className="bar"><i style={{ width: `${w.completeness}%` }} /></div>
+        <div className="row muted meta"><span>{w.pageCount} pages</span><span className="grow" /><span>{w.completeness === undefined ? 'Open to measure' : `${w.completeness}% complete`}</span></div>
+        <div className="bar"><i style={{ width: `${w.completeness ?? 0}%` }} /></div>
         <div className="row muted foot">
           <span className="grow">{w.lastEdited ? `Edited ${new Date(w.lastEdited).toLocaleDateString()}` : ''}</span>
           {folders.length > 0 && <MoveToFolder slug={w.slug} folder={w.folder} folders={folders} />}

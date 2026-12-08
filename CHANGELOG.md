@@ -6,6 +6,9 @@ Earlier releases are described on the GitHub Releases page.
 
 A new look across the whole app. Your worlds and files are unchanged.
 
+### Faster library
+- The list of worlds no longer opens every wiki to draw its cards; a world loads when you open it. A world you have not opened yet says "Open to measure" instead of "% complete".
+
 ### New look
 - One design for every screen, in a dark and a light theme, with your world's color as the accent.
 - A new sidebar and world home page; cards for search results, demo worlds and settings.
