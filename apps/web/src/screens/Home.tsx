@@ -8,6 +8,7 @@ import { deleteWorld } from '../deleteWorld';
 import { ALL, UNFILED, FolderTree, MoveToFolder, childrenOf, dragWorld, pathTo } from '../components/FolderTree';
 import { WorldDialog } from '../components/WorldDialog';
 import { Icon } from '../components/Icon';
+import { Loading } from '../components/States';
 import { CATEGORIES, UNCATEGORIZED, categoryIcon } from '../library';
 
 type Sort = 'edited' | 'name' | 'pages';
@@ -126,10 +127,13 @@ export function Home() {
         <button className="btn primary" onClick={() => setCreating(true)}>＋ New world</button>
       </header>
       {error && <div className="card">Could not reach the local API: {(error as Error).message}. If you started the dev server twice, stop the other copy (only one can own the API port and the data folder) and reload.</div>}
-      {isLoading && <div className="muted">Loading…</div>}
+      {isLoading && <Loading label="Loading worlds" />}
       {data && data.length === 0 && (
         <div className="empty">
-          <div className="empty-icon" aria-hidden="true">🌐</div>
+          <svg className="empty-art" viewBox="0 0 160 90" aria-hidden="true">
+            <ellipse cx="80" cy="45" rx="70" ry="22" /><ellipse cx="80" cy="45" rx="70" ry="22" transform="rotate(28 80 45)" /><ellipse cx="80" cy="45" rx="70" ry="22" transform="rotate(-28 80 45)" />
+            <circle cx="80" cy="45" r="17" /><circle cx="146" cy="38" r="4" /><circle cx="24" cy="62" r="3" />
+          </svg>
           <h2>Welcome to Worldloom</h2>
           <p className="muted">Build a spoiler-aware wiki for any fictional world. Open a demo world below, or start your own.</p>
           <button className="btn primary" onClick={() => setCreating(true)}>Create my first world</button>

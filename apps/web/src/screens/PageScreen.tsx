@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Icon } from '../components/Icon';
+import { Empty, Loading } from '../components/States';
 import { useState } from 'react';
 import { api, q, type PageView, type PageHidden } from '../api';
 import { go, wPath } from '../router';
@@ -39,12 +40,14 @@ export function PageScreen({ w, ref_ }: { w: string; ref_: string }) {
 
   if (page.error) {
     return (
-      <div className="card"><h3>Page not found</h3>
-        <a className="btn primary" href={`#/w/${w}/new?title=${encodeURIComponent(ref_)}`}>Create “{ref_}”</a></div>
+      <Empty title="Page not found">
+        <p className="muted">Nothing here yet under that name.</p>
+        <a className="btn primary" href={`#/w/${w}/new?title=${encodeURIComponent(ref_)}`}>Create “{ref_}”</a>
+      </Empty>
     );
   }
   const d = page.data;
-  if (!d) return <div className="muted">Loading…</div>;
+  if (!d) return <Loading label="Loading page" lines={7} />;
   if (d.hidden) {
     return (
       <div className="hero" style={{ textAlign: 'center' }}>
@@ -96,10 +99,11 @@ export function PageScreen({ w, ref_ }: { w: string; ref_: string }) {
               </div>
             )}
             <div className="card"><h4>Categories & tags</h4>
-              <div className="row" style={{ flexWrap: 'wrap' }}>{[...d.categories, ...d.tags.map((t) => '#' + t)].map((c) => <span className="pill" key={c}>{c}</span>)}</div>
+              <div className="row" style={{ flexWrap: 'wrap' }}>{[...d.categories, ...d.tags.map((t) => '#' + t)].map((c) => <span className="badge" key={c}>{c}</span>)}</div>
             </div>
             {mode === 'author' && (
               <div className="card"><h4>History</h4>
+                {hist.data?.length === 0 && <div className="muted">No earlier versions yet</div>}
                 {hist.data?.slice(0, 5).map((h) => <div key={h.ts} className="muted" style={{ fontSize: 'var(--text-xs)' }}>{new Date(h.ts).toLocaleString()} — {h.name ?? h.summary}</div>)}
               </div>
             )}

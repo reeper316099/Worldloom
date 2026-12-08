@@ -1,3 +1,4 @@
+import { Empty } from '../components/States';
 import { useQuery } from '@tanstack/react-query';
 import { api, q, type Hit } from '../api';
 import { go, useRoute, wPath } from '../router';
@@ -25,10 +26,14 @@ export function CompareManyScreen({ w }: { w: string }) {
   return (
     <>
       <div className="row" style={{ marginBottom: 12, flexWrap: 'wrap' }}>
-        <h1 className="title grow" style={{ fontSize: 'var(--text-2xl)' }}>Compare</h1>
+        <h1 className="title small grow">Compare</h1>
         <div style={{ width: 260 }}>{ids.length < 5 && <PagePicker w={w} placeholder={ids.length ? 'Add another (max 5)…' : 'Pick pages to compare…'} onPick={add} />}</div>
       </div>
-      {ids.length < 2 && <div className="card muted">Pick two to five pages. Switch continuity in the top bar to compare canon versions.</div>}
+      {ids.length < 2 && (
+        <Empty title={ids.length ? 'Pick one more' : 'Put pages side by side'}>
+          <p className="muted">Pick two to five pages. Switch continuity in the top bar to compare canon versions.</p>
+        </Empty>
+      )}
       {data && (
         <>
           <div className="chips" style={{ marginBottom: 12 }}>{data.pages.map((p) => <span key={p.id} className="chip">{p.hidden ? <span className="muted">{p.title} (not reached yet)</span> : <a href={`#/w/${w}/p/${p.slug}`}>{p.title}</a>}<span role="button" aria-label={`Remove ${p.title}`} style={{ marginLeft: 8 }} onClick={() => set(ids.filter((i) => i !== p.id))}>✕</span></span>)}</div>

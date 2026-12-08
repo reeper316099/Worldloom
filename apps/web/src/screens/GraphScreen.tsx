@@ -101,7 +101,7 @@ export function GraphScreen({ w }: { w: string }) {
   return (
     <>
       <div className="row" style={{ marginBottom: 10, flexWrap: 'wrap' }}>
-        <h1 className="title grow" style={{ fontSize: 'var(--text-2xl)' }}>Relationship graph</h1>
+        <h1 className="title small grow">Relationship graph</h1>
         <div style={{ width: 220 }}><PagePicker w={w} placeholder="Focus on a page…" onPick={(h) => setFocus(h)} /></div>
         {focus && <><span className="pill" onClick={() => setFocus(null)}>✕ {focus.title}</span><select aria-label="Hops" style={{ width: 'auto' }} value={hops} onChange={(e) => setHops(Number(e.target.value))}>{[1, 2, 3, 4].map((h) => <option key={h} value={h}>{h} hop{h > 1 ? 's' : ''}</option>)}</select></>}
         {world && world.arcs.length > 0 && <select aria-label="As of arc" style={{ width: 'auto' }} value={arc} onChange={(e) => setArc(e.target.value)}><option value="">All time</option>{[...world.arcs].sort((a, b) => a.order - b.order).map((a) => <option key={a.id} value={a.id}>As of: {a.name}</option>)}</select>}

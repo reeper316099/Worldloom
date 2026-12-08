@@ -41,8 +41,8 @@ export function SettingsScreen() {
   const desktop = window.worldloomDesktop;
   return (
     <>
-      <h1 className="title" style={{ fontSize: 'var(--text-2xl)' }}>Settings</h1>
-      <div style={{ display: 'grid', gap: 16, maxWidth: 640 }}>
+      <h1 className="title small">Settings</h1>
+      <div className="settings-grid">
         <section className="card" style={{ display: 'grid', gap: 10 }}>
           <h3 style={{ margin: 0 }}>Appearance</h3>
           <label className="f">Theme<select value={app.theme} onChange={(e) => app.setTheme(e.target.value as 'dark' | 'light' | 'system')}><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></label>

@@ -1,3 +1,4 @@
+import { Empty, Loading } from '../components/States';
 import { askConfirm } from '../components/Confirm';
 import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -30,12 +31,16 @@ function BoardList({ w }: { w: string }) {
   };
   return (
     <>
-      <h1 className="title" style={{ fontSize: 'var(--text-2xl)' }}>Tier lists</h1>
+      <h1 className="title small">Tier lists</h1>
       <form className="row" style={{ maxWidth: 520, marginBottom: 16 }} onSubmit={(e) => { e.preventDefault(); if (name.trim()) void create(); }}>
         <input aria-label="New tier list name" placeholder="e.g. Strongest at the end of Arc 3" value={name} onChange={(e) => setName(e.target.value)} />
         <button className="btn primary" disabled={!name.trim()}>Create</button>
       </form>
-      {data?.length === 0 && <div className="card muted">No tier lists yet.</div>}
+      {data?.length === 0 && (
+        <Empty title="No tier lists yet">
+          <p className="muted">Name one above, then drag pages into its rows.</p>
+        </Empty>
+      )}
       <div className="grid">{data?.map((b) => <a key={b.id} className="card" href={`#/w/${w}/boards/${b.id}`}><strong>{b.name}</strong><div className="muted">{b.items} items{b.context.note ? ` · ${b.context.note}` : ''}</div></a>)}</div>
     </>
   );
@@ -58,7 +63,7 @@ function BoardEditor({ w, id }: { w: string; id: string }) {
     return () => clearTimeout(t);
   }, [b, w, id, mode, qc]);
   if (server.error) return <div className="card">Tier list not found. <a href={`#/w/${w}/boards`}>Back</a></div>;
-  if (!b) return <div className="muted">Loading…</div>;
+  if (!b) return <Loading label="Loading tier list" />;
   const edit = (fn: (x: BoardT) => void) => { dirty.current = true; setB((cur) => { const n = structuredClone(cur!); fn(n); return n; }); };
   const place = (pid: string, zone: string) => edit((x) => {
     x.pool = x.pool.filter((i) => i !== pid);
