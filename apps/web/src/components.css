@@ -7,6 +7,8 @@
 button, input, select, textarea { font: inherit; color: inherit; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: calc(6px * var(--pad)) 12px; line-height: 1.35; cursor: pointer; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
 .btn:hover { background: var(--surface-3); text-decoration: none; }
+/* accent-coloured text drops under 4.5:1 on the hover fill, so link buttons switch to the main text colour */
+a.btn:not(.primary):hover { color: var(--text); }
 .btn:active { transform: translateY(1px); }
 .btn.primary { background: var(--primary-fill); border-color: var(--primary-fill); color: var(--on-primary); font-weight: 600; box-shadow: var(--glow-accent); }
 .btn.primary:hover { filter: brightness(1.07); }

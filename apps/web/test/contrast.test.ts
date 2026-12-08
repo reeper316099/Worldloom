@@ -1,7 +1,7 @@
 /** Contrast report as a test: every text role on every background it is used on, in both themes. */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { GROUNDS, accentShades, contrast } from '../src/accent';
+import { GROUNDS, accentShades, contrast, textOn } from '../src/accent';
 
 const css = readFileSync(new URL('../src/tokens.css', import.meta.url), 'utf8');
 const block = (start: string) => css.slice(css.indexOf(start), css.indexOf('color-scheme', css.indexOf(start)));
@@ -32,5 +32,11 @@ describe.each(['dark', 'light'] as const)('%s theme contrast', (theme) => {
       expect(contrast(s.on, s.fill), `${a} button`).toBeGreaterThanOrEqual(4.5);
       expect(contrast(v.text, s.soft), `${a} soft fill`).toBeGreaterThanOrEqual(4.5);
     }
+  });
+});
+
+describe('text on user-chosen tier colours', () => {
+  it('stays readable on any colour', () => {
+    for (const c of ['#000000', '#ffffff', '#232a4d', '#7c5cff', '#777777', '#f5b84a', '#b3263f']) expect(contrast(textOn(c), c)).toBeGreaterThanOrEqual(4.5);
   });
 });

@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api, q, type Hit } from '../api';
 import { useMode, useWorld } from '../hooks';
 import { PagePicker } from '../components/PagePicker';
+import { Loading } from '../components/States';
 
 interface Ev { id: string; title: string; summary: string; order: number; label?: string; trackId: string | null; arcId?: string; pages: Array<{ id: string; title: string; slug: string }> }
 interface TL { tracks: Array<{ id: string; name: string; color: string }>; arcs: Array<{ id: string; name: string; from: number; to: number }>; events: Ev[] }
@@ -26,7 +27,7 @@ export function TimelineScreen({ w }: { w: string }) {
     const min = Math.min(0, ...orders), max = Math.max(1, ...orders);
     return { lanes, min, max, width: 1000 };
   }, [data]);
-  if (!data || !layout) return <div className="muted">Loading…</div>;
+  if (!data || !layout) return <Loading label="Loading timeline" />;
   const px = (order: number) => LEFT + ((order - layout.min) / (layout.max - layout.min || 1)) * layout.width * view.k + view.tx;
   const laneIdx = (e: Ev) => Math.max(0, layout.lanes.findIndex((l) => l.id === e.trackId));
   const height = TOP + layout.lanes.length * LANE + 10;
@@ -59,7 +60,7 @@ export function TimelineScreen({ w }: { w: string }) {
           {layout.lanes.map((l, i) => (
             <g key={String(l.id)}>
               <rect x={0} y={TOP + i * LANE} width="100%" height={LANE} fill={i % 2 ? 'transparent' : 'rgb(128 128 160 / .06)'} />
-              <text x={10} y={TOP + i * LANE + 22} className="lane-label" style={{ fill: l.color }}>{l.name}</text>
+              <text x={10} y={TOP + i * LANE + 22} className="lane-label" style={{ ['--lane' as string]: l.color }}>{l.name}</text>
               <line x1={LEFT} x2="100%" y1={TOP + i * LANE + LANE / 2} y2={TOP + i * LANE + LANE / 2} stroke="var(--border)" />
             </g>
           ))}

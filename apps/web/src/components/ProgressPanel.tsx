@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useLorekeeper } from './LorekeeperLink';
 import { api, type World } from '../api';
 import { useApp } from '../store';
+import { Icon } from './Icon';
 
 /** "My progress": per-source position, arc checkpoint (with implied floors), show-all, per-item overrides. */
 export function ProgressPanel({ w, world }: { w: string; world: World }) {
@@ -57,7 +58,7 @@ export function ProgressPanel({ w, world }: { w: string; world: World }) {
         {implied.length > 0 && <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>Implies at least: {implied.join(' · ')} (lowest for non-primary sources)</div>}
         {lk.data?.enabled && linked.length > 0 && (
           <div className="row" style={{ flexWrap: 'wrap' }}>
-            <button className="btn" onClick={() => void sync()}>🔗 Sync from Lorekeeper</button>
+            <button className="btn" onClick={() => void sync()}><Icon name="link" size={14} />Sync from Lorekeeper</button>
             <select aria-label="Sync mode" style={{ width: 'auto' }} value={syncMode} onChange={(e) => setSyncMode(e.target.value as typeof syncMode)}><option value="max">only move forward</option><option value="follow">mirror exactly</option></select>
           </div>
         )}

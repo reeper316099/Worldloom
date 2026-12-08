@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { api } from '../api';
 import { useApp } from '../store';
 import { go } from '../router';
+import { Icon } from './Icon';
 
 /** Asks for a world's passphrase. Opened by the home screen or whenever any request gets a 423 (locked). */
 export function UnlockDialog() {
@@ -31,7 +32,7 @@ export function UnlockDialog() {
   return (
     <div className="overlay" onMouseDown={close}>
       <form className="dialog" role="dialog" aria-modal="true" aria-label="Unlock world" onMouseDown={(e) => e.stopPropagation()} onSubmit={(e) => { e.preventDefault(); void submit(); }}>
-        <h3 style={{ margin: 0 }}>🔒 Unlock world</h3>
+        <h3 style={{ margin: 0 }}><Icon name="lock" size={18} /> Unlock world</h3>
         <label className="f">Passphrase<input type="password" autoFocus autoComplete="off" value={pass} onChange={(e) => setPass(e.target.value)} /></label>
         {err && <div role="alert" className="warn">{err}</div>}
         <div className="row"><span className="grow" /><button type="button" className="btn ghost" onClick={close}>Cancel</button><button className="btn primary" disabled={!pass || busy}>{busy ? 'Unlocking…' : 'Unlock'}</button></div>

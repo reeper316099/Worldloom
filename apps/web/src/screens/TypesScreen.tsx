@@ -4,6 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { api, type EntityType, type FieldDef } from '../api';
 import { useApp } from '../store';
 import { useTypes } from '../hooks';
+import { Loading } from '../components/States';
 
 const FIELD_TYPES = ['text', 'longtext', 'number', 'select', 'multiselect', 'boolean', 'date', 'inWorldDate', 'relation', 'tier', 'stat', 'image', 'url', 'source', 'arc'];
 const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'type';
@@ -58,10 +59,10 @@ export function TypesScreen({ w }: { w: string }) {
   };
   const moveField = (i: number, d: number) => edit((t) => { const j = i + d; if (j >= 0 && j < t.fields.length) [t.fields[i], t.fields[j]] = [t.fields[j]!, t.fields[i]!]; });
 
-  if (!server.data) return <div className="muted">Loading…</div>;
+  if (!server.data) return <Loading label="Loading types" />;
   return (
     <>
-      <div className="row" style={{ marginBottom: 16 }}>
+      <div className="row" style={{ marginBottom: 16, flexWrap: 'wrap' }}>
         <div className="grow"><h1 className="title">Types & templates</h1><div className="muted">Define page types, their fields and body templates. Share them as type packs.</div></div>
         <select aria-label="Import mode" style={{ width: 'auto' }} value={mode} onChange={(e) => setMode(e.target.value as typeof mode)}>
           <option value="add">Import: add new only</option><option value="overwrite">Import: overwrite same slug</option><option value="replace">Import: replace all</option>
@@ -71,14 +72,14 @@ export function TypesScreen({ w }: { w: string }) {
         <button className="btn" onClick={() => void exportPack()}>Export pack</button>
         <button className="btn primary" disabled={!dirty} onClick={() => void save()}>{dirty ? 'Save changes' : 'Saved'}</button>
       </div>
-      <div className="cols" style={{ gridTemplateColumns: '240px minmax(0,1fr)' }}>
+      <div className="cols types-cols">
         <aside className="card" style={{ display: 'grid', gap: 6 }}>
           {types.map((t, i) => <button key={t.slug + i} className={`btn ${i === sel ? 'primary' : ''}`} style={{ justifyContent: 'flex-start' }} onClick={() => setSel(i)}>{t.name}</button>)}
           <button className="btn ghost" onClick={addType}>＋ New type</button>
         </aside>
         {cur && (
           <section className="card" style={{ display: 'grid', gap: 12 }}>
-            <div className="row">
+            <div className="row" style={{ flexWrap: 'wrap' }}>
               <label className="f grow">Name<input value={cur.name} onChange={(e) => edit((t) => { t.name = e.target.value; })} /></label>
               <label className="f grow">Slug (folder name)<input value={cur.slug} disabled={!!server.data.find((s) => s.slug === cur.slug)} onChange={(e) => edit((t) => { t.slug = slugify(e.target.value); t.id = t.slug; })} /></label>
               <button className="btn" onClick={clone}>Clone</button><button className="btn danger" onClick={() => void remove()}>Delete</button>

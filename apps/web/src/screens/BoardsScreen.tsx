@@ -1,3 +1,4 @@
+import { textOn } from '../accent';
 import { Empty, Loading } from '../components/States';
 import { askConfirm } from '../components/Confirm';
 import { useEffect, useRef, useState } from 'react';
@@ -111,7 +112,7 @@ function BoardEditor({ w, id }: { w: string; id: string }) {
       <div className="ladder">
         {b.tiers.map((t, i) => (
           <div className="tier" key={t.id}>
-            <b style={{ background: t.color, flexDirection: 'column', gap: 6 }}>
+            <b style={{ background: t.color, color: textOn(t.color), flexDirection: 'column', gap: 6 }}>
               <input aria-label="Tier label" value={t.label} style={{ width: 80, textAlign: 'center', fontWeight: 700 }} onChange={(e) => edit((x) => { x.tiers[i]!.label = e.target.value; })} />
               <input aria-label="Tier color" type="color" value={t.color} style={{ width: 40, height: 22, padding: 0 }} onChange={(e) => edit((x) => { x.tiers[i]!.color = e.target.value; })} />
             </b>

@@ -4,6 +4,7 @@ import { api, type ArcT, type Continuity, type SourceT } from '../api';
 import { useApp } from '../store';
 import { useWorld } from '../hooks';
 import { LorekeeperLink } from '../components/LorekeeperLink';
+import { Loading } from '../components/States';
 
 const KINDS = ['web_novel', 'light_novel', 'manga', 'manhwa', 'manhua', 'anime', 'game', 'campaign', 'video', 'wiki', 'other'];
 const UNITS = ['Chapter', 'Episode', 'Volume', 'Session'];
@@ -36,7 +37,7 @@ export function CanonScreen({ w }: { w: string }) {
   const conts = useSection<Continuity>(w, 'continuities', world?.continuities);
   const sources = useSection<SourceT & { url?: string; notes?: string }>(w, 'sources', world?.sources);
   const arcs = useSection<Arc>(w, 'arcs', world?.arcs as Arc[] | undefined);
-  if (!world) return <div className="muted">Loading…</div>;
+  if (!world) return <Loading label="Loading canon" />;
   const move = <T,>(list: T[], i: number, d: number) => { const j = i + d; if (j >= 0 && j < list.length) [list[i], list[j]] = [list[j]!, list[i]!]; };
   const SaveBtn = ({ s }: { s: { dirty: boolean; save: () => Promise<void> } }) => <button className="btn primary" disabled={!s.dirty} onClick={() => void s.save()}>{s.dirty ? 'Save' : 'Saved'}</button>;
 

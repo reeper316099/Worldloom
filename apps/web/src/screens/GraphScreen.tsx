@@ -16,6 +16,7 @@ interface GData { nodes: GNode[]; edges: GEdge[]; kinds: string[] }
 
 export const PALETTE = ['#7c5cff', '#38bdf8', '#3ddc97', '#f5b84a', '#ff6b81', '#f0a5ff', '#f08a4b', '#9aa0b8', '#22d3ee', '#a3e635'];
 const KIND_COLORS: Record<string, string> = { family: '#f5b84a', ally: '#3ddc97', enemy: '#ff6b81', master_student: '#38bdf8', romantic: '#f0a5ff', subordinate: '#9aa0b8', rival: '#f08a4b' };
+const token = (name: string, fallback: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 const colorFor = (i: number) => PALETTE[i % PALETTE.length]!;
 export const kindColor = (k: string) => KIND_COLORS[k] ?? colorFor([...k].reduce((a, c) => a + c.charCodeAt(0), 0));
 
@@ -52,14 +53,14 @@ export function GraphScreen({ w }: { w: string }) {
     graphRef.current = g;
     const s = new Sigma(g, host.current, {
       renderEdgeLabels: g.size < 50, defaultEdgeType: 'arrow', edgeProgramClasses: { arrow: EdgeArrowProgram },
-      labelColor: { color: getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#ddd' },
-      edgeLabelColor: { color: '#9094ad' }, labelDensity: 0.6, labelRenderedSizeThreshold: g.order > 300 ? 8 : 3,
+      labelColor: { color: token('--text', '#ddd') },
+      edgeLabelColor: { color: token('--text-muted', '#9094ad') }, labelDensity: 0.6, labelRenderedSizeThreshold: g.order > 300 ? 8 : 3,
       nodeReducer: (id, a) => {
         const st = stateRef.current;
         const res = { ...a };
         if (st.hiddenTypes.has(a.etype as string)) res.hidden = true;
         const term = st.search.trim().toLowerCase();
-        if (term) { if (String(a.label).toLowerCase().includes(term)) { res.highlighted = true; res.forceLabel = true; } else res.color = '#444a60'; }
+        if (term) { if (String(a.label).toLowerCase().includes(term)) { res.highlighted = true; res.forceLabel = true; } else res.color = token('--surface-3', '#444a60'); }
         if (st.sel === id) { res.highlighted = true; res.forceLabel = true; }
         return res;
       },
@@ -69,7 +70,13 @@ export function GraphScreen({ w }: { w: string }) {
     s.on('clickStage', () => setSel(null));
     s.on('doubleClickNode', ({ node, preventSigmaDefault }) => { preventSigmaDefault(); setFocus({ id: node, title: g.getNodeAttribute(node, 'label'), slug: '', type: '' }); });
     sigmaRef.current = s;
-    return () => { s.kill(); sigmaRef.current = undefined; };
+    const themeWatch = new MutationObserver(() => {
+      s.setSetting('labelColor', { color: token('--text', '#ddd') });
+      s.setSetting('edgeLabelColor', { color: token('--text-muted', '#9094ad') });
+      s.refresh();
+    });
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => { themeWatch.disconnect(); s.kill(); sigmaRef.current = undefined; };
   }, [data, types]);
   useEffect(() => { sigmaRef.current?.refresh(); }, [hiddenTypes, hiddenKinds, search, sel]);
 

@@ -14,6 +14,7 @@ import { CoverPicker } from '../components/PageCover';
 import { Icon } from '../components/Icon';
 import { usePageTree } from '../components/PageTree';
 import { allFolders } from '../pagefolders';
+import { Loading } from '../components/States';
 
 interface Wrapped { value?: unknown; byContinuity?: Record<string, unknown>; reveal?: unknown; cite?: unknown }
 const isWrapped = (v: unknown): v is Wrapped => !!v && typeof v === 'object' && !Array.isArray(v) && ('value' in v || 'byContinuity' in v);
@@ -31,7 +32,7 @@ const asText = (v: unknown) => (Array.isArray(v) ? v.join(', ') : v && typeof v 
 export function EditorScreen({ w, ref_ }: { w: string; ref_: string }) {
   const raw = useQuery({ queryKey: ['raw', w, ref_], queryFn: () => api.get<RawPage>(`/worlds/${w}/pages/${encodeURIComponent(ref_)}/raw?mode=author`), staleTime: Infinity });
   if (raw.error) return <div className="card">Page not found. <a href={`#/w/${w}`}>Back</a></div>;
-  if (!raw.data) return <div className="muted">Loading…</div>;
+  if (!raw.data) return <Loading label="Loading editor" />;
   return <Editor w={w} page={raw.data} />;
 }
 
@@ -219,7 +220,7 @@ function FieldInput({ def, value, onChange, world, reveal, onReveal }: { def: Fi
   return (
     <div className="f">
       <div className="row"><label htmlFor={'f-' + def.key} className="grow">{def.label}</label>
-        {world && <button type="button" className={`btn ghost gate-btn ${reveal ? 'on' : ''}`} aria-label={`Spoiler gate for ${def.label}`} title="Spoiler gate for this value" onClick={() => setGating(!gating)}>🔒</button>}
+        {world && <button type="button" className={`btn ghost gate-btn ${reveal ? 'on' : ''}`} aria-label={`Spoiler gate for ${def.label}`} title="Spoiler gate for this value" onClick={() => setGating(!gating)}><Icon name="lock" size={14} /></button>}
       </div>
       {input}
       {world && (gating || reveal) && <RevealPicker world={world} value={reveal} label={`${def.label} gate`} onChange={onReveal} />}

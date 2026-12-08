@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api, q, type PageHidden, type PageView } from '../api';
 import { go, useRoute, wPath } from '../router';
 import { useMode, useWorld } from '../hooks';
+import { Loading } from '../components/States';
 
 export interface Compare { a: PageView | PageHidden; b: PageView | PageHidden; infobox: Array<{ key: string; label: string; a: unknown; b: unknown; differs: boolean }> }
 const fmt = (v: unknown) => (v === undefined ? '—' : Array.isArray(v) ? v.join(', ') : String(v));
@@ -17,7 +18,7 @@ export function CompareScreen({ w, ref_ }: { w: string; ref_: string }) {
   const name = (id: string) => world?.continuities.find((c) => c.id === id)?.name ?? id;
   const set = (k: 'a' | 'b', v: string) => go(`${wPath(w, 'p', ref_, 'compare')}?a=${k === 'a' ? v : a}&b=${k === 'b' ? v : b}`);
   const d = res.data;
-  if (!world) return <div className="muted">Loading…</div>;
+  if (!world) return <Loading label="Loading comparison" />;
   if (world.continuities.length < 2) return <div className="card">This world has only one continuity. Add another under <a href={`#/w/${w}/canon`}>Canon</a>.</div>;
   return (
     <>

@@ -66,6 +66,11 @@ export function accentShades(accent: string, theme: 'dark' | 'light') {
   return { primary: shade(rgb, GROUNDS[theme], dark, 4.6), fill, on: dark ? INK : '#ffffff', soft: blend(surface, fill, dark ? 0.14 : 0.1) };
 }
 
+/** Black or white, whichever reads better on a user-chosen colour (one of them always reaches 4.5:1). */
+export function textOn(color: string): '#000' | '#fff' {
+  return !parseHex(color) || contrast('#000000', color) >= contrast('#ffffff', color) ? '#000' : '#fff';
+}
+
 export const WORLD_VARS = (['dark', 'light'] as const).flatMap((t) => ['primary', 'fill', 'on', 'soft'].map((k) => `--world-${k}-${t}`));
 
 /** Sets (or, with no usable accent, clears) the --world-* variables that tokens.css reads. */

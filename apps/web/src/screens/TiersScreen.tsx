@@ -1,3 +1,4 @@
+import { textOn } from '../accent';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api, q } from '../api';
@@ -24,7 +25,7 @@ export function TiersScreen({ w }: { w: string }) {
       <div className="ladder">
         {[...(ladder.data?.tiers ?? [])].reverse().map((t) => (
           <div className="tier" key={t.id}>
-            <b style={{ background: t.color ?? '#9aa0b8' }} title={t.description}>{t.name}</b>
+            <b style={{ background: t.color ?? '#9aa0b8', color: textOn(t.color ?? '#9aa0b8') }} title={t.description}>{t.name}</b>
             <div>{t.entries.length === 0 && <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>—</span>}{t.entries.map((e) => <a key={e.id} className="entry" href={`#/w/${w}/p/${e.slug}`}>{e.title}<span className="muted" style={{ fontSize: 'var(--text-2xs)' }}>{e.type}</span></a>)}</div>
           </div>
         ))}

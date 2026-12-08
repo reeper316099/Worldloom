@@ -19,6 +19,7 @@ import { api, q, type Hit, type World } from '../api';
 import { scrollBehavior } from '../motion';
 import { docToMd, mdToDoc, type PMNode } from './markdown';
 import { Directive, FencedCode, LinkMark, Macro, MacroBlock, RawBlock, Spacing, WikiLink, directiveContext } from './nodes';
+import { Icon } from '../components/Icon';
 
 interface Cmd { id: string; label: string; hint: string; icon: string; keywords?: string; group?: string; shortcut?: string; run: (e: Editor) => void }
 
@@ -321,7 +322,7 @@ export function BlockEditor({ value, onChange, world, w, spell }: { value: strin
               <button type="button" role="menuitem" onClick={blockAction((e, pos) => { const n = e.state.doc.nodeAt(pos); if (n) e.chain().focus().insertContentAt(pos + n.nodeSize, { ...n.toJSON(), attrs: { ...n.attrs, gap: null } }).run(); })}>⧉ Duplicate</button>
               <button type="button" role="menuitem" onClick={blockAction((e, pos) => moveBlock(e, pos, -1))}>↑ Move up</button>
               <button type="button" role="menuitem" onClick={blockAction((e, pos) => moveBlock(e, pos, 1))}>↓ Move down</button>
-              <button type="button" role="menuitem" className="danger" onClick={blockAction((e, pos) => { const n = e.state.doc.nodeAt(pos); if (n) e.chain().focus().deleteRange({ from: pos, to: pos + n.nodeSize }).run(); })}>🗑 Delete</button>
+              <button type="button" role="menuitem" className="danger" onClick={blockAction((e, pos) => { const n = e.state.doc.nodeAt(pos); if (n) e.chain().focus().deleteRange({ from: pos, to: pos + n.nodeSize }).run(); })}><Icon name="trash" size={13} /> Delete</button>
             </>
           ) : TURN_INTO.map(([id, label]) => (
             <button type="button" role="menuitem" key={id} onClick={blockAction((e, pos) => turnInto(e, pos, id, world?.sources[0]?.id ?? 'wn'))}>{label}</button>
@@ -354,7 +355,7 @@ export function BlockEditor({ value, onChange, world, w, spell }: { value: strin
                   const text = editor.state.doc.textBetween(from, to, ' ');
                   editor.chain().focus().insertContentAt({ from, to }, { type: 'wikiLink', attrs: { raw: `[[${text}]]` } }).run();
                 }}>[[ ]]</button>
-                <button type="button" aria-label="Web link" title="Web link" className={editor.isActive('link') ? 'on' : ''} onClick={() => setLinking((editor.getAttributes('link').href as string | undefined) ?? '')}>🔗</button>
+                <button type="button" aria-label="Web link" title="Web link" className={editor.isActive('link') ? 'on' : ''} onClick={() => setLinking((editor.getAttributes('link').href as string | undefined) ?? '')}><Icon name="link" size={14} /></button>
               </>
             )}
           </div>

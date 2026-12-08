@@ -4,6 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { api, type Folder, type WorldSummary } from '../api';
 import { useApp } from '../store';
 import { askConfirm } from './Confirm';
+import { Icon } from './Icon';
 
 export const ALL = '__all';
 export const UNFILED = '__unfiled';
@@ -92,7 +93,7 @@ export function FolderTree({ folders, worlds, selected, onSelect }: { folders: F
           <span className="ft-actions">
             <button type="button" title="New subfolder" aria-label={`New folder inside ${f.name}`} onClick={() => void create(f.id)}>＋</button>
             <button type="button" title="Rename" aria-label={`Rename ${f.name}`} onClick={() => setEditing(f.id)}>✎</button>
-            <button type="button" title="Delete folder" aria-label={`Delete ${f.name}`} onClick={() => void remove(f)}>🗑</button>
+            <button type="button" title="Delete folder" aria-label={`Delete ${f.name}`} onClick={() => void remove(f)}><Icon name="trash" size={13} /></button>
           </span>
         </div>
         {kids.length > 0 && isOpen && <ul role="group">{kids.map((k) => node(k, depth + 1))}</ul>}

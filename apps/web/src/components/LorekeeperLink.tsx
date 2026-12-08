@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api, q, type LkLink } from '../api';
+import { Icon } from './Icon';
 
 interface LkEntry { id: string; title: string; library?: string; current: number | null; consumedUpTo: number | null; totalUnits: number | null }
 export const useLorekeeper = () => useQuery({ queryKey: ['lk-config'], queryFn: () => api.get<{ enabled: boolean; baseUrl: string; hasToken: boolean }>('/integrations/lorekeeper') });
@@ -15,7 +16,7 @@ export function LorekeeperLink({ link, onChange }: { link?: LkLink; onChange: (l
   if (link) {
     return (
       <div className="row muted" style={{ fontSize: 'var(--text-sm)', flexWrap: 'wrap', marginTop: 6 }}>
-        <span>🔗 Lorekeeper: <b>{link.title ?? link.entryId}</b></span>
+        <span><Icon name="link" size={13} /> Lorekeeper: <b>{link.title ?? link.entryId}</b></span>
         <select aria-label="Progress field" style={{ width: 'auto' }} value={link.field} onChange={(e) => onChange({ ...link, field: e.target.value as LkLink['field'] })}>
           <option value="current">where I am (current)</option><option value="consumedUpTo">how far my recap goes</option>
         </select>
@@ -25,7 +26,7 @@ export function LorekeeperLink({ link, onChange }: { link?: LkLink; onChange: (l
   }
   return (
     <div style={{ marginTop: 6 }}>
-      {!open ? <button className="btn ghost" onClick={() => setOpen(true)}>🔗 Link to Lorekeeper entry…</button> : (
+      {!open ? <button className="btn ghost" onClick={() => setOpen(true)}><Icon name="link" size={14} />Link to Lorekeeper entry…</button> : (
         <div style={{ display: 'grid', gap: 6, maxWidth: 420 }}>
           <input aria-label="Search Lorekeeper" autoFocus placeholder="Search your Lorekeeper library…" value={text} onChange={(e) => setText(e.target.value)} />
           {res.error && <div className="warn" role="alert">{(res.error as Error).message}</div>}
