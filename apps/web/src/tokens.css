@@ -1,0 +1,77 @@
+/*
+ * Design tokens ("Lantern"): every colour, size, radius, shadow and timing the app uses.
+ * Components use these names, never literal values. test/contrast.test.ts reads this file
+ * and fails if a text colour stops being readable on its background.
+ * The --world-* values are set from a world's accent by accent.ts; the fallbacks are the default accent.
+ */
+:root {
+  /* spacing (4px steps) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 40px;
+
+  /* type */
+  --font-ui: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-read: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Literata Variable', Georgia, serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --text-2xs: .72rem; --text-xs: .8rem; --text-sm: .875rem; --text-md: 1rem; --text-read: 1.05rem;
+  --text-lg: 1.15rem; --text-xl: 1.35rem; --text-2xl: 1.65rem; --text-3xl: 2.15rem;
+  --leading-tight: 1.25; --leading-body: 1.55; --leading-read: 1.75;
+  --fs: 15px; --pad: 1; /* base size and padding scale, changed by density */
+
+  /* shape */
+  --radius-xs: 6px; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-pill: 999px;
+
+  /* motion */
+  --dur-fast: 130ms; --dur: 180ms; --ease: cubic-bezier(.2, .7, .3, 1);
+
+  /* stacking */
+  --z-sticky: 20; --z-popover: 30; --z-hover: 40; --z-overlay: 50; --z-toast: 60; --z-confirm: 70; --z-skip: 100;
+}
+
+:root, [data-theme='dark'] {
+  --bg: #13121a; --sidebar: #0e0d14; --surface: #1c1a26; --surface-2: #252333; --surface-3: #302d41; --border: #33304a;
+  --text: #edeaf6; --text-muted: #aba6c2; --hover: rgb(255 255 255 / .06); --scroll-thumb: #4a4666;
+  /* accent: --primary for text and lines, --primary-fill behind --on-primary text */
+  --primary: var(--world-primary-dark, #957bff); --primary-fill: var(--world-fill-dark, #a18aff);
+  --on-primary: var(--world-on-dark, #0c0c11); --primary-soft: var(--world-soft-dark, #2f2a44);
+  --secondary: #4cc3f7; --accent: #f0a5ff;
+  --success: #5fd6a0; --warning: #f2bd5c; --danger: #ff8798;
+  /* elevation: 0 flat, then sm, md, lg and the glow on the main action */
+  --shadow-sm: 0 1px 2px rgb(10 6 30 / .3), 0 4px 12px rgb(10 6 30 / .18);
+  --shadow-md: 0 4px 10px rgb(10 6 30 / .26), 0 14px 32px rgb(10 6 30 / .3);
+  --shadow-lg: 0 10px 24px rgb(10 6 30 / .36), 0 28px 64px rgb(10 6 30 / .46);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f3f1f8; --sidebar: #ebe8f3; --surface: #fefdff; --surface-2: #f1eef8; --surface-3: #e5e1f0; --border: #d8d3e8;
+  --text: #1f1b2e; --text-muted: #57516e; --hover: rgb(40 24 90 / .06); --scroll-thumb: #bdb6d6;
+  --primary: var(--world-primary-light, #633dff); --primary-fill: var(--world-fill-light, #6c48ff);
+  --on-primary: var(--world-on-light, #ffffff); --primary-soft: var(--world-soft-light, #efebff);
+  --secondary: #0a6491; --accent: #9d1fb0;
+  --success: #176c48; --warning: #815200; --danger: #ad2740;
+  --shadow-sm: 0 1px 2px rgb(48 32 96 / .1), 0 4px 12px rgb(48 32 96 / .08);
+  --shadow-md: 0 4px 10px rgb(48 32 96 / .1), 0 14px 32px rgb(48 32 96 / .13);
+  --shadow-lg: 0 10px 24px rgb(48 32 96 / .14), 0 28px 64px rgb(48 32 96 / .2);
+  color-scheme: light;
+}
+
+/* shared recipes built from the roles above */
+:root {
+  --gradient-primary: linear-gradient(135deg, var(--primary-fill), var(--primary));
+  --gradient-surface: linear-gradient(180deg, var(--primary-soft), transparent);
+  --glow-accent: 0 0 0 1px var(--primary), 0 0 20px var(--primary-soft);
+}
+
+[data-read='serif'] { --font-read: 'Literata Variable', Georgia, serif; }
+[data-density='compact'] { --pad: .6; --fs: 14px; }
+
+/* scrollbars: thin and themed; engines without ::-webkit-scrollbar use the standard properties */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); background-clip: padding-box; border: 3px solid transparent; border-radius: var(--radius-pill); }
+}
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+}

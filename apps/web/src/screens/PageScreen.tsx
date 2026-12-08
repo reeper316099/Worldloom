@@ -99,7 +99,7 @@ export function PageScreen({ w, ref_ }: { w: string; ref_: string }) {
             </div>
             {mode === 'author' && (
               <div className="card"><h4>History</h4>
-                {hist.data?.slice(0, 5).map((h) => <div key={h.ts} className="muted" style={{ fontSize: '.8rem' }}>{new Date(h.ts).toLocaleString()} — {h.name ?? h.summary}</div>)}
+                {hist.data?.slice(0, 5).map((h) => <div key={h.ts} className="muted" style={{ fontSize: 'var(--text-xs)' }}>{new Date(h.ts).toLocaleString()} — {h.name ?? h.summary}</div>)}
               </div>
             )}
           </div>

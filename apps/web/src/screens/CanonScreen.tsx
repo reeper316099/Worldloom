@@ -64,7 +64,7 @@ export function CanonScreen({ w }: { w: string }) {
 
       <section className="card" style={{ marginBottom: 20, display: 'grid', gap: 10 }}>
         <div className="row"><h3 style={{ margin: 0 }} className="grow">Sources</h3><SaveBtn s={sources} /></div>
-        <div className="muted" style={{ fontSize: '.8rem' }}>Save continuities first if a source needs a new one.</div>
+        <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>Save continuities first if a source needs a new one.</div>
         {sources.items.map((s, i) => (
           <div className="card" style={{ padding: 10 }} key={s.id}>
             <div className="row" style={{ flexWrap: 'wrap' }}>

@@ -90,7 +90,7 @@ export function WikiImport({ w, types }: { w: string; types: EntityType[] }) {
           <div className="wiki-list">{preview.items.map((i) => <div key={i.title} className="muted"><b>{i.action}</b> · {i.title} ({typeName(i.type)})</div>)}</div>
         </div>
       )}
-      <div className="muted" style={{ fontSize: '.8rem' }}>Images and citations are not carried over, and imported pages have no spoiler gates yet. A backup is taken first, and the import can be undone from the message that follows (added fields stay).</div>
+      <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>Images and citations are not carried over, and imported pages have no spoiler gates yet. A backup is taken first, and the import can be undone from the message that follows (added fields stay).</div>
     </section>
   );
 }

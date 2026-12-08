@@ -59,7 +59,7 @@ export function CodeEditor(props: { apiRef?: React.MutableRefObject<{ wrap: (ope
           autocompletion({ override: [links, slash] }),
           keymap.of([...defaultKeymap, ...historyKeymap]),
           EditorView.updateListener.of((u) => { if (u.docChanged) cb.current(u.state.doc.toString()); }),
-          EditorView.theme({ '&': { color: 'var(--text)', fontSize: '14px' }, '.cm-gutters': { background: 'transparent', color: 'var(--text-muted)', border: 0 }, '.cm-cursor': { borderLeftColor: 'var(--text)' }, '.cm-activeLine': { background: 'transparent' }, '.cm-tooltip': { background: 'var(--surface)', border: '1px solid var(--border)', color: 'var(--text)' }, '.cm-tooltip-autocomplete ul li[aria-selected]': { background: 'var(--primary)', color: '#fff' } }),
+          EditorView.theme({ '&': { color: 'var(--text)', fontSize: '14px' }, '.cm-gutters': { background: 'transparent', color: 'var(--text-muted)', border: 0 }, '.cm-cursor': { borderLeftColor: 'var(--text)' }, '.cm-activeLine': { background: 'transparent' }, '.cm-tooltip': { background: 'var(--surface)', border: '1px solid var(--border)', color: 'var(--text)' }, '.cm-tooltip-autocomplete ul li[aria-selected]': { background: 'var(--primary-fill)', color: 'var(--on-primary)' } }),
         ],
       }),
     });

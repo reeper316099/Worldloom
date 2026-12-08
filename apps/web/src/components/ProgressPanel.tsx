@@ -35,10 +35,10 @@ export function ProgressPanel({ w, world }: { w: string; world: World }) {
   return (
     <section className="card" aria-label="My progress">
       <h4>My progress</h4>
-      <div className="muted" style={{ fontSize: '.8rem', marginBottom: 8 }}>
+      <div className="muted" style={{ fontSize: 'var(--text-xs)', marginBottom: 8 }}>
         {mode === 'reader' ? 'Reader mode: anything beyond this is hidden.' : 'Author mode shows everything; switch to reader mode to apply this.'}
       </div>
-      {unset.length > 0 && <div className="callout warn" style={{ marginBottom: 8, fontSize: '.82rem' }}>Not set: {unset.map((s) => s.name).join(', ')}. Gated content for these is hidden.</div>}
+      {unset.length > 0 && <div className="callout warn" style={{ marginBottom: 8, fontSize: 'var(--text-xs)' }}>Not set: {unset.map((s) => s.name).join(', ')}. Gated content for these is hidden.</div>}
       <div style={{ display: 'grid', gap: 8 }}>
         {world.sources.map((s) => (
           <label className="f" key={s.id}>{s.name} · {s.units.label}{s.units.count ? ` (of ${s.units.count})` : ''}
@@ -54,7 +54,7 @@ export function ProgressPanel({ w, world }: { w: string; world: World }) {
             </select>
           </label>
         )}
-        {implied.length > 0 && <div className="muted" style={{ fontSize: '.78rem' }}>Implies at least: {implied.join(' · ')} (lowest for non-primary sources)</div>}
+        {implied.length > 0 && <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>Implies at least: {implied.join(' · ')} (lowest for non-primary sources)</div>}
         {lk.data?.enabled && linked.length > 0 && (
           <div className="row" style={{ flexWrap: 'wrap' }}>
             <button className="btn" onClick={() => void sync()}>🔗 Sync from Lorekeeper</button>
@@ -63,7 +63,7 @@ export function ProgressPanel({ w, world }: { w: string; world: World }) {
         )}
         <label className="row"><input type="checkbox" style={{ width: 'auto' }} checked={p.showAll} onChange={(e) => save.mutate({ showAll: e.target.checked })} /> Show all spoilers</label>
         {p.revealed.length > 0 && (
-          <div className="row muted" style={{ fontSize: '.8rem' }}>
+          <div className="row muted" style={{ fontSize: 'var(--text-xs)' }}>
             <span className="grow">{p.revealed.length} item(s) revealed individually</span>
             <button className="btn" onClick={() => clear.mutate()}>Re-hide all</button>
           </div>

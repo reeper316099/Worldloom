@@ -25,7 +25,7 @@ export function CompareManyScreen({ w }: { w: string }) {
   return (
     <>
       <div className="row" style={{ marginBottom: 12, flexWrap: 'wrap' }}>
-        <h1 className="title grow" style={{ fontSize: '1.6rem' }}>Compare</h1>
+        <h1 className="title grow" style={{ fontSize: 'var(--text-2xl)' }}>Compare</h1>
         <div style={{ width: 260 }}>{ids.length < 5 && <PagePicker w={w} placeholder={ids.length ? 'Add another (max 5)…' : 'Pick pages to compare…'} onPick={add} />}</div>
       </div>
       {ids.length < 2 && <div className="card muted">Pick two to five pages. Switch continuity in the top bar to compare canon versions.</div>}

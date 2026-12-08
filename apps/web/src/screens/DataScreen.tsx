@@ -54,7 +54,7 @@ export function DataScreen({ w }: { w: string }) {
   };
   return (
     <>
-      <h1 className="title" style={{ fontSize: '1.6rem' }}>Import, export & security</h1>
+      <h1 className="title" style={{ fontSize: 'var(--text-2xl)' }}>Import, export & security</h1>
       <EncryptionCard w={w} />
       <SyncCard w={w} />
       <section className="card" style={{ marginBottom: 16, display: 'grid', gap: 10 }}>
@@ -63,7 +63,7 @@ export function DataScreen({ w }: { w: string }) {
           <label className="row"><input type="checkbox" style={{ width: 'auto' }} checked={spoilers} onChange={(e) => setSpoilers(e.target.checked)} />Include spoilers</label>
           <label className="row"><input type="checkbox" style={{ width: 'auto' }} checked={player} onChange={(e) => setPlayer(e.target.checked)} />Player view (hide DM-only)</label>
         </div>
-        <div className="muted" style={{ fontSize: '.85rem' }}>{spoilers ? 'Everything, including gated content, is exported.' : 'Only what you can see at your current progress is exported; gated titles are masked.'}</div>
+        <div className="muted" style={{ fontSize: 'var(--text-sm)' }}>{spoilers ? 'Everything, including gated content, is exported.' : 'Only what you can see at your current progress is exported; gated titles are masked.'}</div>
         <div className="row" style={{ flexWrap: 'wrap' }}>
           <button className="btn" onClick={() => void exp('json')}>JSON backup</button>
           <button className="btn" onClick={() => void exp('markdown')}>Markdown vault (.zip)</button>
@@ -89,10 +89,10 @@ export function DataScreen({ w }: { w: string }) {
         {prev && (
           <div>
             <div className="chips" style={{ marginBottom: 8 }}>{Object.entries(prev.counts).map(([k, n]) => <span className="chip" key={k}>{k}: {n}</span>)}</div>
-            <div style={{ maxHeight: 260, overflow: 'auto' }}>{prev.items.map((i, k) => <div key={k} className="muted" style={{ fontSize: '.85rem' }}><b>{i.action}</b> · {i.title || '(untitled)'} <span>({i.type || 'no type'})</span>{i.warnings.map((x, j) => <span key={j} className="warn"> · {x}</span>)}</div>)}</div>
+            <div style={{ maxHeight: 260, overflow: 'auto' }}>{prev.items.map((i, k) => <div key={k} className="muted" style={{ fontSize: 'var(--text-sm)' }}><b>{i.action}</b> · {i.title || '(untitled)'} <span>({i.type || 'no type'})</span>{i.warnings.map((x, j) => <span key={j} className="warn"> · {x}</span>)}</div>)}</div>
           </div>
         )}
-        <div className="muted" style={{ fontSize: '.8rem' }}>A zip backup is taken automatically before every import, and the whole import can be undone from the toast.</div>
+        <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>A zip backup is taken automatically before every import, and the whole import can be undone from the toast.</div>
       </section>
     </>
   );
@@ -119,7 +119,7 @@ function EncryptionCard({ w }: { w: string }) {
       <h3 style={{ margin: 0 }}>Encryption {enc ? '🔒 on' : 'off'}</h3>
       {!enc ? (
         <>
-          <div className="muted" style={{ fontSize: '.85rem' }}>Encrypts every file of this world at rest (AES-256-GCM, scrypt key). There is no recovery: a forgotten passphrase means the data is gone. File names no longer reveal page titles. Exports you make are not encrypted unless you seal them.</div>
+          <div className="muted" style={{ fontSize: 'var(--text-sm)' }}>Encrypts every file of this world at rest (AES-256-GCM, scrypt key). There is no recovery: a forgotten passphrase means the data is gone. File names no longer reveal page titles. Exports you make are not encrypted unless you seal them.</div>
           <div className="row" style={{ flexWrap: 'wrap' }}>
             <input aria-label="Passphrase" type="password" autoComplete="new-password" placeholder="Passphrase (8+ characters)" style={{ maxWidth: 260 }} value={pass} onChange={(e) => setPass(e.target.value)} />
             <input aria-label="Repeat passphrase" type="password" autoComplete="new-password" placeholder="Repeat passphrase" style={{ maxWidth: 260 }} value={pass2} onChange={(e) => setPass2(e.target.value)} />

@@ -16,7 +16,7 @@ export function TiersScreen({ w }: { w: string }) {
   return (
     <>
       <div className="row" style={{ marginBottom: 12, flexWrap: 'wrap' }}>
-        <h1 className="title grow" style={{ fontSize: '1.6rem' }}>Power tiers</h1>
+        <h1 className="title grow" style={{ fontSize: 'var(--text-2xl)' }}>Power tiers</h1>
         {systems.data && systems.data.length > 1 && <select aria-label="Tier system" style={{ width: 'auto' }} value={id} onChange={(e) => setSys(e.target.value)}>{systems.data.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>}
         {world && world.arcs.length > 0 && <select aria-label="As of arc" style={{ width: 'auto' }} value={arc} onChange={(e) => setArc(e.target.value)}><option value="">Current</option>{[...world.arcs].sort((a, b) => a.order - b.order).map((a) => <option key={a.id} value={a.id}>As of: {a.name}</option>)}</select>}
       </div>
@@ -25,11 +25,11 @@ export function TiersScreen({ w }: { w: string }) {
         {[...(ladder.data?.tiers ?? [])].reverse().map((t) => (
           <div className="tier" key={t.id}>
             <b style={{ background: t.color ?? '#9aa0b8' }} title={t.description}>{t.name}</b>
-            <div>{t.entries.length === 0 && <span className="muted" style={{ fontSize: '.8rem' }}>—</span>}{t.entries.map((e) => <a key={e.id} className="entry" href={`#/w/${w}/p/${e.slug}`}>{e.title}<span className="muted" style={{ fontSize: '.7rem' }}>{e.type}</span></a>)}</div>
+            <div>{t.entries.length === 0 && <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>—</span>}{t.entries.map((e) => <a key={e.id} className="entry" href={`#/w/${w}/p/${e.slug}`}>{e.title}<span className="muted" style={{ fontSize: 'var(--text-2xs)' }}>{e.type}</span></a>)}</div>
           </div>
         ))}
       </div>
-      <p className="muted" style={{ fontSize: '.8rem' }}>Placements come from each page's tier field (per continuity, with optional reveal gates and arc history). Choose an arc to see where everyone stood then.</p>
+      <p className="muted" style={{ fontSize: 'var(--text-xs)' }}>Placements come from each page's tier field (per continuity, with optional reveal gates and arc history). Choose an arc to see where everyone stood then.</p>
     </>
   );
 }

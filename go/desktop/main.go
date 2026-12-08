@@ -238,7 +238,7 @@ func main() {
 		Height:           st.Height,
 		MinWidth:         720,
 		MinHeight:        520,
-		BackgroundColour: &options.RGBA{R: 13, G: 14, B: 20, A: 255},
+		BackgroundColour: &options.RGBA{R: 19, G: 18, B: 26, A: 255},
 		StartHidden:      true,
 		Menu:             appMenu,
 		AssetServer:      &assetserver.Options{Handler: http.Handler(app)},

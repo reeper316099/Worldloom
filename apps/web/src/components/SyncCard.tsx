@@ -13,12 +13,12 @@ function PlanView({ plan }: { plan: Plan }) {
   const rows = plan.items.filter((i) => i.action !== 'unchanged');
   return (
     <div style={{ display: 'grid', gap: 6 }}>
-      {plan.origin && <div className="muted" style={{ fontSize: '.85rem' }}>From “{plan.origin.worldName}” · {new Date(plan.origin.exportedAt).toLocaleString()}{plan.includesSpoilers === false ? ' · spoilers removed (existing pages are never overwritten)' : ''}</div>}
+      {plan.origin && <div className="muted" style={{ fontSize: 'var(--text-sm)' }}>From “{plan.origin.worldName}” · {new Date(plan.origin.exportedAt).toLocaleString()}{plan.includesSpoilers === false ? ' · spoilers removed (existing pages are never overwritten)' : ''}</div>}
       <div className="chips">{Object.entries(plan.counts).map(([k, n]) => <span key={k} className="chip">{k}: {n}</span>)}
         {plan.extras && (plan.extras.relations || plan.extras.events || plan.extras.types) ? <span className="chip">+{plan.extras.relations} relations, {plan.extras.events} events, {plan.extras.types} types</span> : null}</div>
       <div style={{ maxHeight: 240, overflow: 'auto' }}>
         {rows.length === 0 && <div className="muted">Nothing to merge — already in sync.</div>}
-        {rows.map((i) => <div key={i.id} style={{ fontSize: '.85rem' }}><b className={i.action === 'conflict' ? 'warn' : ''}>{i.action}</b> · {i.title} <span className="muted">({i.type}){i.note ? ` — ${i.note}` : ''}</span></div>)}
+        {rows.map((i) => <div key={i.id} style={{ fontSize: 'var(--text-sm)' }}><b className={i.action === 'conflict' ? 'warn' : ''}>{i.action}</b> · {i.title} <span className="muted">({i.type}){i.note ? ` — ${i.note}` : ''}</span></div>)}
       </div>
     </div>
   );
@@ -63,7 +63,7 @@ export function SyncCard({ w }: { w: string }) {
   return (
     <section className="card" style={{ marginBottom: 16, display: 'grid', gap: 12 }}>
       <h3 style={{ margin: 0 }}>Share & sync</h3>
-      <div className="muted" style={{ fontSize: '.85rem' }}>No cloud: bundles are plain files you hand over yourself, and folder sync just reads and writes one file in a folder you pick (Dropbox, iCloud, a USB stick…). Your reading progress is never included. Edits to the same page on both sides are never lost: the other version is saved as a “sync-conflict” page.</div>
+      <div className="muted" style={{ fontSize: 'var(--text-sm)' }}>No cloud: bundles are plain files you hand over yourself, and folder sync just reads and writes one file in a folder you pick (Dropbox, iCloud, a USB stick…). Your reading progress is never included. Edits to the same page on both sides are never lost: the other version is saved as a “sync-conflict” page.</div>
       <label className="f">Passphrase for bundles / sync file (optional; required for encrypted worlds)
         <input type="password" autoComplete="off" value={pass} onChange={(e) => setPass(e.target.value)} />
       </label>
@@ -76,7 +76,7 @@ export function SyncCard({ w }: { w: string }) {
       <div style={{ display: 'grid', gap: 8 }}>
         <h4 style={{ margin: 0 }}>Share a bundle</h4>
         <label className="row"><input type="checkbox" style={{ width: 'auto' }} checked={spoilers} onChange={(e) => setSpoilers(e.target.checked)} />Include spoilers (everything — for syncing your own machines)</label>
-        <div className="muted" style={{ fontSize: '.8rem' }}>{spoilers ? 'Everything, including gated content, goes into the file.' : 'Safe to share with someone further behind: only what you can see at your progress is included.'}</div>
+        <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>{spoilers ? 'Everything, including gated content, goes into the file.' : 'Safe to share with someone further behind: only what you can see at your progress is included.'}</div>
         <div><button className="btn" disabled={busy} onClick={() => void exportBundle()}>Create bundle file…</button></div>
       </div>
 
@@ -95,7 +95,7 @@ export function SyncCard({ w }: { w: string }) {
           {window.worldloomDesktop?.chooseFolder && <button className="btn" onClick={() => void choose()}>Choose…</button>}
         </div>
         <div className="row"><button className="btn" disabled={!folder || busy} onClick={() => void folderCheck()}>Check</button><button className="btn primary" disabled={!folder || busy} onClick={() => void folderSync()}>Sync now</button></div>
-        <div className="muted" style={{ fontSize: '.8rem' }}>The sync file contains your whole world including spoilers. On another machine use “Join synced world…” on the home screen.</div>
+        <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>The sync file contains your whole world including spoilers. On another machine use “Join synced world…” on the home screen.</div>
         {folderPlan && <PlanView plan={folderPlan} />}
       </div>
     </section>

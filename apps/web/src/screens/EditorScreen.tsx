@@ -178,14 +178,14 @@ function Editor({ w, page }: { w: string; page: RawPage }) {
           <hr style={{ width: '100%', border: 0, borderTop: '1px solid var(--border)' }} />
           {world && (
             <fieldset style={{ border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)', padding: 8, display: 'grid', gap: 6 }}>
-              <legend className="muted" style={{ fontSize: '.8rem' }}>Spoiler gate (whole page)</legend>
+              <legend className="muted" style={{ fontSize: 'var(--text-xs)' }}>Spoiler gate (whole page)</legend>
               <RevealPicker world={world} value={reveal} label="Page gate" onChange={(r) => { touch(); setReveal(r); }} />
               <label className="row"><input type="checkbox" style={{ width: 'auto' }} checked={dmOnly} onChange={(e) => { touch(); setDmOnly(e.target.checked); }} />DM-only (hidden in player view)</label>
             </fieldset>
           )}
           {world && world.continuities.length > 1 && (
             <fieldset style={{ border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)', padding: 8 }}>
-              <legend className="muted" style={{ fontSize: '.8rem' }}>Applies to</legend>
+              <legend className="muted" style={{ fontSize: 'var(--text-xs)' }}>Applies to</legend>
               <label className="row"><input type="checkbox" style={{ width: 'auto' }} checked={applies === 'all'} onChange={(e) => { touch(); setApplies(e.target.checked ? 'all' : world.continuities.map((c) => c.id)); }} />All continuities</label>
               {applies !== 'all' && world.continuities.map((c) => (
                 <label className="row" key={c.id}><input type="checkbox" style={{ width: 'auto' }} checked={applies.includes(c.id)} onChange={(e) => { touch(); setApplies(e.target.checked ? [...applies, c.id] : applies.filter((x) => x !== c.id)); }} />{c.name}</label>
@@ -236,7 +236,7 @@ function PerContinuity({ def, raw, world, onChange }: { def: FieldDef; raw: unkn
     : <input aria-label={label} value={value} onChange={(e) => on(e.target.value)} />;
   return (
     <fieldset style={{ border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)', padding: 8, display: 'grid', gap: 6 }}>
-      <legend className="muted" style={{ fontSize: '.8rem' }}>{def.label} · per continuity</legend>
+      <legend className="muted" style={{ fontSize: 'var(--text-xs)' }}>{def.label} · per continuity</legend>
       <RevealPicker world={world} value={revealOf(w)} label={`${def.label} gate`} onChange={(r) => onChange(withReveal(w, r) as Wrapped | string)} />
       <label className="f">Default{input(asText(w.value), (v) => set({ value: v }), `${def.label} default`)}</label>
       {continuities.map((c) => (

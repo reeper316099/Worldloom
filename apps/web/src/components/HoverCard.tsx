@@ -28,8 +28,8 @@ export function useHoverCards(w: string) {
   const node = card && (
     <div className="hovercard" role="tooltip" style={{ left: card.x, top: card.y }}>
       <div className="row"><strong>{card.c.title}</strong><span className="grow" /><span className="badge">{card.c.typeName}</span></div>
-      {card.c.rows?.slice(0, 3).map((r) => <div key={r.key} className="muted" style={{ fontSize: '.8rem' }}>{r.label}: {Array.isArray(r.value) ? r.value.join(', ') : String(r.value)}</div>)}
-      {card.c.excerpt && <p style={{ margin: '6px 0 0', fontSize: '.88rem' }}>{card.c.excerpt}</p>}
+      {card.c.rows?.slice(0, 3).map((r) => <div key={r.key} className="muted" style={{ fontSize: 'var(--text-xs)' }}>{r.label}: {Array.isArray(r.value) ? r.value.join(', ') : String(r.value)}</div>)}
+      {card.c.excerpt && <p style={{ margin: '6px 0 0', fontSize: 'var(--text-sm)' }}>{card.c.excerpt}</p>}
     </div>
   );
   return { handlers: { onMouseOver: onOver, onMouseOut: onOut }, node };

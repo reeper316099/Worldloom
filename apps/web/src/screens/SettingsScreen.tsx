@@ -22,12 +22,12 @@ function LorekeeperCard() {
   return (
     <section className="card" style={{ display: 'grid', gap: 8 }}>
       <h3 style={{ margin: 0 }}>Lorekeeper link</h3>
-      <div className="muted" style={{ fontSize: '.85rem' }}>Optional. Reads your reading/watching progress from your Lorekeeper app's local API to move your spoiler progress forward. Off by default; only local addresses are ever contacted (nothing leaves your computer).</div>
+      <div className="muted" style={{ fontSize: 'var(--text-sm)' }}>Optional. Reads your reading/watching progress from your Lorekeeper app's local API to move your spoiler progress forward. Off by default; only local addresses are ever contacted (nothing leaves your computer).</div>
       <label className="row"><input type="checkbox" style={{ width: 'auto' }} checked={on} onChange={(e) => setEnabled(e.target.checked)} />Enable</label>
       <label className="f">Lorekeeper API address<input value={base} onChange={(e) => setUrl(e.target.value)} placeholder="http://127.0.0.1:4317" /></label>
       <label className="f">API token {cfg.data?.hasToken && <span className="muted">(saved — leave blank to keep)</span>}<input type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} /></label>
       <div className="row"><button className="btn primary" onClick={() => void save()}>Save</button><button className="btn" onClick={() => void test()}>Test connection</button></div>
-      <div className="muted" style={{ fontSize: '.8rem' }}>Lorekeeper's dev server listens on port 4317 with token <code>dev-token</code> by default. The packaged Lorekeeper app picks a random port and token on each launch, so use its dev mode (or a fixed PORT/LOREKEEPER_TOKEN) for this link.</div>
+      <div className="muted" style={{ fontSize: 'var(--text-xs)' }}>Lorekeeper's dev server listens on port 4317 with token <code>dev-token</code> by default. The packaged Lorekeeper app picks a random port and token on each launch, so use its dev mode (or a fixed PORT/LOREKEEPER_TOKEN) for this link.</div>
     </section>
   );
 }
@@ -41,7 +41,7 @@ export function SettingsScreen() {
   const desktop = window.worldloomDesktop;
   return (
     <>
-      <h1 className="title" style={{ fontSize: '1.6rem' }}>Settings</h1>
+      <h1 className="title" style={{ fontSize: 'var(--text-2xl)' }}>Settings</h1>
       <div style={{ display: 'grid', gap: 16, maxWidth: 640 }}>
         <section className="card" style={{ display: 'grid', gap: 10 }}>
           <h3 style={{ margin: 0 }}>Appearance</h3>
@@ -51,7 +51,7 @@ export function SettingsScreen() {
         <section className="card" style={{ display: 'grid', gap: 10 }}>
           <h3 style={{ margin: 0 }}>Spoilers</h3>
           <label className="row"><input type="checkbox" style={{ width: 'auto' }} checked={!!s.data?.hideTitles} onChange={(e) => void set({ hideTitles: e.target.checked })} />Hide titles of gated pages (otherwise shown greyed out)</label>
-          <div className="muted" style={{ fontSize: '.85rem' }}>Exports always mask gated titles.</div>
+          <div className="muted" style={{ fontSize: 'var(--text-sm)' }}>Exports always mask gated titles.</div>
         </section>
         <section className="card" style={{ display: 'grid', gap: 8 }}>
           <h3 style={{ margin: 0 }}>Security</h3>
@@ -66,8 +66,8 @@ export function SettingsScreen() {
           <h3 style={{ margin: 0 }}>Data</h3>
           <div><span className="muted">Data folder:</span> <code>{info.data?.dataDir}</code></div>
           {desktop ? <div className="row"><button className="btn" onClick={() => void desktop.revealDataDir()}>Show in file manager</button><button className="btn" onClick={() => void desktop.chooseDataDir()}>Change folder…</button></div>
-            : <div className="muted" style={{ fontSize: '.85rem' }}>Set WORLDLOOM_DATA_DIR before launching to use another folder.</div>}
-          <div className="muted" style={{ fontSize: '.85rem' }}>Worlds are plain Markdown and JSON files; rolling zip backups live in <code>backups/</code>.</div>
+            : <div className="muted" style={{ fontSize: 'var(--text-sm)' }}>Set WORLDLOOM_DATA_DIR before launching to use another folder.</div>}
+          <div className="muted" style={{ fontSize: 'var(--text-sm)' }}>Worlds are plain Markdown and JSON files; rolling zip backups live in <code>backups/</code>.</div>
         </section>
       </div>
     </>

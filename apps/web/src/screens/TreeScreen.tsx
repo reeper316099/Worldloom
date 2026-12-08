@@ -22,7 +22,7 @@ export function TreeScreen({ w }: { w: string }) {
   return (
     <>
       <div className="row" style={{ marginBottom: 12 }}>
-        <h1 className="title grow" style={{ fontSize: '1.6rem' }}>Trees & hierarchies</h1>
+        <h1 className="title grow" style={{ fontSize: 'var(--text-2xl)' }}>Trees & hierarchies</h1>
         <select aria-label="Tree source" style={{ width: 'auto' }} value={sel} onChange={(e) => setChoice(e.target.value)}>
           <optgroup label="Parent pointer (child → parent)">{sources.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}</optgroup>
           <optgroup label="Relation kind (A kind B: B is the parent)">{kinds.map((k) => <option key={k} value={`kind:${k}`}>{k}</option>)}</optgroup>
@@ -40,7 +40,7 @@ function Branch({ n, w, depth }: { n: TNode; w: string; depth: number }) {
   return (
     <li>
       <span className="twisty" role="button" aria-label={open ? 'Collapse' : 'Expand'} onClick={() => setOpen(!open)}>{n.children.length ? (open ? '▾' : '▸') : ''}</span>
-      <a href={`#/w/${w}/p/${n.slug}`}>{n.title}</a> <span className="muted" style={{ fontSize: '.78rem' }}>{n.type}{n.children.length ? ` · ${n.children.length}` : ''}</span>
+      <a href={`#/w/${w}/p/${n.slug}`}>{n.title}</a> <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>{n.type}{n.children.length ? ` · ${n.children.length}` : ''}</span>
       {open && n.children.length > 0 && <ul>{n.children.map((c) => <Branch key={c.id} n={c} w={w} depth={depth + 1} />)}</ul>}
     </li>
   );

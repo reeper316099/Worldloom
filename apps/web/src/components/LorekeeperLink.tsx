@@ -14,7 +14,7 @@ export function LorekeeperLink({ link, onChange }: { link?: LkLink; onChange: (l
   if (!cfg.data?.enabled && !link) return null;
   if (link) {
     return (
-      <div className="row muted" style={{ fontSize: '.85rem', flexWrap: 'wrap', marginTop: 6 }}>
+      <div className="row muted" style={{ fontSize: 'var(--text-sm)', flexWrap: 'wrap', marginTop: 6 }}>
         <span>🔗 Lorekeeper: <b>{link.title ?? link.entryId}</b></span>
         <select aria-label="Progress field" style={{ width: 'auto' }} value={link.field} onChange={(e) => onChange({ ...link, field: e.target.value as LkLink['field'] })}>
           <option value="current">where I am (current)</option><option value="consumedUpTo">how far my recap goes</option>

@@ -30,7 +30,7 @@ function BoardList({ w }: { w: string }) {
   };
   return (
     <>
-      <h1 className="title" style={{ fontSize: '1.6rem' }}>Tier lists</h1>
+      <h1 className="title" style={{ fontSize: 'var(--text-2xl)' }}>Tier lists</h1>
       <form className="row" style={{ maxWidth: 520, marginBottom: 16 }} onSubmit={(e) => { e.preventDefault(); if (name.trim()) void create(); }}>
         <input aria-label="New tier list name" placeholder="e.g. Strongest at the end of Arc 3" value={name} onChange={(e) => setName(e.target.value)} />
         <button className="btn primary" disabled={!name.trim()}>Create</button>

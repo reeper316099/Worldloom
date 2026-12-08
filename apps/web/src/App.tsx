@@ -1,6 +1,7 @@
 import { Component, useEffect, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useApp } from './store';
+import { applyWorldAccent } from './accent';
 import { go, useRoute } from './router';
 import { useLiveEvents, useWorld } from './hooks';
 import { Home } from './screens/Home';
@@ -41,16 +42,16 @@ function useTheme() {
   useEffect(() => { document.documentElement.dataset.density = density; }, [density]);
 }
 
-/** Per-world theming: accent overrides --primary and reading font. */
+/** Per-world theming: the world's accent (as readable shades) and reading font. */
 function useWorldTheme(slug?: string) {
   const { data } = useWorld(slug ?? '');
   useEffect(() => {
     const st = document.documentElement.style;
     if (slug && data) {
-      st.setProperty('--primary', data.accent);
+      applyWorldAccent(st, data.accent);
       document.documentElement.dataset.read = data.theme.readingFont;
     } else {
-      st.removeProperty('--primary');
+      applyWorldAccent(st, undefined);
       delete document.documentElement.dataset.read;
     }
   }, [slug, data]);
