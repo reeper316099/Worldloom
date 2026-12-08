@@ -9,3 +9,6 @@ apps/web/dist
 test-results
 playwright-report
 .dev-data-go
+
+# design mockups and other throwaway work
+scratch/
