@@ -63,6 +63,10 @@ export function PageScreen({ w, ref_ }: { w: string; ref_: string }) {
     const el = (e.target as HTMLElement).closest('.spoiler-hidden') as HTMLElement | null;
     if (el?.dataset.key) reveal.mutate(`${d.id}:${el.dataset.key}`);
   };
+  const onProseKey = (e: React.KeyboardEvent) => {
+    const el = e.target as HTMLElement;
+    if ((e.key === 'Enter' || e.key === ' ') && el.matches('.spoiler-hidden') && el.dataset.key) { e.preventDefault(); reveal.mutate(`${d.id}:${el.dataset.key}`); }
+  };
   return (
     <>
       <div className={`hero page-hero ${d.cover ? 'has-cover' : ''}`}>
@@ -85,7 +89,7 @@ export function PageScreen({ w, ref_ }: { w: string; ref_: string }) {
       <div className="cols">
         <div className="page-main">
           <Contents html={d.html} />
-          <article className="prose" onClick={onProseClick} {...hover.handlers} dangerouslySetInnerHTML={{ __html: d.html }} />
+          <article className="prose" onClick={onProseClick} onKeyDown={onProseKey} {...hover.handlers} dangerouslySetInnerHTML={{ __html: focusableSpoilers(d.html) }} />
         </div>
         <aside className="rail">
           <div className="sticky">
@@ -121,13 +125,19 @@ function continuityLabel(world: { continuities: Array<{ id: string; name: string
   return name ? <div className="pill" style={{ display: 'inline-block', marginTop: 8 }}>Viewing: {name}</div> : null;
 }
 
+/** The server draws hidden spoilers as plain boxes; this lets the keyboard reach them too. */
+const focusableSpoilers = (html: string) => html.replaceAll('<div class="spoiler-hidden"', '<div class="spoiler-hidden" role="button" tabindex="0"');
+
 function Infobox({ rows, title, onReveal }: { rows: PageView['infobox']['rows']; title: string; onReveal?: (key: string) => void }) {
   return (
     <div className="infobox" style={{ marginBottom: 16 }}>
       <div className="infobox-title">{title}</div>
       {rows.length === 0 && <div className="infobox-row muted">No fields yet</div>}
       {rows.map((r) => (
-        <div className={`infobox-row ${r.hidden ? 'gated' : ''}`} key={r.key} title={r.hidden && onReveal ? 'Click to reveal this value' : undefined} onClick={r.hidden && r.revealKey && onReveal ? () => onReveal(r.revealKey!) : undefined}>
+        <div className={`infobox-row ${r.hidden ? 'gated' : ''}`} key={r.key} title={r.hidden && onReveal ? 'Click to reveal this value' : undefined} {...(r.hidden && r.revealKey && onReveal ? {
+          role: 'button', tabIndex: 0, onClick: () => onReveal(r.revealKey!),
+          onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onReveal(r.revealKey!); } },
+        } : {})}>
           <span className="k">{r.label}</span><span className="v">{Array.isArray(r.value) ? r.value.join(', ') : String(r.value)}</span>
         </div>
       ))}

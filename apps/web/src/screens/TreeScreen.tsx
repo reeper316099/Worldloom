@@ -39,7 +39,9 @@ function Branch({ n, w, depth }: { n: TNode; w: string; depth: number }) {
   const [open, setOpen] = useState(depth < 3);
   return (
     <li>
-      <span className="twisty" role="button" aria-label={open ? 'Collapse' : 'Expand'} onClick={() => setOpen(!open)}>{n.children.length ? (open ? '▾' : '▸') : ''}</span>
+      {n.children.length
+        ? <button type="button" className="twisty" aria-label={`${open ? 'Collapse' : 'Expand'} ${n.title}`} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? '▾' : '▸'}</button>
+        : <span className="twisty" />}
       <a href={`#/w/${w}/p/${n.slug}`}>{n.title}</a> <span className="muted" style={{ fontSize: 'var(--text-xs)' }}>{n.type}{n.children.length ? ` · ${n.children.length}` : ''}</span>
       {open && n.children.length > 0 && <ul>{n.children.map((c) => <Branch key={c.id} n={c} w={w} depth={depth + 1} />)}</ul>}
     </li>

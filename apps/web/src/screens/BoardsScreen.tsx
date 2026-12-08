@@ -91,7 +91,7 @@ function BoardEditor({ w, id }: { w: string; id: string }) {
   const Chip = ({ pid }: { pid: string }) => (
     <span className="entry drag" draggable onDragStart={(e) => e.dataTransfer.setData('text/plain', pid)}>
       <a href={`#/w/${w}/p/${b.items[pid]?.slug}`} draggable={false}>{b.items[pid]?.title}</a>
-      <span role="button" aria-label={`Remove ${b.items[pid]?.title}`} className="muted" onClick={() => edit((x) => { x.pool = x.pool.filter((i) => i !== pid); for (const k of Object.keys(x.placements)) x.placements[k] = x.placements[k]!.filter((i) => i !== pid); })}>✕</span>
+      <button type="button" aria-label={`Remove ${b.items[pid]?.title}`} className="x-btn" onClick={() => edit((x) => { x.pool = x.pool.filter((i) => i !== pid); for (const k of Object.keys(x.placements)) x.placements[k] = x.placements[k]!.filter((i) => i !== pid); })}>✕</button>
     </span>
   );
   const Zone = ({ zone, children, style }: { zone: string; children: React.ReactNode; style?: React.CSSProperties }) => {

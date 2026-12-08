@@ -409,6 +409,11 @@ h1.title.small { font-size: var(--text-2xl); }
 .graph-canvas, .tl, .ladder .tier { box-shadow: var(--shadow-sm); }
 .graph-canvas ~ .card, .graph-wrap > .card { overflow: auto; }
 .tree a { font-weight: 500; } .tree .twisty:hover { color: var(--text); }
+/* small controls that are real buttons (so the keyboard works) but look like the glyph they hold */
+.tree button.twisty { padding: 0; border: 0; background: transparent; font: inherit; }
+.x-btn { margin-left: 6px; padding: 0 4px; border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--text-muted); font: inherit; cursor: pointer; }
+.x-btn:hover { color: var(--danger); }
+button.pill { font-family: inherit; line-height: inherit; color: var(--text); }
 
 /* ---------------- settings ---------------- */
 .settings-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start; }

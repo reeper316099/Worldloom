@@ -110,14 +110,14 @@ export function GraphScreen({ w }: { w: string }) {
       <div className="row" style={{ marginBottom: 10, flexWrap: 'wrap' }}>
         <h1 className="title small grow">Relationship graph</h1>
         <div style={{ width: 220 }}><PagePicker w={w} placeholder="Focus on a page…" onPick={(h) => setFocus(h)} /></div>
-        {focus && <><span className="pill" onClick={() => setFocus(null)}>✕ {focus.title}</span><select aria-label="Hops" style={{ width: 'auto' }} value={hops} onChange={(e) => setHops(Number(e.target.value))}>{[1, 2, 3, 4].map((h) => <option key={h} value={h}>{h} hop{h > 1 ? 's' : ''}</option>)}</select></>}
+        {focus && <><button type="button" className="pill" title="Clear focus" onClick={() => setFocus(null)}>✕ {focus.title}</button><select aria-label="Hops" style={{ width: 'auto' }} value={hops} onChange={(e) => setHops(Number(e.target.value))}>{[1, 2, 3, 4].map((h) => <option key={h} value={h}>{h} hop{h > 1 ? 's' : ''}</option>)}</select></>}
         {world && world.arcs.length > 0 && <select aria-label="As of arc" style={{ width: 'auto' }} value={arc} onChange={(e) => setArc(e.target.value)}><option value="">All time</option>{[...world.arcs].sort((a, b) => a.order - b.order).map((a) => <option key={a.id} value={a.id}>As of: {a.name}</option>)}</select>}
         <input aria-label="Search in graph" placeholder="Search in graph…" style={{ width: 170 }} value={search} onChange={(e) => setSearch(e.target.value)} />
         <button className="btn" onClick={exportPng}>PNG</button><button className="btn" onClick={exportSvg}>SVG</button>
       </div>
       <div className="row" style={{ marginBottom: 10, alignItems: 'flex-start', gap: 24 }}>
-        <div className="chips" aria-label="Types">{types.map((t, i) => <span key={t} role="button" tabIndex={0} className={`chip ${hiddenTypes.has(t) ? 'off' : ''}`} onClick={() => toggle(hiddenTypes, t, setHiddenTypes)}><i style={{ background: colorFor(i) }} />{t}</span>)}</div>
-        <div className="chips" aria-label="Relation kinds">{data?.kinds.map((k) => <span key={k} role="button" tabIndex={0} className={`chip ${hiddenKinds.has(k) ? 'off' : ''}`} onClick={() => toggle(hiddenKinds, k, setHiddenKinds)}><i style={{ background: kindColor(k) }} />{k}</span>)}</div>
+        <div className="chips" aria-label="Types">{types.map((t, i) => <button type="button" key={t} aria-pressed={!hiddenTypes.has(t)} className={`chip ${hiddenTypes.has(t) ? 'off' : ''}`} onClick={() => toggle(hiddenTypes, t, setHiddenTypes)}><i style={{ background: colorFor(i) }} />{t}</button>)}</div>
+        <div className="chips" aria-label="Relation kinds">{data?.kinds.map((k) => <button type="button" key={k} aria-pressed={!hiddenKinds.has(k)} className={`chip ${hiddenKinds.has(k) ? 'off' : ''}`} onClick={() => toggle(hiddenKinds, k, setHiddenKinds)}><i style={{ background: kindColor(k) }} />{k}</button>)}</div>
       </div>
       <div className="graph-wrap">
         <div className="graph-canvas" ref={host} role="img" aria-label="Relationship graph" />

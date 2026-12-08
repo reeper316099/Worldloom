@@ -47,7 +47,7 @@ export function TimelineScreen({ w }: { w: string }) {
       <div className="row" style={{ marginBottom: 10, flexWrap: 'wrap' }}>
         <h1 className="title small grow">Timeline</h1>
         <div style={{ width: 220 }}><PagePicker w={w} placeholder="Filter by character / faction…" onPick={setPage} /></div>
-        {page && <span className="pill" onClick={() => setPage(null)}>✕ {page.title}</span>}
+        {page && <button type="button" className="pill" title="Clear filter" onClick={() => setPage(null)}>✕ {page.title}</button>}
         {world && <select aria-label="Arc" style={{ width: 'auto' }} value={arc} onChange={(e) => setArc(e.target.value)}><option value="">All arcs</option>{[...world.arcs].sort((a, b) => a.order - b.order).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select>}
         <button className="btn" onClick={() => setView({ k: 1, tx: 0 })}>Reset view</button>
       </div>

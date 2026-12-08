@@ -36,7 +36,7 @@ export function CompareManyScreen({ w }: { w: string }) {
       )}
       {data && (
         <>
-          <div className="chips" style={{ marginBottom: 12 }}>{data.pages.map((p) => <span key={p.id} className="chip">{p.hidden ? <span className="muted">{p.title} (not reached yet)</span> : <a href={`#/w/${w}/p/${p.slug}`}>{p.title}</a>}<span role="button" aria-label={`Remove ${p.title}`} style={{ marginLeft: 8 }} onClick={() => set(ids.filter((i) => i !== p.id))}>✕</span></span>)}</div>
+          <div className="chips" style={{ marginBottom: 12 }}>{data.pages.map((p) => <span key={p.id} className="chip">{p.hidden ? <span className="muted">{p.title} (not reached yet)</span> : <a href={`#/w/${w}/p/${p.slug}`}>{p.title}</a>}<button type="button" className="x-btn" aria-label={`Remove ${p.title}`} onClick={() => set(ids.filter((i) => i !== p.id))}>✕</button></span>)}</div>
           {cols.length > 0 && (
             <div className="card" style={{ overflowX: 'auto' }}>
               <table className="cmp">
