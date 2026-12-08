@@ -15,3 +15,10 @@ export const UNCATEGORIZED = 'Uncategorized';
 export const categoryIcon = (name?: string) => CATEGORIES.find((c) => c.name === name)?.icon ?? (name ? '🏷️' : '🌐');
 
 export const parseTags = (s: string) => s.split(',').map((t) => t.trim().replace(/^#/, '')).filter(Boolean);
+
+/** A steady colour per page type for dots and tile edges. Decoration only: the type's name is always shown too. */
+const TYPE_COLORS = ['#d9657a', '#5fa87a', '#4f9fd6', '#9a7be0', '#c29a3c', '#d9834a', '#35a79c', '#c46bb0'];
+export const typeColor = (types: Array<{ slug: string; color?: string }> | undefined, slug: string | undefined) => {
+  const i = types?.findIndex((t) => t.slug === slug) ?? -1;
+  return types?.[i]?.color ?? (i < 0 ? 'var(--primary)' : TYPE_COLORS[i % TYPE_COLORS.length]!);
+};

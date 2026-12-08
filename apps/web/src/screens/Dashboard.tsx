@@ -5,7 +5,7 @@ import { api, q, type EntityType, type ListItem, type PageHidden, type PageView,
 import { go, wPath } from '../router';
 import { useList, useMode, useTypes, useWorld } from '../hooks';
 import { useApp } from '../store';
-import { categoryIcon } from '../library';
+import { categoryIcon, typeColor } from '../library';
 import { ProgressPanel } from '../components/ProgressPanel';
 import { usePageTree } from '../components/PageTree';
 import { CoverPicker } from '../components/PageCover';
@@ -27,7 +27,14 @@ export function Dashboard({ w }: { w: string }) {
   const [text, setText] = useState('');
   const [editing, setEditing] = useState(false);
   if (error) return <div className="card">World not found. <a href="#/">Back to worlds</a></div>;
-  if (!world) return <div className="muted">Loading…</div>;
+  if (!world) {
+    return (
+      <div className="home" role="status" aria-label="Loading world">
+        <span className="skeleton" style={{ height: 300, borderRadius: 'var(--radius-lg)' }} />
+        <div className="home-pins">{[0, 1, 2, 3].map((i) => <span key={i} className="skeleton" style={{ height: 96, borderRadius: 'var(--radius-md)' }} />)}</div>
+      </div>
+    );
+  }
 
   const pages = all.data ?? [];
   const byId = new Map(pages.map((p) => [p.id, p]));
@@ -74,7 +81,7 @@ export function Dashboard({ w }: { w: string }) {
       {pinned.length > 0 && (
         <section aria-label="Pinned pages">
           <h2 className="home-h">Pinned</h2>
-          <div className="home-pins">{pinned.map((p) => <Tile key={p.id} w={w} page={p} type={type(p.type)} />)}</div>
+          <div className="home-pins">{pinned.map((p) => <Tile key={p.id} w={w} page={p} type={type(p.type)} color={typeColor(types.data, p.type)} />)}</div>
         </section>
       )}
 
@@ -85,7 +92,7 @@ export function Dashboard({ w }: { w: string }) {
             <h2 className="home-h">Explore</h2>
             <div className="home-types">
               {types.data?.map((t) => (
-                <div key={t.slug} className="home-type" style={{ ['--type' as string]: t.color ?? world.accent }}>
+                <div key={t.slug} className="home-type" style={{ ['--type' as string]: typeColor(types.data, t.slug) }}>
                   <a className="home-type-main" href={`#/w/${w}/search?q=${encodeURIComponent('type:' + t.slug)}`}><b>{counts.get(t.slug) ?? 0}</b><span>{t.name}</span></a>
                   <a className="home-type-add" href={`#/w/${w}/new?type=${t.slug}`} aria-label={`New ${t.name}`} title={`New ${t.name}`}>＋</a>
                 </div>
@@ -94,8 +101,14 @@ export function Dashboard({ w }: { w: string }) {
           </section>
           <section>
             <h2 className="home-h">Recently edited</h2>
-            {recent.data?.items.length === 0 && <div className="card muted">No pages yet. Create one above, or import a wiki from Import / Export.</div>}
-            <div className="home-pins">{recent.data?.items.map((p) => <Tile key={p.id} w={w} page={byId.get(p.id) ?? p} type={type(p.type)} />)}</div>
+            {recent.data?.items.length === 0 && (
+              <div className="empty">
+                <h2>This world is still blank</h2>
+                <p className="muted">Write the first page, or bring a wiki with you.</p>
+                <div className="row home-empty-actions"><a className="btn primary" href={`#/w/${w}/new`}>Create a page</a><a className="btn" href={`#/w/${w}/data`}>Import a wiki</a></div>
+              </div>
+            )}
+            <div className="home-pins">{recent.data?.items.map((p) => <Tile key={p.id} w={w} page={byId.get(p.id) ?? p} type={type(p.type)} color={typeColor(types.data, p.type)} />)}</div>
           </section>
         </div>
         <aside className="rail" style={{ display: 'grid', gap: 16, alignContent: 'start' }}>
@@ -103,10 +116,11 @@ export function Dashboard({ w }: { w: string }) {
           <section className="card">
             <h4>Wiki health</h4>
             {health.data ? (
-              <ul>
-                <li>{health.data.stubs.length} stubs</li><li>{health.data.redLinks.length} red links</li>
-                <li>{health.data.unsourcedClaims.length} unsourced claims</li><li>{health.data.orphans.length} orphans</li>
-              </ul>
+              <dl className="home-health">
+                {([['Stubs', health.data.stubs], ['Red links', health.data.redLinks], ['Unsourced claims', health.data.unsourcedClaims], ['Orphans', health.data.orphans]] as const).map(([label, list]) => (
+                  <div key={label}><dt>{label}</dt><dd>{list.length}</dd></div>
+                ))}
+              </dl>
             ) : <div className="muted">…</div>}
           </section>
         </aside>
@@ -115,9 +129,9 @@ export function Dashboard({ w }: { w: string }) {
   );
 }
 
-function Tile({ w, page, type }: { w: string; page: ListItem; type?: EntityType }) {
+function Tile({ w, page, type, color }: { w: string; page: ListItem; type?: EntityType; color: string }) {
   return (
-    <a className={`home-tile ${page.hidden ? 'muted' : ''}`} href={`#/w/${w}/p/${page.slug}`} style={{ ['--type' as string]: type?.color ?? 'var(--card)' }}>
+    <a className={`home-tile ${page.hidden ? 'muted' : ''}`} href={`#/w/${w}/p/${page.slug}`} style={{ ['--type' as string]: color }}>
       <span className={`home-tile-art ${page.cover ? `cover-${page.cover}` : ''}`}><span aria-hidden="true">{page.icon || page.title.slice(0, 1)}</span></span>
       <span className="home-tile-title">{page.title}</span>
       <small className="muted">{type?.name ?? page.type}</small>
