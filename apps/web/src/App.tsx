@@ -21,6 +21,7 @@ import { TiersScreen } from './screens/TiersScreen';
 import { CompareManyScreen } from './screens/CompareManyScreen';
 import { BoardsScreen } from './screens/BoardsScreen';
 import { WorldNav } from './components/WorldNav';
+import { Crumbs, LibraryNav, WorldTabs } from './components/Shell';
 import { Icon } from './components/Icon';
 import { DataScreen } from './screens/DataScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
@@ -156,17 +157,11 @@ export function App() {
   else screen = <Dashboard w={slug} />;
 
   return (
-    <div className={`shell ${slug ? 'with-side' : ''} ${focus ? 'focus' : ''}`}>
+    <div className={`shell with-side ${slug ? 'has-tabs' : ''} ${focus ? 'focus' : ''}`}>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
-      {slug && <WorldNav slug={slug} />}
+      {slug ? <WorldNav slug={slug} /> : <LibraryNav />}
       <header className="topbar">
-        <a className="brand" href="#/">Worldloom</a>
-        {slug && (
-          <nav className="crumbs" aria-label="Breadcrumb">
-            <span>/</span>
-            <a href={`#/w/${slug}`}>{world?.name ?? slug}</a>
-          </nav>
-        )}
+        <Crumbs slug={slug} />
         <span className="grow" />
         {slug && world && world.continuities.length > 1 && (
           <select aria-label="Continuity" className="compact" value={continuity ?? ''} onChange={(e) => useApp.getState().setContinuity(e.target.value || undefined)}>
@@ -175,7 +170,7 @@ export function App() {
           </select>
         )}
         {slug && <button className="btn ghost" onClick={() => useApp.getState().setProgress(true)}><Icon name="progress" /> Progress</button>}
-        <button className="btn ghost icon-btn" onClick={() => useApp.getState().openPalette('command')} aria-label="Open command palette" title="Command palette (⌘K)"><Icon name="command" /></button>
+        <button className="jump" onClick={() => useApp.getState().openPalette('command')} aria-label="Open command palette" title="Command palette (⌘K)"><Icon name="search" size={15} /><span className="jump-text">Search or run a command</span><kbd>⌘K</kbd></button>
         <button className={`pill ${mode}`} title="Toggle spoiler mode (Ctrl/Cmd+Shift+S)" onClick={() => { toggleMode(); void qc.invalidateQueries(); }}>
           <Icon name={mode === 'author' ? 'edit' : 'eye'} size={14} />{mode === 'author' ? 'Author mode' : 'Reader mode'}
         </button>
@@ -184,6 +179,7 @@ export function App() {
         </button>
         <a className="btn ghost icon-btn" href="#/settings" aria-label="Settings"><Icon name="settings" /></a>
       </header>
+      {slug && <WorldTabs slug={slug} />}
       <main className="main" id="main" tabIndex={-1}><div className="wrap"><Boundary resetKey={location.hash}>{screen}</Boundary></div></main>
       <Palette slug={slug} />
       <Help />

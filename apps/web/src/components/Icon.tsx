@@ -26,6 +26,7 @@ const P: Record<string, string> = {
   monitor: 'M3 5h18v11H3zM9 20h6M12 16v4',
   shuffle: 'M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3',
   outline: 'M4 6h16M8 12h12M12 18h8',
+  chevron: 'M9 6l6 6-6 6',
   command: 'M9 6a3 3 0 10-3 3h12a3 3 0 10-3-3v12a3 3 0 103-3H6a3 3 0 103 3z',
 };
 export function Icon({ name, size = 16 }: { name: string; size?: number }) {

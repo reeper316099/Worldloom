@@ -129,12 +129,12 @@ test('keyboard shortcuts and overlays still work', async () => {
   await expect(page).toHaveURL(/kael-marrow$/);
 });
 
-test('sidebar reaches every section of a world', async () => {
+test('tabs reach every section of a world, and the rail leads back to the library', async () => {
   await page.goto(base + `#/w/${W}`);
   const nav = page.getByRole('navigation', { name: 'World sections' });
   for (const name of ['Overview', 'Timeline', 'Graph', 'Trees', 'Tiers', 'Compare', 'Tier lists', 'Canon', 'Types', 'Import / Export']) {
     await expect(nav.getByRole('link', { name }), name).toBeVisible();
   }
-  await nav.getByRole('link', { name: 'All worlds' }).click();
+  await page.getByRole('navigation', { name: 'World', exact: true }).getByRole('link', { name: 'All worlds' }).click();
   await expect(page.getByRole('heading', { name: 'Your worlds' })).toBeVisible();
 });
