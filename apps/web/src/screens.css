@@ -61,7 +61,7 @@
 .crumb:last-child { flex: none; }
 .crumb:last-child > span { max-width: 36ch; }
 .jump { width: 220px; flex: 0 1 220px; }
-.topbar select.compact { max-width: 150px; flex: 0 1 150px; }
+.topbar select.compact { max-width: 12em; flex: 0 1 12em; }
 @media (max-width: 1500px) { .jump-text, .jump kbd { display: none; } .jump { width: 36px; flex: none; padding: 0; justify-content: center; } }
 
 /* long paths and tokens wrap inside their card instead of spilling out of it */

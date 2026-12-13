@@ -1,7 +1,7 @@
 /* App shell (redesign phase 3): one rail for the library and for worlds, a top bar with breadcrumbs and a
    jump field, and horizontal tabs for the world's sections. Loaded after styles.css so it wins the cascade;
    everything here is layout and structure, the visual language comes in phase 4. */
-.shell.with-side { grid-template-columns: 236px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: 'side top' 'side main'; }
+.shell.with-side { grid-template-columns: clamp(236px, 17em, 340px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: 'side top' 'side main'; }
 .shell.with-side.has-tabs { grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: 'side top' 'side tabs' 'side main'; }
 .shell.with-side.focus { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'top' 'main'; }
 .shell.with-side.has-tabs.focus { grid-template-rows: auto minmax(0, 1fr); grid-template-areas: 'top' 'main'; }
@@ -44,3 +44,8 @@
 
 /* the tab bar scrolls, which would clip an outside focus ring: draw it inside */
 .tab:focus-visible, .tab.is-focus { outline-offset: -2px; }
+
+/* larger text: the rail grows with it (up to a limit), the brand never spills over the bar, and the top bar wraps instead of clipping */
+.rail-brand { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar { flex-wrap: wrap; row-gap: var(--space-1); }
+@media (max-width: 820px) { .side-world { padding: 4px; justify-self: center; border-color: transparent; background: transparent; } }
