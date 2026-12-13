@@ -135,3 +135,24 @@ test('tabs reach every section of a world, and the rail leads back to the librar
   await page.getByRole('navigation', { name: 'World', exact: true }).getByRole('link', { name: 'All worlds' }).click();
   await expect(page.getByRole('heading', { name: 'Your worlds' })).toBeVisible();
 });
+
+test('motion: plays by default and is completely off under reduced motion', async () => {
+  const running = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' || a.playState === 'pending').length);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(base + `#/w/${W}`);
+  await page.reload();
+  await page.getByRole('heading', { name: 'The Ashen Ascent' }).waitFor();
+  // animations are short (220ms at most): sample right after navigating
+  await page.evaluate((h) => { location.hash = h; }, `#/w/${W}/timeline`);
+  const during = await page.evaluate(() => document.getAnimations().length);
+  expect(during, 'animations run when motion is allowed').toBeGreaterThan(0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base + `#/w/${W}`);
+  await page.reload();
+  await page.getByRole('heading', { name: 'The Ashen Ascent' }).waitFor();
+  await page.evaluate((h) => { location.hash = h; }, `#/w/${W}/graph`);
+  await page.keyboard.press('Control+k');
+  expect(await page.evaluate(() => document.getAnimations().length), 'no animations under reduced motion').toBe(0);
+  expect(await running()).toBe(0);
+  await page.keyboard.press('Escape');
+});
