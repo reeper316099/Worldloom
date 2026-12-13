@@ -1,6 +1,6 @@
-# Design ("Lantern")
+# Design ("Atlas")
 
-Worldloom should feel like a well-made notes app crossed with an illustrated atlas: calm, editorial, made for long sessions. Dark is the default theme; light is designed to the same standard.
+Worldloom should feel like a well-made reference book crossed with a notes app: warm, editorial, calm for long sessions. Dark is the default theme; light is designed to the same standard. This replaces the earlier "Lantern" design. How the direction was chosen: [redesign/DIRECTIONS.md](redesign/DIRECTIONS.md).
 
 ## Priorities
 
@@ -9,73 +9,53 @@ Worldloom should feel like a well-made notes app crossed with an illustrated atl
 3. Good looking.
 4. A little delight.
 
+## Layout
+
+- **Rail (left):** brand, the current world, New page, the page tree and page types. In the library it holds Worlds and Settings. Below 820 px it shrinks to icons.
+- **Top bar:** breadcrumbs, continuity picker, progress, the jump field (opens the command palette), the author/reader switch, theme, settings.
+- **Section tabs:** one tab per tool of a world: Overview, Timeline, Graph, Trees, Tiers, Compare, Tier lists | Canon, Types, Import / Export.
+- **Page header:** every inner screen starts with a small label (Explore, Analyze, Manage, Application, Find), a serif title, and its own controls on the right.
+
 ## Files
 
 | File (in `apps/web/src`) | Holds |
 | --- | --- |
-| `tokens.css` | Design tokens: the named colors, sizes, radii, shadows and timings everything else uses |
-| `components.css` | Shared pieces and all their states |
-| `styles.css` | Layout and screen-specific styles |
-| `motion.css`, `motion.ts` | Animation, and the reduced-motion switch |
+| `tokens.css` | Design tokens: colours, sizes, radii, shadows, timings. The only file allowed to hold literal colours |
+| `components.css` | The component kit and every state (hover, active, focus, disabled, busy, error) |
+| `styles.css` | Screen-specific layout |
+| `shell.css` | Rail, top bar, section tabs, breadcrumbs |
+| `screens.css` | Page header pattern and per-screen polish |
+| `motion.css`, `motion.ts` | Animation and the reduced-motion switch |
 | `accent.ts` | Turns a world's accent into readable shades |
-| `components/Icon.tsx`, `components/States.tsx` | Line icons; loading and empty states |
+| `components/Icon.tsx`, `Shell.tsx`, `States.tsx` | Line icons; section tabs and breadcrumbs; loading and empty states |
+| `gallery.tsx` | Development-only gallery of every component state (never shipped) |
 
-Import order matters: tokens, components, styles, motion.
+Import order matters: tokens, components, styles, shell, screens, motion.
 
 ## Tokens
 
-- **Spacing:** `--space-1` to `--space-6` (4, 8, 12, 16, 24, 40 px).
-- **Type:** Inter for the interface, Literata for headings (and for reading, if a world chooses serif). Sizes `--text-2xs` to `--text-3xl`. Both fonts ship with the app.
-- **Radius:** `--radius-xs` 6, `sm` 8, `md` 12, `lg` 18, `pill`.
-- **Surfaces, lowest first:** `--sidebar`, `--bg`, `--surface`, `--surface-2`, `--surface-3`.
-- **Meaning:** `--primary` (the world accent, for text and lines), `--primary-fill` with `--on-primary` (filled buttons), `--primary-soft` (selection), `--success`, `--warning`, `--danger`.
-- **Depth:** `--shadow-sm`, `md`, `lg`.
-- **Layers:** `--z-sticky`, `popover`, `hover`, `overlay`, `toast`, `confirm`, `skip`.
+- **Spacing:** steps of 4 px on a fixed scale (0, 1, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 72, 80). `npm run check:design` fails on any other padding, margin or gap, and on any literal colour outside `tokens.css`.
+- **Type:** Inter for the interface, Literata for headings and reading. Both are bundled; nothing loads from the network.
+- **Radius:** 7 px base, with smaller and pill variants.
+- **Surfaces, lowest first:** `--sidebar`, `--bg`, `--surface`, `--surface-2`, `--surface-3`. Edges use `--border` (decorative) and `--border-strong` (controls, 3:1 or better).
+- **Meaning:** `--primary` (accent for text and lines), `--primary-fill` with `--on-primary` (filled buttons), `--primary-soft`, `--secondary`, `--accent`, `--success`, `--warning`, `--danger`.
+- **Fixed tokens:** scrim, tier ink, cover gradients and similar do not change with the theme.
+- **Depth:** `--shadow-xs` to `--shadow-xl`, used sparingly; borders do most of the work.
+
+Palette (dark / light): background `#14120f` / `#f4efe3`, text `#ece6d8` / `#28231a`, primary `#e3a85a` / `#8a560f`.
+
+## Motion
+
+Transform only, 220 ms at most, played once, never fading text in from transparent, never animating layout. Existing: screens and lists settle, overlays dim and slide, bars fill, theme crossfades where supported. Added in the redesign: the selected tab's underline draws in, the brand mark settles, the primary button glows on hover, a world's icon lifts on its card, the jump field warms on hover and focus. Everything is off under reduced motion (checked by a test).
 
 ## Why the decisions
 
-- **A world's color is adjusted, never replaced.** The saved accent stays as it is. `accent.ts` moves only its lightness until it reads on every background, so a black or pale yellow world still works.
-- **Meaning is never color alone.** A switched-off filter chip is also dashed and struck through; disabled buttons are dashed.
-- **Tile and type colors are decoration.** The type name is always written next to them.
-- **No icon pack.** The icons are a small set drawn for this app, so there is nothing to download or license.
-- **Motion explains, it doesn't perform.** 220 ms at most, moving with `transform`, played once. Text never fades in from transparent, because half-faded text is unreadable. The one exception is the theme crossfade.
-- **Mixed colors have a plain base.** `color-mix()` sits behind `@supports`. A fallback written as an earlier declaration does not work when the later one uses `var()`.
-
-## Components
-
-Buttons `.btn` (`primary`, `ghost`, `danger`, `danger solid`, `small`, `icon-btn`, `on`), segmented control `.seg`, fields `label.f`, `.card`, `.callout`, `.chip`, `.badge`, `.pill`, progress `.bar`, `.dialog` and `.palette` inside `.overlay`, `.toast`, `.empty`, `.skeleton`.
-
-To see them all with their states, run `npm run dev` and open `/gallery.html`. The gallery is not part of the built app.
-
-## Adding a screen
-
-1. Start with `<h1 className="title small">` and put content in `.card` sections.
-2. While data loads, return `<Loading label="Loading …" />`. When there is nothing, use `<Empty title="…">` and offer the next action.
-3. Use tokens only. No hex colors in screen code unless it is a user's own color; then pick the text color with `textOn()`.
-4. Use real `<button>` and `<a>` elements for anything clickable.
-5. Check both themes, a narrow window, 200% zoom, Tab through it, and turn on reduced motion.
-6. Anything animated from JavaScript asks `reducedMotion()` first.
-
-## Do and don't
-
-| Do | Don't |
-| --- | --- |
-| Reuse a component before styling a new one | Add a UI, icon or animation library without agreeing it first |
-| Give long titles somewhere to wrap or cut off | Use emoji as icons on new controls (a user's own world and page icons are fine) |
-| Keep borders and shadows quiet | Stack blur, glow and gradients |
-| Take screenshots from the demo worlds only | Put real data or personal paths in images |
+- **A world's colour is adjusted, never replaced.** `accent.ts` moves only its lightness until it reads on every background.
+- **Meaning is never colour alone.** A switched-off chip is also dashed and struck through; disabled buttons are dashed.
+- **Tile and type colours are decoration.** The type name is always written next to them.
+- **No icon pack, no UI kit.** Icons are a small set drawn for this app, so there is nothing to download or license.
+- **Fallbacks:** `color-mix()` is used only inside `@supports`, with a plain value first; view transitions are optional.
 
 ## Checks
 
-- `npm test` includes the contrast test: every text color on every background it is used on, and 13 world accents.
-- `npm run e2e` includes accessibility scans.
-- `SCREENSHOTS=1 npm run e2e` rewrites `docs/screenshots`, but can catch numbers mid count-up. Retake those with reduced motion on.
-
-## Known gaps
-
-- Field and card outlines are about 1.3-1.5:1, below the 3:1 guideline for control edges.
-- A few emoji remain on folder rows, lock labels and the block menu.
-- On the graph canvas, a node's type shows as color only (the filters and details panel give it as text).
-- Graph and tier-list image exports are always dark.
-- The graph filters are a long wall of chips.
-- Not tested by the author of this redesign: Windows, Linux, Safari, Firefox, screen readers.
+`npm run check:design`, `npm run contrast` (prints every text and edge pair in both themes), unit tests for contrast, a component gallery tested with axe in two themes, five accents and two densities, and a screen suite, keyboard and layout suite. See [redesign/VERIFICATION.md](redesign/VERIFICATION.md).

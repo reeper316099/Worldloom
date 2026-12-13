@@ -11,6 +11,8 @@
 
 The line icons (`apps/web/src/components/Icon.tsx`) and the welcome-screen drawing were made for Worldloom. No icon pack is used.
 
+The redesign (Atlas) added no fonts, icons, packages or other third-party assets.
+
 ## Libraries
 
 Direct dependencies only; each brings its own license file and may depend on further packages.

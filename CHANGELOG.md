@@ -2,6 +2,26 @@
 
 Earlier releases are described on the GitHub Releases page.
 
+## Unreleased: the redesign
+
+A new look and layout. Your worlds, files and features are unchanged.
+
+### New layout
+- A world's tools are now tabs across the top (Overview, Timeline, Graph, Trees, Tiers, Compare, Tier lists, Canon, Types, Import / Export). The sidebar keeps the page tree and page types.
+- The sidebar "Search" button is gone; the search field in the top bar (and Ctrl/Cmd+K) opens the same command palette.
+- Breadcrumbs show where you are; every screen starts with the same label and title.
+
+### New look
+- A warmer design ("Atlas") in a dark and a light theme: serif headings, amber accent, flat cards with thin borders.
+- Your world's own accent colour still applies.
+
+### Motion
+- Five small touches: the active tab's underline draws in, the logo settles, the main button glows on hover, a world's icon lifts on its card, the search field warms up. All off if your system asks for reduced motion.
+
+### Fixes and checks
+- Large text sizes no longer push the logo over the breadcrumbs or clip the top bar; long data-folder paths wrap in Settings.
+- New automated checks: every screen in both themes, keyboard-only use, large text, four window sizes, and a style check for colours and spacing.
+
 ## 2.2.0: the glow-up (2026-12-07)
 
 A new look across the whole app. Your worlds and files are unchanged.

@@ -17,7 +17,7 @@ All runs on macOS, Chrome (Chromium) against the real Go server and embedded UI,
 | Windows 800x600, 1366x768, 2560x1440, HiDPI @2x | PASS | no sideways overflow on any screen, no crash screen |
 | Feature parity | PASS | control inventory diff, see `PARITY.md` |
 | Packaged macOS app | PASS | built with Wails, ad-hoc signed, hidden smoke test (page reached the API through the in-process handler); new UI present in the binary. Not looked at in a window |
-| Bundle size | OK | JS 1,676,224 B (2.2.0: 1,673,126, +0.2%); CSS 68,872 B (59,717, +15%); fonts unchanged; no dependencies added |
+| Bundle size | OK | JS 1,676,224 B (2.2.0: 1,673,170, +0.2%); CSS 68,872 B (59,717, +15%); fonts unchanged; no dependencies added |
 | Startup to first paint | OK | 0.97 to 1.85 s over 4 runs (2.2.0 baseline 1.1 to 2.6 s) |
 | Frame times (4x CPU throttle) | OK | p95 17.4 to 17.7 ms in every scenario, same before and after the motion phase |
 

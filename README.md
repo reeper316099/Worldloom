@@ -17,7 +17,9 @@ A local-first desktop wiki builder for deep fictional lore: manhwa / manhua / an
 | ![page](docs/screenshots/page-reader-mode.png) | ![timeline](docs/screenshots/timeline.png) |
 | ![dashboard](docs/screenshots/dashboard.png) | ![graph](docs/screenshots/graph.png) |
 
-![dashboard in the light theme](docs/screenshots/dashboard-light.png)
+| Library | Dashboard, light theme |
+| --- | --- |
+| ![library](docs/screenshots/library.png) | ![dashboard in the light theme](docs/screenshots/dashboard-light.png) |
 
 *(Screenshots show the bundled, fully invented demo worlds.)*
 
