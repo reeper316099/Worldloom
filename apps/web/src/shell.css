@@ -39,3 +39,6 @@
 
 /* the old shell hid the first crumb span (it was a "/" separator); crumbs are real links now */
 .with-side .topbar .crumbs > span:first-child { display: inline-flex; }
+
+/* the tab bar scrolls, which would clip an outside focus ring: draw it inside */
+.tab:focus-visible, .tab.is-focus { outline-offset: -2px; }

@@ -3,13 +3,15 @@
  * so a screen can still adjust a component. See gallery.html (dev only) for all of them.
  */
 
+/* States can be forced with .is-hover, .is-active and .is-focus: the dev gallery uses them to show every state at once. */
+
 /* ---- buttons: secondary (default), primary, ghost, danger ---- */
 button, input, select, textarea { font: inherit; color: inherit; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: calc(6px * var(--pad)) 12px; line-height: 1.35; cursor: pointer; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
-.btn:hover { background: var(--surface-3); text-decoration: none; }
+.btn:hover, .btn.is-hover { background: var(--surface-3); text-decoration: none; }
 /* accent-coloured text drops under 4.5:1 on the hover fill, so link buttons switch to the main text colour */
 a.btn:not(.primary):hover { color: var(--text); }
-.btn:active { transform: translateY(1px); }
+.btn:active, .btn.is-active { transform: translateY(1px); }
 .btn.primary { background: var(--primary-fill); border-color: var(--primary-fill); color: var(--on-primary); font-weight: 600; box-shadow: var(--glow-accent); }
 .btn.primary:hover { filter: brightness(1.07); }
 .btn.ghost { background: transparent; border-color: transparent; color: var(--text-muted); }
@@ -32,8 +34,8 @@ a.btn:not(.primary):hover { color: var(--text); }
 
 /* ---- form controls ---- */
 input, select, textarea { width: 100%; padding: calc(8px * var(--pad)) 12px; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
-input:hover, select:hover, textarea:hover { border-color: var(--text-muted); }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft), 0 0 0 1px var(--primary); }
+input:hover, select:hover, textarea:hover, .is-hover:is(input, select, textarea) { border-color: var(--text-muted); }
+input:focus, select:focus, textarea:focus, .is-focus:is(input, select, textarea) { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft), 0 0 0 1px var(--primary); }
 input:disabled, select:disabled, textarea:disabled { border-style: dashed; color: var(--text-muted); cursor: default; }
 input[type='checkbox'], input[type='radio'] { width: 16px; height: 16px; flex: none; padding: 0; accent-color: var(--primary-fill); box-shadow: none; }
 input[type='checkbox']:focus-visible, input[type='radio']:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
@@ -54,7 +56,7 @@ code, kbd { font-family: var(--mono); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { padding: 2px 12px; font: inherit; font-size: var(--text-xs); color: var(--text); cursor: pointer; user-select: none; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-pill); transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
 .chip.off { color: var(--text-muted); background: transparent; border-style: dashed; text-decoration: line-through; } .chip.off i { opacity: .4; } .chip i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; }
-button.chip:hover, .chip.pick:hover { border-color: var(--primary); }
+button.chip:hover, .chip.pick:hover, .chip.is-hover { border-color: var(--primary); }
 .chip.pick.on, button.chip.on { background: var(--primary-soft); border-color: var(--primary); }
 .badge { padding: 2px 8px; font-size: var(--text-2xs); letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); border: 1px solid var(--border); border-radius: var(--radius-pill); }
 .badge.stub { color: var(--warning); } .badge.complete { color: var(--success); }
@@ -87,3 +89,21 @@ button.chip:hover, .chip.pick:hover { border-color: var(--primary); }
 .empty { padding: 48px 24px; text-align: center; background: var(--gradient-surface); border: 1px dashed var(--border); border-radius: var(--radius-lg); }
 .skeleton { display: block; height: 1em; border-radius: var(--radius-xs); background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%) 0 / 300% 100%; animation: shimmer 1.4s linear infinite; }
 @keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* ---- kit additions (redesign phase 5): focus helper, busy button, invalid field, more callouts and badges, error state, avatar ---- */
+.btn.is-focus, .chip.is-focus, .tab.is-focus { outline: 2px solid var(--primary); outline-offset: 2px; }
+/* busy: a spinner before the label (only transform animates, and reduced motion stops it) */
+.btn[aria-busy='true'] { pointer-events: none; }
+.btn[aria-busy='true']::before { content: ''; width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: var(--radius-pill); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* invalid field: red edge plus a message with an icon or word, never colour alone */
+input[aria-invalid='true'], select[aria-invalid='true'], textarea[aria-invalid='true'], .is-invalid:is(input, select, textarea) { border-color: var(--danger); }
+.f-error { display: flex; gap: 4px; align-items: center; color: var(--danger); font-size: var(--text-xs); }
+.callout.ok { border-left-color: var(--success); } .callout.danger { border-left-color: var(--danger); }
+.badge.ok { color: var(--success); } .badge.danger { color: var(--danger); }
+.empty.error { border-style: solid; border-color: var(--danger); }
+.avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: var(--radius-sm); background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--border); font: 600 var(--text-sm) var(--font-display); color: var(--text); }
+.avatar.lg { width: 48px; height: 48px; border-radius: var(--radius-md); font-size: var(--text-lg); }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+/* a link inside running text must differ from the text by more than colour */
+p a:not(.btn, .card, .entry, .wl), .callout a, .muted a, li > a:not(.btn, .card, .entry, .side-link, .tab) { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
