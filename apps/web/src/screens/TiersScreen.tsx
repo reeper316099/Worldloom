@@ -16,8 +16,8 @@ export function TiersScreen({ w }: { w: string }) {
   const ladder = useQuery({ queryKey: ['ladder', w, id, mode, continuity, arc], enabled: !!id, queryFn: () => api.get<Ladder>(`/worlds/${w}/tiers/${id}/ladder${q({ mode, cont: continuity, arc })}`) });
   return (
     <>
-      <div className="row" style={{ marginBottom: 12, flexWrap: 'wrap' }}>
-        <h1 className="title small grow">Power tiers</h1>
+      <div className="row page-head" style={{ marginBottom: 12, flexWrap: 'wrap' }}>
+        <div className="grow"><div className="eyebrow">Analyze</div><h1 className="title">Power tiers</h1></div>
         {systems.data && systems.data.length > 1 && <select aria-label="Tier system" style={{ width: 'auto' }} value={id} onChange={(e) => setSys(e.target.value)}>{systems.data.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>}
         {world && world.arcs.length > 0 && <select aria-label="As of arc" style={{ width: 'auto' }} value={arc} onChange={(e) => setArc(e.target.value)}><option value="">Current</option>{[...world.arcs].sort((a, b) => a.order - b.order).map((a) => <option key={a.id} value={a.id}>As of: {a.name}</option>)}</select>}
       </div>

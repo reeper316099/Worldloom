@@ -47,3 +47,22 @@
 .home-type:hover, .home-tile:hover { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
 .home-type-main b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .home-health dd { font-variant-numeric: tabular-nums; }
+
+/* ---- inner screens: shared header, quieter top bar on narrow windows, calmer type list ---- */
+.pill { white-space: nowrap; }
+.topbar .crumbs { flex: 1 1 0; }
+@media (max-width: 1180px) { .jump-text, .jump kbd { display: none; } .jump { width: 36px; padding: 0; justify-content: center; } }
+.page-head:not(.lib-head) h1.title { font-size: 2rem; }
+.page-head > .grow > .eyebrow + h1.title { margin-top: 0; }
+.page-head .pill { align-self: center; }
+
+/* top bar budget: the breadcrumb gets the leftover room, the jump field and continuity picker give way first */
+.topbar .crumbs { flex: 1 1 auto; min-width: 200px; }
+.crumb:last-child { flex: none; }
+.crumb:last-child > span { max-width: 36ch; }
+.jump { width: 220px; flex: 0 1 220px; }
+.topbar select.compact { max-width: 150px; flex: 0 1 150px; }
+@media (max-width: 1500px) { .jump-text, .jump kbd { display: none; } .jump { width: 36px; flex: none; padding: 0; justify-content: center; } }
+
+/* long paths and tokens wrap inside their card instead of spilling out of it */
+.settings-grid > .card { min-width: 0; overflow-wrap: anywhere; }

@@ -62,8 +62,8 @@ export function TypesScreen({ w }: { w: string }) {
   if (!server.data) return <Loading label="Loading types" />;
   return (
     <>
-      <div className="row" style={{ marginBottom: 16, flexWrap: 'wrap' }}>
-        <div className="grow"><h1 className="title">Types & templates</h1><div className="muted">Define page types, their fields and body templates. Share them as type packs.</div></div>
+      <div className="row page-head" style={{ marginBottom: 16, flexWrap: 'wrap' }}>
+        <div className="grow"><div className="eyebrow">Manage</div><h1 className="title">Types & templates</h1><div className="muted">Define page types, their fields and body templates. Share them as type packs.</div></div>
         <select aria-label="Import mode" style={{ width: 'auto' }} value={mode} onChange={(e) => setMode(e.target.value as typeof mode)}>
           <option value="add">Import: add new only</option><option value="overwrite">Import: overwrite same slug</option><option value="replace">Import: replace all</option>
         </select>

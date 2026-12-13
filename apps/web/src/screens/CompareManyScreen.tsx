@@ -25,8 +25,8 @@ export function CompareManyScreen({ w }: { w: string }) {
   const cols = data?.pages.filter((p) => !p.hidden) ?? [];
   return (
     <>
-      <div className="row" style={{ marginBottom: 12, flexWrap: 'wrap' }}>
-        <h1 className="title small grow">Compare</h1>
+      <div className="row page-head" style={{ marginBottom: 12, flexWrap: 'wrap' }}>
+        <div className="grow"><div className="eyebrow">Analyze</div><h1 className="title">Compare</h1></div>
         <div style={{ width: 260 }}>{ids.length < 5 && <PagePicker w={w} placeholder={ids.length ? 'Add another (max 5)…' : 'Pick pages to compare…'} onPick={add} />}</div>
       </div>
       {ids.length < 2 && (

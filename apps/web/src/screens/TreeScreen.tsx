@@ -21,8 +21,8 @@ export function TreeScreen({ w }: { w: string }) {
   });
   return (
     <>
-      <div className="row" style={{ marginBottom: 12 }}>
-        <h1 className="title small grow">Trees & hierarchies</h1>
+      <div className="row page-head" style={{ marginBottom: 12 }}>
+        <div className="grow"><div className="eyebrow">Explore</div><h1 className="title">Trees & hierarchies</h1></div>
         <select aria-label="Tree source" style={{ width: 'auto' }} value={sel} onChange={(e) => setChoice(e.target.value)}>
           <optgroup label="Parent pointer (child → parent)">{sources.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}</optgroup>
           <optgroup label="Relation kind (A kind B: B is the parent)">{kinds.map((k) => <option key={k} value={`kind:${k}`}>{k}</option>)}</optgroup>

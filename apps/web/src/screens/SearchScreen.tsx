@@ -8,7 +8,7 @@ export function SearchScreen({ w, text }: { w: string; text: string }) {
   const name = (slug?: string) => types.data?.find((t) => t.slug === slug)?.name ?? slug;
   return (
     <div className="reading-column">
-      <h1 className="title">Search</h1>
+      <header className="page-head"><div className="grow"><div className="eyebrow">Find</div><h1 className="title">Search</h1></div></header>
       <div className="muted search-count">{isFetching ? 'Searching…' : `${data?.length ?? 0} result(s) for “${text}”`}</div>
       {!data && isFetching && <Loading label="Searching" />}
       {data?.length === 0 && !isFetching && (
