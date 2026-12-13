@@ -1,0 +1,49 @@
+/* Screen-level design (redesign phase 6): the page header pattern, and the library and world dashboard in the Atlas style.
+   Loaded after shell.css. Only presentation: markup and behaviour of the screens are unchanged. */
+
+/* ---- page header: eyebrow, serif title, short description on the left; actions on the right; a hairline below ---- */
+.eyebrow { margin-bottom: 4px; font: 600 var(--text-2xs) var(--font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--primary); }
+.page-head { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end; margin-bottom: var(--space-5); padding-bottom: var(--space-5); border-bottom: 1px solid var(--border); }
+.page-head h1.title { margin: 0; font-size: 2.4rem; line-height: 1.1; }
+.page-head .muted { max-width: 60ch; margin-top: 8px; }
+
+/* ---- top bar: quieter controls, one row ---- */
+.topbar { min-height: 56px; padding: 8px 24px; gap: var(--space-2); }
+.topbar select.compact { width: auto; max-width: 180px; min-height: 34px; padding-block: 4px; }
+.topbar .btn.ghost { min-height: 34px; }
+.topbar .pill { min-height: 34px; padding-block: 4px; }
+.main { padding: var(--space-5) clamp(16px, 3.5vw, 40px) var(--space-6); }
+
+/* ---- rail: the world card sits in a plain box, section titles are quiet ---- */
+.side-world { margin-bottom: 8px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.side-world:hover { border-color: var(--border-strong); }
+.side-world-name { font-family: var(--font-display); }
+.side-title { letter-spacing: .12em; }
+
+/* ---- library ---- */
+.lib-side .folder-tree, .lib-side .side-box { box-shadow: none; background: transparent; border-color: var(--border); }
+.world-card { box-shadow: var(--shadow-xs); border-radius: var(--radius-md); }
+.world-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: var(--border-strong); }
+.world-card .cover { height: 88px; }
+.world-card .cover-icon { border-radius: var(--radius-md); box-shadow: var(--shadow-xs); }
+.world-card h3 { font-size: var(--text-xl); font-weight: 600; }
+.world-card .meta { font-variant-numeric: tabular-nums; }
+.demos > h3, .group > h3 { margin: 40px 0 12px; font: 600 var(--text-2xs) var(--font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+.group > h3 { margin-top: 8px; }
+.demo-card { box-shadow: var(--shadow-xs); }
+
+/* ---- world dashboard ---- */
+.home-hero { border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-xs); }
+.home-banner { height: 140px; }
+.home-icon { margin-top: -32px; width: 72px; height: 72px; font-size: 2.3rem; border-radius: var(--radius-md); box-shadow: var(--shadow-xs); }
+.home-id .title { font-size: 2.4rem; line-height: 1.1; }
+.home-stats { gap: 0; margin-top: 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.home-stats > div { padding: 8px 16px; text-align: left; font-variant-numeric: tabular-nums; }
+.home-stats > div + div { border-left: 1px solid var(--border); }
+.home-stats dd { font-size: var(--text-xl); }
+.home-h { display: flex; align-items: center; gap: var(--space-3); }
+.home-h::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.home-type, .home-tile, .home .card { box-shadow: none; }
+.home-type:hover, .home-tile:hover { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+.home-type-main b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.home-health dd { font-variant-numeric: tabular-nums; }

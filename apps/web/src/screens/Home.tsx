@@ -117,8 +117,9 @@ export function Home() {
 
   return (
     <>
-      <header className="lib-head">
+      <header className="lib-head page-head">
         <div className="grow">
+          <div className="eyebrow">Library</div>
           <h1 className="title">Your worlds</h1>
           <div className="muted">One wiki per series, game or campaign, stored on this computer as Markdown and JSON.</div>
         </div>

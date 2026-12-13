@@ -9,6 +9,7 @@ import './tokens.css';
 import './components.css';
 import './styles.css';
 import './shell.css';
+import './screens.css';
 import './motion.css';
 import { StrictMode, useEffect, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
