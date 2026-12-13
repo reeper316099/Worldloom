@@ -5,10 +5,10 @@
 
 /** Backgrounds from tokens.css that accent-coloured text can sit on (the contrast test checks they match). */
 export const GROUNDS = {
-  dark: ['#13121a', '#0e0d14', '#1c1a26', '#252333'],
-  light: ['#f3f1f8', '#ebe8f3', '#fefdff', '#f1eef8'],
+  dark: ['#14120f', '#100e0b', '#1c1914', '#25211a'],
+  light: ['#f4efe3', '#ebe4d2', '#fbf8f0', '#eee7d6'],
 };
-const INK = '#0c0c11'; // text on a filled button in the dark theme
+const INK = '#1a1206'; // text on a filled button in the dark theme
 
 type RGB = [number, number, number];
 

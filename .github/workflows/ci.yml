@@ -60,6 +60,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run check:design
+      - run: npm run contrast
       - run: npm test
       - name: Build the Go server with the embedded UI
         working-directory: go

@@ -25,9 +25,6 @@ let base = '';
 const problems: string[] = [];
 
 /** [label, hash route, text that proves the screen rendered] */
-// Known baseline defect, found by this suite before the redesign: citation and inline-link chips fail contrast in the light theme.
-// The redesign must fix it, and this allowance must then be deleted.
-const KNOWN_A11Y = /^color-contrast \(\d+\) <span [^>]*class="(cite|be-chip)\b/;
 const SCREENS: Array<[string, string, RegExp | string]> = [
   ['library', '#/', 'Your worlds'],
   ['settings', '#/settings', 'Settings'],
@@ -54,7 +51,7 @@ async function a11y(label: string) {
     const res = await (window as unknown as { axe: { run: (c: Document, o: object) => Promise<{ violations: Array<{ id: string; impact: string; nodes: Array<{ html: string }> }> }> } }).axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } });
     return res.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id} (${v.nodes.length}) ${v.nodes[0]?.html.slice(0, 120)}`);
   });
-  expect(bad.filter((b) => !KNOWN_A11Y.test(b)), `a11y on ${label}`).toEqual([]);
+  expect(bad, `a11y on ${label}`).toEqual([]);
 }
 
 test.describe.configure({ mode: 'serial' });
