@@ -2,7 +2,7 @@
 
 Earlier releases are described on the GitHub Releases page.
 
-## Unreleased: the redesign
+## 2.3.0: the redesign (2026-12-12)
 
 A new look and layout. Your worlds, files and features are unchanged.
 
