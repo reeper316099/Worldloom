@@ -64,6 +64,7 @@ export function Nexus({ worlds }: { worlds: WorldSummary[] }) {
   return (
     <section className="nexus" aria-labelledby="nexus-h">
       <h1 id="nexus-h" className="nexus-title">The Nexus</h1>
+      <p className="muted nexus-sub">Every universe, one map</p>
       <div className="nexus-grid">
         <div className="orbit atm-space" role="group" aria-label={`Orbit map of your universes, ${worlds.length} in all`}>
           <svg className="orbit-rings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">

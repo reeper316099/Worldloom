@@ -55,7 +55,7 @@ export function DataScreen({ w }: { w: string }) {
   };
   return (
     <>
-      <header className="page-head"><div className="grow"><div className="eyebrow"><Orn name="portal" size={16} />Manage</div><h1 className="title">Import, export & security</h1></div></header>
+      <header className="page-head"><div className="grow"><div className="eyebrow"><Orn name="portal" size={16} />Manage</div><h1 className="title">Import, export & security</h1><div className="muted flavor">Bring things in or out</div></div></header>
       <EncryptionCard w={w} />
       <SyncCard w={w} />
       <section className="card" style={{ marginBottom: 16, display: 'grid', gap: 10 }}>

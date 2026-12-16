@@ -64,3 +64,14 @@ a.card:active, .card.hover:active, .world-card:active, .home-tile:active { trans
 .portal-ring { position: fixed; left: 50%; top: 50%; z-index: var(--z-overlay); width: 40vmin; height: 40vmin; margin: -20vmin 0 0 -20vmin; border: 3px solid var(--primary); border-radius: 50%; pointer-events: none; opacity: 0; animation: portal 260ms var(--ease) forwards; }
 @keyframes portal { from { transform: scale(.2); opacity: .85; } to { transform: scale(2.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .portal-ring { display: none; } }
+
+/* phase 7 (Multiverse): universes arrive on the map one after another, nodes and dock emblems lift under the pointer.
+   transform and opacity only, 220 ms at most, played once; the reduced-motion block above switches all of it off. */
+@keyframes node-in { from { transform: translate(-50%, calc(-50% + 8px)); } }
+.orbit-node { animation: node-in var(--dur-slow) var(--ease) backwards; transition: transform var(--dur) var(--ease); }
+.orbit-node:nth-of-type(2) { animation-delay: 20ms; } .orbit-node:nth-of-type(3) { animation-delay: 40ms; } .orbit-node:nth-of-type(4) { animation-delay: 60ms; }
+.orbit-node:nth-of-type(5) { animation-delay: 80ms; } .orbit-node:nth-of-type(n + 6) { animation-delay: 100ms; }
+.orbit-node:hover, .orbit-node:focus-visible { transform: translate(-50%, calc(-50% - 3px)); }
+.dock-item { transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
+.dock-item:hover { transform: scale(1.08); }
+@media (max-width: 860px) { .orbit-node { animation: none; } .orbit-node:hover, .orbit-node:focus-visible { transform: translateY(-3px); } }

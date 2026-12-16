@@ -27,7 +27,7 @@ export function CompareManyScreen({ w }: { w: string }) {
   return (
     <>
       <div className="row page-head" style={{ marginBottom: 12, flexWrap: 'wrap' }}>
-        <div className="grow"><div className="eyebrow"><Orn name="orbit" size={16} />Analyze</div><h1 className="title">Compare</h1></div>
+        <div className="grow"><div className="eyebrow"><Orn name="orbit" size={16} />Analyze</div><h1 className="title">Compare</h1><div className="muted flavor">Side by side</div></div>
         <div style={{ width: 260 }}>{ids.length < 5 && <PagePicker w={w} placeholder={ids.length ? 'Add another (max 5)…' : 'Pick pages to compare…'} onPick={add} />}</div>
       </div>
       {ids.length < 2 && (

@@ -33,7 +33,7 @@ function BoardList({ w }: { w: string }) {
   };
   return (
     <>
-      <header className="page-head"><div className="grow"><div className="eyebrow"><Orn name="star" size={16} />Analyze</div><h1 className="title">Tier lists</h1></div></header>
+      <header className="page-head"><div className="grow"><div className="eyebrow"><Orn name="star" size={16} />Analyze</div><h1 className="title">Tier lists</h1><div className="muted flavor">Rank anything, your way</div></div></header>
       <form className="row" style={{ maxWidth: 520, marginBottom: 16 }} onSubmit={(e) => { e.preventDefault(); if (name.trim()) void create(); }}>
         <input aria-label="New tier list name" placeholder="e.g. Strongest at the end of Arc 3" value={name} onChange={(e) => setName(e.target.value)} />
         <button className="btn primary" disabled={!name.trim()}>Create</button>

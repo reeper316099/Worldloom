@@ -109,7 +109,7 @@ export function GraphScreen({ w }: { w: string }) {
   return (
     <>
       <div className="row page-head" style={{ marginBottom: 10, flexWrap: 'wrap' }}>
-        <div className="grow"><div className="eyebrow"><Orn name="constellation" size={16} />Explore</div><h1 className="title">Relationship graph</h1></div>
+        <div className="grow"><div className="eyebrow"><Orn name="constellation" size={16} />Explore</div><h1 className="title">Relationship graph</h1><div className="muted flavor">Threads of this universe</div></div>
         <div style={{ width: 220 }}><PagePicker w={w} placeholder="Focus on a page…" onPick={(h) => setFocus(h)} /></div>
         {focus && <><button type="button" className="pill" title="Clear focus" onClick={() => setFocus(null)}>✕ {focus.title}</button><select aria-label="Hops" style={{ width: 'auto' }} value={hops} onChange={(e) => setHops(Number(e.target.value))}>{[1, 2, 3, 4].map((h) => <option key={h} value={h}>{h} hop{h > 1 ? 's' : ''}</option>)}</select></>}
         {world && world.arcs.length > 0 && <select aria-label="As of arc" style={{ width: 'auto' }} value={arc} onChange={(e) => setArc(e.target.value)}><option value="">All time</option>{[...world.arcs].sort((a, b) => a.order - b.order).map((a) => <option key={a.id} value={a.id}>As of: {a.name}</option>)}</select>}

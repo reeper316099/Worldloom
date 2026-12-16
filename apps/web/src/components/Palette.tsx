@@ -33,14 +33,14 @@ function PaletteInner({ kind, slug, close }: { kind: 'command' | 'open'; slug?: 
     }));
     if (kind === 'open') return pages;
     const cmds: Item[] = [
-      { key: 'home', label: 'Go to Worlds home', run: nav('/') },
+      { key: 'home', label: 'Go to the Nexus', run: nav('/') },
       { key: 'mode', label: `Switch to ${s.mode === 'author' ? 'reader' : 'author'} mode`, hint: 'Ctrl/Cmd+Shift+S', run: () => { close(); s.toggleMode(); void qc.invalidateQueries(); } },
       { key: 'theme', label: 'Cycle theme', run: () => { close(); s.setTheme(s.theme === 'dark' ? 'light' : s.theme === 'light' ? 'system' : 'dark'); } },
       { key: 'density', label: 'Toggle compact density', run: () => { close(); s.setDensity(s.density === 'compact' ? 'comfortable' : 'compact'); } },
       { key: 'help', label: 'Keyboard shortcuts', hint: '?', run: () => { close(); s.setHelp(true); } },
     ];
     if (slug) {
-      cmds.unshift({ key: 'dash', label: 'Go to world dashboard', run: nav(wPath(slug)) });
+      cmds.unshift({ key: 'dash', label: 'Go to universe home', run: nav(wPath(slug)) });
       cmds.unshift({ key: 'progress', label: 'Set my progress…', run: () => { close(); s.setProgress(true); } });
       cmds.unshift({ key: 'canon', label: 'Manage continuities, sources & arcs', run: nav(wPath(slug, 'canon')) });
       cmds.unshift({ key: 'types', label: 'Manage types & templates', run: nav(wPath(slug, 'types')) });

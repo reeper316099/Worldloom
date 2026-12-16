@@ -8,6 +8,7 @@ A local-first desktop wiki builder for deep fictional lore: manhwa / manhua / an
 - **Visual lore tools** — relationship graph, hierarchies, parallel-track timeline, power-tier ladders, compare tool, tier-list boards.
 - **Private** — no accounts, no telemetry, **zero network calls** (the optional Lorekeeper link is loopback-only and off by default). Worlds are plain Markdown + JSON in your app-data folder, optionally **encrypted** per world.
 - **Block editor** — an AppFlowy-style editor with a page icons and covers, a slash menu, a block menu, tables, toggles, an outline, `[[link]]` chips, drag handles and spoiler / continuity / DM blocks, saving to plain Markdown (with a Source view for raw editing).
+- **The Nexus** — the home screen is a map of your universes (worlds): the most recently edited sit nearest the middle, a Continue panel takes you back to your last page, and Ctrl/Cmd+K jumps to any universe. Each universe wears one of five looks (Deep Space, Neon Noir, Blueprint, Retro Future, Paper Cutout) picked from its id, with its own emblem; text always sits on solid panels, and every look is contrast-checked in both themes ([details](docs/multiverse-redesign/README.md)).
 - **World home pages** — a banner, pinned pages and a welcome page of your own for each world.
 - **Bring a wiki with you** — import a Fandom / MediaWiki XML export: infoboxes become fields, redirects become aliases, and you preview before anything is written.
 - **Share & sync without a cloud** — spoiler-safe bundles, three-way merges with conflict pages, shared-folder sync, and a Lorekeeper progress link ([details](docs/PRIVACY_AND_SYNC.md)).
@@ -37,7 +38,7 @@ go test ./...                         # unit, API, spoiler-leak, sync, encryptio
 
 For UI work with hot reload (this part uses Node 22): `npm install && npm run dev` runs the Go server on `127.0.0.1:4777` and Vite on `http://localhost:5173`. `npm run e2e` runs the Playwright end-to-end tests in headless Chromium against the Go server.
 
-Open a **demo world** from the home screen, or create your own from a template. Sort worlds into **folders** (folders can be nested) from the sidebar on the home screen, and give each world a category and tags. Inside a world, the sidebar sorts **pages** into nested folders too.
+Open a **demo world** from the Nexus (the home screen), or create your own from a template. Sort worlds into **folders** (folders can be nested) from the sidebar on the home screen, and give each world a category and tags. Inside a world, the sidebar sorts **pages** into nested folders too.
 
 ## Where is my data?
 

@@ -29,7 +29,7 @@ export function Dashboard({ w }: { w: string }) {
   const health = useQuery({ queryKey: ['health', w], queryFn: () => api.get<Health>(`/worlds/${w}/health-report${q({ mode: 'author' })}`) });
   const [text, setText] = useState('');
   const [editing, setEditing] = useState(false);
-  if (error) return <div className="card">World not found. <a href="#/">Back to worlds</a></div>;
+  if (error) return <div className="card">Universe not found. <a href="#/">Back to the Nexus</a></div>;
   if (!world) {
     return (
       <div className="home" role="status" aria-label="Loading world">
@@ -85,7 +85,7 @@ export function Dashboard({ w }: { w: string }) {
 
       {pinned.length > 0 && (
         <section aria-label="Pinned pages">
-          <h2 className="home-h"><Orn name="anchor" size={16} />Pinned</h2>
+          <h2 className="home-h"><Orn name="anchor" size={16} />Pinned<span className="flavor-tag">Anchors</span></h2>
           <div className="home-pins">{pinned.map((p) => <Tile key={p.id} w={w} page={p} type={type(p.type)} color={typeColor(types.data, p.type)} />)}</div>
         </section>
       )}
@@ -108,7 +108,7 @@ export function Dashboard({ w }: { w: string }) {
             <h2 className="home-h"><Orn name="thread" size={16} />Recently edited</h2>
             {recent.data?.items.length === 0 && (
               <div className="empty">
-                <h2>This world is still blank</h2>
+                <h2>This universe is still blank</h2>
                 <p className="muted">Write the first page, or bring a wiki with you.</p>
                 <div className="row home-empty-actions"><a className="btn primary" href={`#/w/${w}/new`}>Create a page</a><a className="btn" href={`#/w/${w}/data`}>Import a wiki</a></div>
               </div>

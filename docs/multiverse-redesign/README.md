@@ -10,3 +10,4 @@ Style: "Multiverse" (hub of universes with per-universe skins). Phases are commi
 6. [Phase 5: shell and Nexus](phase-5-shell-and-nexus.md)
 7. [Phase 6a: first two universe screens](phase-6a-universe-screens.md)
 8. [Phase 6b: the remaining screens](phase-6b-remaining-screens.md)
+9. [Phase 7: motion, microcopy, README](phase-7-motion-and-microcopy.md)

@@ -119,7 +119,7 @@ class Boundary extends Component<{ children: ReactNode; resetKey: string }, { er
   static getDerivedStateFromError(err: Error) { return { err }; }
   static getDerivedStateFromProps(p: { resetKey: string }, s: { key: string }) { return p.resetKey !== s.key ? { err: undefined, key: p.resetKey } : null; }
   render() {
-    return this.state.err ? <div className="card" role="alert"><h3>Something went wrong on this screen</h3><pre className="muted" style={{ whiteSpace: 'pre-wrap' }}>{this.state.err.message}</pre><a className="btn" href="#/">Back to worlds</a></div> : this.props.children;
+    return this.state.err ? <div className="card" role="alert"><h3>Something went wrong on this screen</h3><pre className="muted" style={{ whiteSpace: 'pre-wrap' }}>{this.state.err.message}</pre><a className="btn" href="#/">Back to the Nexus</a></div> : this.props.children;
   }
 }
 

@@ -42,7 +42,7 @@ export function SettingsScreen() {
   const desktop = window.worldloomDesktop;
   return (
     <>
-      <header className="page-head"><div className="grow"><div className="eyebrow"><Orn name="ring" size={16} />Application</div><h1 className="title">Settings</h1></div></header>
+      <header className="page-head"><div className="grow"><div className="eyebrow"><Orn name="ring" size={16} />Application</div><h1 className="title">Settings</h1><div className="muted flavor">Constants: how Worldloom looks and behaves</div></div></header>
       <div className="settings-grid">
         <section className="card" style={{ display: 'grid', gap: 10 }}>
           <h3 style={{ margin: 0 }}>Appearance</h3>
