@@ -2,6 +2,13 @@
 
 Earlier releases are described on the GitHub Releases page.
 
+## Unreleased
+
+### Update an imported wiki
+- Import a newer export of a Fandom wiki you already imported and choose "Update pages I imported before": changed articles are updated in place, new articles are added, and nothing is deleted. There is no need to delete the world and start again.
+- Pages you edited yourself are kept (or take the wiki's version, if you choose). Pages that are no longer in the export are left as they are, and pages you deleted stay deleted.
+- Worldloom remembers which type you chose for each infobox kind, so you do not have to pick them again. Wikis imported before this version are matched by page name, and any page that differs counts as edited, so nothing of yours is overwritten unless you ask.
+
 ## 2.3.0: the redesign (2026-12-12)
 
 A new look and layout. Your worlds, files and features are unchanged.

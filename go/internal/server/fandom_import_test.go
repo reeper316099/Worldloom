@@ -165,3 +165,77 @@ func TestFandomFile(t *testing.T) {
 		_ = os.WriteFile(out, []byte(b.String()), 0o600)
 	}
 }
+
+// A newer export of the same wiki updates pages in place: untouched pages follow the wiki, edited pages are
+// kept, new articles are created, and nothing is deleted.
+func TestFandomUpdate(t *testing.T) {
+	repo := blankRepo(t)
+	mapping := map[string]string{"Character": "character", "": "location"}
+	if _, err := repo.FandomImport(FandomInput{XML: sampleWiki, Step: "commit", Mapping: mapping}); err != nil {
+		t.Fatal(err)
+	}
+	orla, tide := repo.resolve("Orla Vance", ""), repo.resolve("Tidewall", "")
+	if orla == nil || tide == nil {
+		t.Fatal("import did not create the pages")
+	}
+	// you edit Tidewall; the wiki edits both Orla Vance and Tidewall and adds Low Ferry
+	repo.mu.Lock()
+	cur := *repo.pages[tide.ID]
+	cur.Body += "\nMy own note.\n"
+	if err := repo.persist(&cur, nil, true, "edit"); err != nil {
+		t.Fatal(err)
+	}
+	repo.mu.Unlock()
+	next := strings.NewReplacer("keeps the lamps of", "tends the lamps of", "A town.", "A walled town.").Replace(sampleWiki)
+	next = strings.Replace(next, "<page><title>Tidewall</title>", "<page><title>Low Ferry</title><ns>0</ns><revision><text>A crossing.</text></revision></page>\n<page><title>Tidewall</title>", 1)
+	in := FandomInput{XML: next, Mapping: mapping, Mode: "update", Step: "analyze"}
+	an, err := repo.FandomImport(in)
+	if err != nil || an["previous"] == nil {
+		t.Fatalf("analyze should remember the earlier import: %v %v", an, err)
+	}
+	in.Step = "preview"
+	pv, err := repo.FandomImport(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := pv["counts"].(map[string]int)
+	if c["update"] != 1 || c["kept"] != 1 || c["create"] != 1 {
+		t.Fatalf("preview counts %v", c)
+	}
+	in.Step = "commit"
+	res, err := repo.FandomImport(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res["updated"] != 1 || res["created"] != 1 || res["kept"] != 1 || len(res["errors"].([]string)) != 0 {
+		t.Fatalf("result %v", res)
+	}
+	if o := repo.resolve("Orla Vance", ""); o.ID != orla.ID || !strings.Contains(o.Body, "tends the lamps") {
+		t.Errorf("Orla Vance was not updated in place: %v", o)
+	}
+	if td := repo.resolve("Tidewall", ""); !strings.Contains(td.Body, "My own note.") || strings.Contains(td.Body, "walled") {
+		t.Errorf("your edit to Tidewall was not kept: %s", td.Body)
+	}
+	if repo.resolve("Low Ferry", "") == nil {
+		t.Error("the new article was not created")
+	}
+	// the same export again changes nothing
+	in.Step = "preview"
+	pv, _ = repo.FandomImport(in)
+	if c := pv["counts"].(map[string]int); c["update"] != 0 || c["create"] != 0 {
+		t.Errorf("a repeat update should be a no-op, got %v", c)
+	}
+	// choosing the wiki's version replaces the edited page; a page dropped from the export is never deleted
+	in.Conflicts = "wiki"
+	in.XML = strings.Replace(next, "<page><title>Low Ferry</title>", "<page><title>Low Ferry Gone</title>", 1)
+	in.Step = "commit"
+	if _, err := repo.FandomImport(in); err != nil {
+		t.Fatal(err)
+	}
+	if td := repo.resolve("Tidewall", ""); strings.Contains(td.Body, "My own note.") || !strings.Contains(td.Body, "walled") {
+		t.Errorf("the wiki's version was not applied: %s", td.Body)
+	}
+	if repo.resolve("Low Ferry", "") == nil {
+		t.Error("a page missing from the export was deleted")
+	}
+}

@@ -7,6 +7,7 @@ worlds/<slug>/world.json            continuities, sources, arcs, tier systems, p
 worlds/<slug>/schema/entity-types.json
 worlds/<slug>/pages/<type>/<slug>.md
 worlds/<slug>/relations.json
+worlds/<slug>/wiki-imports.json     where wiki-imported pages came from (for updating them); safe to delete
 worlds/<slug>/assets/<hash>.<ext>
 worlds/<slug>/history/<page-id>/<ts>.json    revisions (+ _tx/ undo journals)
 config/settings.json                app settings

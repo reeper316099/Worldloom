@@ -840,6 +840,46 @@ func (e *TimelineEvent) Validate() error {
 	return nil
 }
 
+// WikiImportsFile remembers where pages imported from a wiki export came from, so a newer export of the same
+// wiki can update them in place. Kept beside the pages, never inside them, so the page format is unchanged.
+type WikiImportsFile struct {
+	SchemaVersion float64               `json:"schemaVersion"`
+	Sources       map[string]WikiSource `json:"sources"` // keyed by the wiki's site name
+}
+
+// WikiSource is one wiki: when it was last imported, which type each infobox kind went to, and its pages.
+type WikiSource struct {
+	UpdatedAt string                    `json:"updatedAt"`
+	Mapping   map[string]string         `json:"mapping"` // infobox kind -> type slug
+	Pages     map[string]WikiSourcePage `json:"pages"`   // keyed by the article's title on the wiki
+}
+
+// WikiSourcePage links an article to its page and fingerprints the imported content (type, fields, body,
+// categories) so "edited here since the import" can be told apart from "unchanged".
+type WikiSourcePage struct {
+	ID   string `json:"id"`
+	Hash string `json:"hash"`
+}
+
+func (f *WikiImportsFile) Normalize() {
+	if f.SchemaVersion == 0 {
+		f.SchemaVersion = 1
+	}
+	if f.Sources == nil {
+		f.Sources = map[string]WikiSource{}
+	}
+	for k, s := range f.Sources {
+		if s.Mapping == nil {
+			s.Mapping = map[string]string{}
+		}
+		if s.Pages == nil {
+			s.Pages = map[string]WikiSourcePage{}
+		}
+		f.Sources[k] = s
+	}
+}
+func (f *WikiImportsFile) Validate() error { return nil }
+
 type TimelineFile struct {
 	SchemaVersion float64         `json:"schemaVersion"`
 	Events        []TimelineEvent `json:"events"`

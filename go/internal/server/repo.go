@@ -92,6 +92,7 @@ type WorldRepo struct {
 	typesFile     *jsonstore.JSONFile[shared.EntityTypesFile]
 	relationsFile *jsonstore.JSONFile[shared.RelationsFile]
 	timelineFile  *jsonstore.JSONFile[shared.TimelineFile]
+	wikiFile      *jsonstore.JSONFile[shared.WikiImportsFile]
 
 	fileOf, idOf, hashOf map[string]string
 	titleMap, aliasMap   map[string][]string
@@ -142,6 +143,10 @@ func OpenRepo(dir string, opts RepoOptions) (*WorldRepo, error) {
 		Defaults: func() shared.TimelineFile {
 			return shared.TimelineFile{SchemaVersion: 1, Events: []shared.TimelineEvent{}}
 		}})
+	r.wikiFile = jsonstore.NewJSONFile(r.p("wiki-imports.json"), jsonstore.Options[shared.WikiImportsFile]{Decode: shared.Decode[shared.WikiImportsFile], Version: 1, BackupDir: backupDir, Codec: opts.Codec,
+		Defaults: func() shared.WikiImportsFile {
+			return shared.WikiImportsFile{SchemaVersion: 1, Sources: map[string]shared.WikiSource{}}
+		}})
 	var err error
 	if r.world, err = r.worldFile.Load(); err != nil {
 		return nil, err
@@ -155,6 +160,9 @@ func OpenRepo(dir string, opts RepoOptions) (*WorldRepo, error) {
 		return nil, err
 	}
 	if _, err := r.timelineFile.Load(); err != nil {
+		return nil, err
+	}
+	if _, err := r.wikiFile.Load(); err != nil {
 		return nil, err
 	}
 	_ = os.MkdirAll(r.p("pages"), 0o755)

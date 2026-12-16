@@ -293,8 +293,11 @@ func topCounts(m map[string]int, n int) []nameCount {
 type FandomInput struct {
 	XML     string            `json:"xml"`
 	Mapping map[string]string `json:"mapping"` // infobox kind -> type slug; absent or "" skips the kind
-	Mode    string            `json:"mode"`
-	Step    string            `json:"step"` // analyze | preview | commit
+	Mode    string            `json:"mode"`    // skip | overwrite | rename | update (update pages imported earlier)
+	// Conflicts decides, in update mode, what happens to a page edited both here and on the wiki:
+	// "keep" (default) leaves yours alone, "wiki" replaces it with the wiki's version.
+	Conflicts string `json:"conflicts"`
+	Step      string `json:"step"` // analyze | preview | commit
 }
 
 // FandomImport runs one step of the wiki import.
@@ -302,8 +305,8 @@ func (r *WorldRepo) FandomImport(in FandomInput) (map[string]any, error) {
 	if in.Mode == "" {
 		in.Mode = "skip"
 	}
-	if in.Mode != "skip" && in.Mode != "overwrite" && in.Mode != "rename" {
-		return nil, badRequest("mode must be skip, overwrite or rename")
+	if in.Mode != "skip" && in.Mode != "overwrite" && in.Mode != "rename" && in.Mode != "update" {
+		return nil, badRequest("mode must be skip, overwrite, rename or update")
 	}
 	if in.Step != "analyze" && in.Step != "preview" && in.Step != "commit" {
 		return nil, badRequest("step must be analyze, preview or commit")
@@ -314,9 +317,49 @@ func (r *WorldRepo) FandomImport(in FandomInput) (map[string]any, error) {
 	}
 	types := r.Types()
 	if in.Step == "analyze" {
-		return map[string]any{"site": w.export.Site, "articles": len(w.articles), "redirects": w.redirects, "merged": w.merged, "kinds": w.kinds(types)}, nil
+		out := map[string]any{"site": w.export.Site, "articles": len(w.articles), "redirects": w.redirects, "merged": w.merged, "kinds": w.kinds(types)}
+		r.mu.Lock()
+		if src := r.wikiSource(w.siteKey()); len(src.Pages) > 0 {
+			remembered := map[string]string{}
+			for k, v := range src.Mapping {
+				if r.typeBySlug(v) != nil {
+					remembered[k] = v
+				}
+			}
+			out["previous"] = map[string]any{"updatedAt": src.UpdatedAt, "pages": len(src.Pages), "mapping": remembered}
+		}
+		r.mu.Unlock()
+		return out, nil
 	}
 	p := w.plan(in.Mapping, types)
+	if in.Mode == "update" {
+		takeWiki := in.Conflicts == "wiki"
+		if in.Step == "preview" {
+			r.mu.Lock()
+			up := r.planFandomUpdate(w, p.items, takeWiki)
+			r.mu.Unlock()
+			items := []map[string]any{}
+			for _, e := range up.entries {
+				if e.action != "skip" && e.action != "unchanged" && len(items) < 300 {
+					items = append(items, map[string]any{"title": e.item.Title, "type": e.item.Type, "action": e.action, "source": e.item.Source, "warnings": e.item.Warnings})
+				}
+			}
+			cut := func(l []string) []string {
+				if len(l) > 50 {
+					return l[:50]
+				}
+				return l
+			}
+			return map[string]any{"counts": up.counts(), "items": items, "newFields": p.newFields, "dropped": topCounts(p.dropped, 20),
+				"missing": cut(up.missing), "missingCount": len(up.missing), "gone": cut(up.gone)}, nil
+		}
+		if len(p.newFields) > 0 {
+			if err := r.SetTypes(p.types); err != nil {
+				return nil, err
+			}
+		}
+		return r.commitFandomUpdate(w, p.items, in.Mapping, takeWiki)
+	}
 	if in.Step == "preview" {
 		counts := map[string]int{"create": 0, "overwrite": 0, "rename": 0, "skip": 0}
 		items := []map[string]any{}
@@ -333,5 +376,11 @@ func (r *WorldRepo) FandomImport(in FandomInput) (map[string]any, error) {
 			return nil, err
 		}
 	}
-	return r.CommitImport(p.items, in.Mode)
+	planned := r.PlanImport(p.items, in.Mode)
+	res, err := r.CommitImport(p.items, in.Mode)
+	if err != nil {
+		return nil, err
+	}
+	r.recordWikiImport(w, planned, in.Mapping)
+	return res, nil
 }
