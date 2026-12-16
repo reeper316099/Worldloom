@@ -4,6 +4,19 @@ Earlier releases are described on the GitHub Releases page.
 
 ## Unreleased
 
+### The Multiverse look
+- The home screen is now **the Nexus**: a map of your worlds ("universes") with the most recently edited nearest the middle, a Continue panel that takes you back to the last world you worked in and its latest pages, and the full library (folders, categories, tags, search, create, join, import) just below.
+- Each world gets one of five looks (Deep Space, Neon Noir, Blueprint, Retro Future, Paper Cutout), picked automatically from its id so it never changes, with its own emblem. A world's own accent colour still applies. Layout, controls and behaviour are the same in every look.
+- A row of emblems at the top of the sidebar jumps between your most recent worlds; Ctrl/Cmd+K can now "Jump to" any world, including sealed ones (which ask for the passphrase).
+- A short ring plays when you open a world (turned off by reduced motion and Plain mode).
+- Short flavour subtitles under screen titles (for example "Threads of this universe" under the graph) and a few labels now say "universe" or "the Nexus". Everything else keeps its plain name.
+- **Plain mode** (Settings, Appearance): turns off the star field, glass panels, textures and the opening ring. It is saved on this device only.
+- New bundled font (Sora, SIL Open Font License) for headings; the interface font is unchanged. No network, accounts or telemetry were added.
+- Removed old blur and brightness-filter effects (dialog backdrop blur, button hover brightness).
+
+### Checks
+- Accessibility checks on every screen in every look and both themes, a check that no control moves between looks, a check that measures real text contrast over textures and glass, and a check that no control from 2.3.0 was lost (895 before, 918 now, none removed).
+
 ### Update an imported wiki
 - Import a newer export of a Fandom wiki you already imported and choose "Update pages I imported before": changed articles are updated in place, new articles are added, and nothing is deleted. There is no need to delete the world and start again.
 - Pages you edited yourself are kept (or take the wiki's version, if you choose). Pages that are no longer in the export are left as they are, and pages you deleted stay deleted.

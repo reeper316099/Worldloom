@@ -18,11 +18,11 @@ A local-first desktop wiki builder for deep fictional lore: manhwa / manhua / an
 | ![page](docs/screenshots/page-reader-mode.png) | ![timeline](docs/screenshots/timeline.png) |
 | ![dashboard](docs/screenshots/dashboard.png) | ![graph](docs/screenshots/graph.png) |
 
-| Library | Dashboard, light theme |
+| The Nexus (home screen) | Dashboard, light theme |
 | --- | --- |
-| ![library](docs/screenshots/library.png) | ![dashboard in the light theme](docs/screenshots/dashboard-light.png) |
+| ![the Nexus](docs/screenshots/nexus.png) | ![dashboard in the light theme](docs/screenshots/dashboard-light.png) |
 
-*(Screenshots show the bundled, fully invented demo worlds.)*
+*(Screenshots show the bundled, fully invented demo worlds and a few empty invented ones.)*
 
 ## Run it
 
