@@ -9,6 +9,7 @@ import { ALL, UNFILED, FolderTree, MoveToFolder, childrenOf, dragWorld, pathTo }
 import { WorldDialog } from '../components/WorldDialog';
 import { Icon } from '../components/Icon';
 import { Loading } from '../components/States';
+import { Nexus } from '../components/Nexus';
 import { CATEGORIES, UNCATEGORIZED, categoryIcon } from '../library';
 
 type Sort = 'edited' | 'name' | 'pages';
@@ -117,10 +118,11 @@ export function Home() {
 
   return (
     <>
+      <Nexus worlds={worlds} />
       <header className="lib-head page-head">
         <div className="grow">
           <div className="eyebrow">Library</div>
-          <h1 className="title">Your worlds</h1>
+          <h2 className="title">Your worlds</h2>
           <div className="muted">One wiki per series, game or campaign, stored on this computer as Markdown and JSON.</div>
         </div>
         <button className="btn ghost" onClick={() => setJoining(true)}>Join synced world…</button>

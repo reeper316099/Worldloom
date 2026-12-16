@@ -75,5 +75,55 @@ test('switching worlds: each lands on its own content, and the library is one st
 test('recent work: the overview of a world lists recently edited pages', async () => {
   await page.goto(base + '#/w/the-ashen-ascent');
   await expect(page.getByRole('heading', { name: 'The Ashen Ascent' })).toBeVisible();
-  await expect(page.getByText(/recent/i).first()).toBeVisible();
+  // not just the word: the section lists real page links from this world
+  const section = page.locator('section', { has: page.getByRole('heading', { name: /recent/i }) }).first();
+  await expect(section).toBeVisible();
+  expect(await section.locator('a[href*="#/w/the-ashen-ascent/p/"]').count(), 'recent pages link into the world').toBeGreaterThan(0);
+});
+
+test('nexus: an orbit node per universe, a continue panel, the dock, and Jump to a universe', async () => {
+  await page.goto(base + '#/');
+  const map = page.getByRole('group', { name: /Orbit map of your universes, 2 in all/ });
+  await expect(map).toBeVisible();
+  for (const [name, slug] of [['The Ashen Ascent', 'the-ashen-ascent'], ['Gloamreach Campaign', 'gloamreach-campaign']]) {
+    const node = map.getByRole('link', { name: new RegExp(`^${name}, \\d+ pages?`) });
+    await expect(node, name).toBeVisible();
+    await expect(node).toHaveAttribute('href', `#/w/${slug}`);
+    await expect(node.locator('.orbit-plate'), 'the name is written, not only coloured').toHaveText(name);
+    await expect(page.getByRole('group', { name: 'Universes', exact: true }).getByRole('link', { name }), `${name} in dock`).toBeVisible();
+  }
+  const cont = page.getByRole('region', { name: 'Continue' });
+  await expect(cont).toBeVisible();
+  expect(await cont.locator('a[href*="/p/"]').count(), 'continue lists real pages').toBeGreaterThan(0);
+  // each universe wears a skin and its own emblem
+  const skins = await map.locator('.orbit-node').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.skin));
+  expect(skins.every((k) => ['prime', 'noir', 'blueprint', 'retro', 'paper'].includes(k ?? ''))).toBe(true);
+  // Jump
+  await page.keyboard.press('Control+k');
+  await page.getByRole('textbox', { name: 'Search', exact: true }).fill('Jump to Gloam');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#\/w\/gloamreach-campaign/);
+  // the dock leads back to the Nexus
+  await page.getByRole('group', { name: 'Universes', exact: true }).getByRole('link', { name: 'The Nexus' }).click();
+  await expect(page.getByRole('heading', { name: 'The Nexus' })).toBeVisible();
+});
+
+test('portal: one short ring when a universe opens, none under reduced motion', async () => {
+  const rings = () => page.evaluate(() => document.querySelectorAll('.portal-ring').length);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(base + '#/');
+  await page.reload();
+  const node = page.getByRole('group', { name: /Orbit map/ }).getByRole('link', { name: /^The Ashen Ascent/ });
+  await node.click();
+  await expect(page).toHaveURL(/#\/w\/the-ashen-ascent/);
+  const t0 = Date.now();
+  expect(await rings(), 'ring plays on entry').toBe(1);
+  await page.waitForFunction(() => document.querySelectorAll('.portal-ring').length === 0, undefined, { timeout: 1000 });
+  expect(Date.now() - t0, 'ring is gone within 400 ms').toBeLessThan(400);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(base + '#/');
+  await page.reload();
+  await page.getByRole('group', { name: /Orbit map/ }).getByRole('link', { name: /^Gloamreach/ }).click();
+  await expect(page).toHaveURL(/#\/w\/gloamreach-campaign/);
+  expect(await rings(), 'no ring under reduced motion').toBe(0);
 });

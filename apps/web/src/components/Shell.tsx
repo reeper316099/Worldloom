@@ -1,8 +1,11 @@
 /** Pieces of the app shell: the library rail, the world section tabs and the breadcrumb trail. */
 import { useQuery } from '@tanstack/react-query';
 import { api, q, type PageHidden, type PageView } from '../api';
-import { useMode, useWorld } from '../hooks';
+import { useMode, useWorld, useWorlds } from '../hooks';
 import { useRoute } from '../router';
+import { useApp } from '../store';
+import { skinFor } from '../skin';
+import { Emblem } from './Emblem';
 import { Icon } from './Icon';
 
 /** The world's sections, in two groups: reading/exploring and managing. [route, label, icon] */
@@ -16,6 +19,27 @@ export function Brand() {
   return <a className="rail-brand" href="#/"><span className="rail-mark" aria-hidden="true" />Worldloom</a>;
 }
 
+/** The universe dock: the Nexus and the most recently edited universes, each as its emblem. Names are on the links (and in tooltips). */
+export function UniverseDock({ current }: { current?: string }) {
+  const { path } = useRoute();
+  const { data } = useWorlds();
+  const recent = [...(data ?? [])].sort((a, b) => b.lastEdited.localeCompare(a.lastEdited)).slice(0, 8);
+  const shown = current && !recent.some((w) => w.slug === current) ? [...recent.slice(0, 7), ...(data ?? []).filter((w) => w.slug === current)] : recent;
+  const atNexus = path[0] !== 'w' && path[0] !== 'settings';
+  return (
+    <div className="dock" role="group" aria-label="Universes">
+      <a className={`dock-item ${atNexus ? 'on' : ''}`} href="#/" aria-label="The Nexus" aria-current={atNexus ? 'page' : undefined} title="The Nexus"><Emblem id="nexus" size={30} shape="circle" glyph="nexus" /></a>
+      {shown.map((w) => (
+        <a key={w.slug} className={`dock-item ${w.slug === current ? 'on' : ''}`} data-skin={skinFor(w.slug)} data-portal={w.locked ? undefined : w.slug} href={`#/w/${w.slug}`}
+          aria-label={w.locked ? `${w.name} (sealed)` : w.name} aria-current={w.slug === current ? 'page' : undefined} title={w.name}
+          onClick={w.locked ? (e) => { e.preventDefault(); useApp.getState().setUnlock(w.slug); } : undefined}>
+          <Emblem id={w.slug} size={30} glyph={w.locked ? 'lock' : undefined} />
+        </a>
+      ))}
+    </div>
+  );
+}
+
 /** The rail outside a world: the library and settings. */
 export function LibraryNav() {
   const { path } = useRoute();
@@ -23,6 +47,7 @@ export function LibraryNav() {
   return (
     <nav className="sidebar" aria-label="Worldloom">
       <Brand />
+      <UniverseDock />
       <a className={`side-link ${on === 'worlds' ? 'on' : ''}`} href="#/" aria-current={on === 'worlds' ? 'page' : undefined} title="Worlds"><Icon name="canon" /><span>Worlds</span></a>
       <a className={`side-link ${on === 'settings' ? 'on' : ''}`} href="#/settings" aria-current={on === 'settings' ? 'page' : undefined} title="Settings"><Icon name="settings" /><span>Settings</span></a>
     </nav>

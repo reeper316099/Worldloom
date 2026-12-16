@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../store';
 import { go, wPath } from '../router';
-import { useSearch, useTypes } from '../hooks';
+import { useSearch, useTypes, useWorlds } from '../hooks';
 import { useQueryClient } from '@tanstack/react-query';
 
 interface Item { key: string; label: string; hint?: string; run: () => void }
@@ -22,6 +22,7 @@ function PaletteInner({ kind, slug, close }: { kind: 'command' | 'open'; slug?: 
   const w = slug ?? '';
   const search = useSearch(w, text, kind === 'open' ? 'suggest' : 'search');
   const types = useTypes(w);
+  const worlds = useWorlds();
   useEffect(() => ref.current?.focus(), []);
 
   const items = useMemo<Item[]>(() => {
@@ -46,10 +47,12 @@ function PaletteInner({ kind, slug, close }: { kind: 'command' | 'open'; slug?: 
       for (const t of types.data ?? []) cmds.push({ key: 'new-' + t.slug, label: `New ${t.name}…`, run: nav(wPath(slug, 'new') + `?type=${t.slug}`) });
       if (text.trim()) cmds.push({ key: 'full', label: `Search all for “${text}”`, run: nav(wPath(slug, 'search') + `?q=${encodeURIComponent(text)}`) });
     }
+    // jump to a universe: only real worlds; a sealed one asks for its passphrase
+    for (const u of worlds.data ?? []) cmds.push({ key: 'u-' + u.slug, label: `Jump to ${u.name}`, hint: u.locked ? 'sealed' : 'universe', run: () => { close(); if (u.locked) s.setUnlock(u.slug); else go(`/w/${u.slug}`); } });
     const t = text.toLowerCase();
     out.push(...cmds.filter((c) => !t || c.label.toLowerCase().includes(t)), ...pages);
     return out;
-  }, [search.data, types.data, text, kind, slug, w, s, qc, close]);
+  }, [search.data, types.data, worlds.data, text, kind, slug, w, s, qc, close]);
 
   return (
     <div className="overlay" onMouseDown={close}>

@@ -59,3 +59,8 @@ a.card:active, .card.hover:active, .world-card:active, .home-tile:active { trans
   *, *::before, *::after { transition: none !important; animation: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* portal: one ring grows from the middle of the screen and fades as a universe opens (portal.ts); transform and opacity only */
+.portal-ring { position: fixed; left: 50%; top: 50%; z-index: var(--z-overlay); width: 40vmin; height: 40vmin; margin: -20vmin 0 0 -20vmin; border: 3px solid var(--primary); border-radius: 50%; pointer-events: none; opacity: 0; animation: portal 260ms var(--ease) forwards; }
+@keyframes portal { from { transform: scale(.2); opacity: .85; } to { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .portal-ring { display: none; } }

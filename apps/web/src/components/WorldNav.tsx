@@ -5,7 +5,7 @@ import { useApp } from '../store';
 import { categoryIcon, typeColor } from '../library';
 import { Icon } from './Icon';
 import { PageTree } from './PageTree';
-import { Brand } from './Shell';
+import { Brand, UniverseDock } from './Shell';
 
 export function WorldNav({ slug }: { slug: string }) {
   const { data: world } = useWorld(slug);
@@ -13,6 +13,7 @@ export function WorldNav({ slug }: { slug: string }) {
   return (
     <nav className="sidebar" aria-label="World">
       <Brand />
+      <UniverseDock current={slug} />
       <a className="side-world" href={`#/w/${slug}`} title={world?.name ?? slug}>
         <span className="side-world-icon" aria-hidden="true">{world?.icon || categoryIcon(world?.category)}</span>
         <span className="side-world-name">{world?.name ?? slug}<small>{world?.category ?? 'World'}</small></span>

@@ -32,6 +32,7 @@ import { UnlockDialog } from './components/UnlockDialog';
 import { ConfirmHost } from './components/Confirm';
 import { OrnamentSprite } from './components/Ornaments';
 import { applySkin, skinFor } from './skin';
+import { installPortalLinks } from './portal';
 
 function useTheme() {
   const theme = useApp((s) => s.theme);
@@ -128,6 +129,7 @@ export function App() {
   const qc = useQueryClient();
   const slug = route.path[0] === 'w' ? route.path[1] : undefined;
   useTheme();
+  useEffect(() => installPortalLinks(), []);
   useWorldTheme(slug);
   useHotkeys(slug);
   useLiveEvents();
