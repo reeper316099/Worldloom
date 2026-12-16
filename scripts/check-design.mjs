@@ -39,8 +39,25 @@ for (const f of files.filter((x) => /\.(ts|tsx)$/.test(x))) {
   });
 }
 
+// 4. motion rules: no blur or filter effects; keyframes move only transform, opacity, (dim) background-color or (skeleton) background-position;
+//    nothing loops forever except the two loading indicators.
+const KEYFRAME_PROPS = new Set(['transform', 'opacity', 'background-color', 'background-position']);
+const LOOPING = new Set(['shimmer', 'spin']);
+for (const f of files.filter((x) => x.endsWith('.css'))) {
+  const css = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const m of css.matchAll(/backdrop-filter\s*:|\bfilter\s*:(?!\s*none)[^;}]+|blur\(/g)) problems.push(`${f}: ${m[0].trim()} (blur and filter effects are not allowed; see docs/multiverse-redesign)`);
+  for (const m of css.matchAll(/@keyframes ([\w-]+)\s*\{([\s\S]*?)\}\s*\}|@keyframes ([\w-]+)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/g)) {
+    const name = m[1] ?? m[3]; const body = m[2] ?? m[4] ?? '';
+    for (const p of body.matchAll(/([\w-]+)\s*:/g)) if (!KEYFRAME_PROPS.has(p[1])) problems.push(`${f}: keyframes ${name} animates ${p[1]} (only transform, opacity and the allowed colour/position fades)`);
+  }
+  for (const m of css.matchAll(/animation\s*:[^;}]*\binfinite\b[^;}]*/g)) {
+    const name = /animation\s*:\s*([\w-]+)/.exec(m[0])?.[1] ?? '';
+    if (!LOOPING.has(name)) problems.push(`${f}: ${name} loops forever (only the loading indicators may)`);
+  }
+}
+
 if (problems.length) {
   console.error(problems.join('\n') + `\n\n${problems.length} design problem(s).`);
   process.exit(1);
 }
-console.log('design check passed: no literal colours outside tokens.css, spacing on the scale');
+console.log('design check passed: no literal colours outside tokens.css or skins.css, spacing on the scale, no blur or filter effects, safe keyframes');

@@ -1,6 +1,6 @@
 /*
- * Skins: the palette of each universe, in a dark and a light theme. A skin only swaps colour, texture, corner roundness and
- * (for Retro Future) the display font; layout, spacing, controls and motion never change.
+ * Skins: the palette of each universe, in a dark and a light theme. A skin only swaps colour, texture and the corner roundness of
+ * panels; fonts, layout, spacing, controls and motion never change (e2e/skins.spec.ts checks that no control moves between skins).
  * Prime ("Deep Space") is the default and the look of the Nexus. A universe gets one of the five by a stable hash of its
  * id (skin.ts). Any element can carry data-skin to show another skin locally (the universe dock and Nexus emblems do).
  * Generated from the palette table in docs/multiverse-redesign/mockups/palettes.py; every pair is checked by
@@ -89,7 +89,7 @@
   --primary: var(--world-primary-dark, #FFA45C); --primary-fill: var(--world-fill-dark, #FF8A3D);
   --on-primary: var(--world-on-dark, #2A0F00); --primary-soft: var(--world-soft-dark, #4B2A4B);
   --secondary: #5CE0D0; --accent: #FF7BA2; --star: #FFD166; --focus: #FFD166;
-  --skin-radius: 20px; --skin-tex: linear-gradient(180deg, var(--accent), var(--primary-fill) 55%, var(--star)); --font-display: 'Outfit Variable', 'Sora Variable', system-ui, sans-serif;
+  --skin-radius: 20px; --skin-tex: linear-gradient(180deg, var(--accent), var(--primary-fill) 55%, var(--star));
 }
 
 [data-theme='light'] [data-skin='retro'], [data-theme='light'][data-skin='retro'] {
@@ -98,7 +98,7 @@
   --primary: var(--world-primary-light, #A33D05); --primary-fill: var(--world-fill-light, #B8480A);
   --on-primary: var(--world-on-light, #FFFFFF); --primary-soft: var(--world-soft-light, #F8E8D9);
   --secondary: #0A716C; --accent: #A3225E; --star: #875D00; --focus: #A33D05;
-  --skin-radius: 20px; --skin-tex: linear-gradient(180deg, var(--accent), var(--primary-fill) 55%, var(--star)); --font-display: 'Outfit Variable', 'Sora Variable', system-ui, sans-serif;
+  --skin-radius: 20px; --skin-tex: linear-gradient(180deg, var(--accent), var(--primary-fill) 55%, var(--star));
 }
 
 [data-theme='dark'] [data-skin='paper'], [data-theme='dark'][data-skin='paper'] {

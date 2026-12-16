@@ -84,7 +84,7 @@
 
 /* ---- the other universe screens: the skin's roundness on panels and a texture strip under every screen header ---- */
 .card, .dialog, .palette, .empty { border-radius: var(--skin-radius, var(--radius-md)); }
-.page-head { background: var(--skin-tex) bottom / 100% 6px no-repeat; padding-bottom: var(--space-6); }
+.page-head { background-image: var(--skin-tex); background-position: bottom; background-size: 100% 6px; background-repeat: no-repeat; padding-bottom: var(--space-6); } /* longhands, so every layer of a multi-layer texture is the same 6px strip */
 .eyebrow .orn { margin-right: var(--space-2); vertical-align: -3px; color: var(--primary); }
 
 /* flavour lines: a short quiet subtitle under a screen title; the plain label always comes first */

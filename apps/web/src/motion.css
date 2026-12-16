@@ -46,7 +46,7 @@ a.card:active, .card.hover:active, .world-card:active, .home-tile:active { trans
 @keyframes settle { from { transform: rotate(-14deg) scale(.86); } }
 .rail-mark { animation: settle var(--dur-slow) var(--ease) backwards; }
 /* 3. the main action glows a little more under the pointer */
-.btn.primary { transition: box-shadow var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+.btn.primary { transition: box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
 .btn.primary:hover { box-shadow: 0 0 0 1px var(--primary), 0 0 28px var(--primary-soft); }
 /* 4. a world's icon lifts when you point at its card */
 .world-card .cover-icon, .home-icon { transition: transform var(--dur) var(--ease); }

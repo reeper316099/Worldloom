@@ -7,7 +7,6 @@
 | Inter (via `@fontsource-variable/inter`) | interface text | SIL Open Font License 1.1 |
 | Literata (via `@fontsource-variable/literata`) | headings and serif reading | SIL Open Font License 1.1 |
 | Sora (via `@fontsource-variable/sora`) | headings and big numbers | SIL Open Font License 1.1 |
-| Outfit (via `@fontsource-variable/outfit`) | headings in the Retro Future skin | SIL Open Font License 1.1 |
 
 ## Icons and artwork
 
@@ -68,7 +67,6 @@ Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-I
 
 Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
 
-Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
 
 Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata) Literata-Italic[opsz,wght].ttf: Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata)
 

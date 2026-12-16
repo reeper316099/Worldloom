@@ -6,7 +6,6 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/literata';
 import '@fontsource-variable/sora';
-import '@fontsource-variable/outfit';
 import './tokens.css';
 import './skins.css';
 import './components.css';

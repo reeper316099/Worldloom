@@ -6,9 +6,14 @@
 import { skinFor } from './skin';
 
 const MS = 260;
+const GAP = 400; // at most one ring per 400 ms (2.5 a second), however fast someone clicks, so it can never strobe
+let last = 0;
 
 export function playPortal(world: string) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || 'plain' in document.documentElement.dataset) return;
+  const now = performance.now();
+  if (now - last < GAP) return;
+  last = now;
   const ring = document.createElement('div');
   ring.className = 'portal-ring';
   ring.dataset.skin = skinFor(world);

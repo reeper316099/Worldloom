@@ -13,13 +13,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 a.btn:not(.primary):hover { color: var(--text); }
 .btn:active, .btn.is-active { transform: translateY(1px); }
 .btn.primary { background: var(--primary-fill); border-color: var(--primary-fill); color: var(--on-primary); font-weight: 600; box-shadow: var(--glow-accent); }
-.btn.primary:hover { filter: brightness(1.07); }
+.btn.primary:hover { background: var(--primary-fill); box-shadow: 0 0 0 2px var(--primary-soft); }
 .btn.ghost { background: transparent; border-color: transparent; color: var(--text-muted); }
 .btn.ghost:hover { background: var(--hover); color: var(--text); }
 .btn.danger { color: var(--danger); }
 .btn.danger:hover { background: var(--hover); border-color: var(--danger); }
 .btn.danger.solid { background: var(--danger); border-color: var(--danger); color: var(--surface); font-weight: 600; }
-.btn.danger.solid:hover { filter: brightness(1.08); }
+.btn.danger.solid:hover { box-shadow: 0 0 0 2px var(--danger); }
 .btn.on { border-color: var(--primary); background: var(--primary-soft); color: var(--text); }
 .btn.small { min-height: 26px; padding: 4px 8px; font-size: var(--text-xs); }
 .icon-btn { min-width: 32px; padding-inline: 8px; }
@@ -67,7 +67,7 @@ button.chip:hover, .chip.pick:hover, .chip.is-hover { border-color: var(--primar
 .bar > i { display: block; height: 100%; background: var(--primary-fill); }
 
 /* ---- overlays: dialogs, command palette, hover card, toasts ---- */
-.overlay { position: fixed; inset: 0; z-index: var(--z-overlay); display: flex; justify-content: center; align-items: flex-start; padding-top: 12vh; background: var(--scrim); backdrop-filter: blur(3px); }
+.overlay { position: fixed; inset: 0; z-index: var(--z-overlay); display: flex; justify-content: center; align-items: flex-start; padding-top: 12vh; background: var(--scrim); }
 .confirm-overlay { z-index: var(--z-confirm); }
 .dialog, .palette { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
 .dialog { display: grid; gap: var(--space-3); width: min(520px, 92vw); padding: var(--space-5); }
