@@ -6,3 +6,4 @@ Style: "Multiverse" (hub of universes with per-universe skins). Phases are commi
 2. [Phase 1: safety net](phase-1-safety-net.md)
 3. [Phase 2: three mockups](phase-2-mockups.md)
 4. [Phase 3: foundations](phase-3-foundations.md)
+5. [Phase 4: component kit and gallery](phase-4-component-kit.md)

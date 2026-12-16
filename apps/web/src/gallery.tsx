@@ -5,16 +5,26 @@
  */
 import '@fontsource-variable/inter';
 import '@fontsource-variable/literata';
+import '@fontsource-variable/sora';
+import '@fontsource-variable/outfit';
 import './tokens.css';
+import './skins.css';
 import './components.css';
 import './styles.css';
 import './shell.css';
 import './screens.css';
+import './atmosphere.css';
+import './kit.css';
 import './motion.css';
 import { StrictMode, useEffect, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { applyWorldAccent } from './accent';
 import { Icon } from './components/Icon';
+import { Emblem } from './components/Emblem';
+import { Orn, OrnamentSprite, type OrnamentName } from './components/Ornaments';
+import { Band, EmblemTile, UniverseCard } from './components/Universe';
+import { EMBLEM_GLYPHS, EMBLEM_SHAPES } from './emblem';
+import { SKINS, SKIN_NAMES, applySkin, type Skin } from './skin';
 
 const ACCENTS = { default: undefined, ember: '#f08a4b', tide: '#22b8cf', rose: '#ef5d6f', gold: '#d9a520' };
 
@@ -27,19 +37,54 @@ function Gallery() {
   const q = new URLSearchParams(location.search);
   const [theme, setTheme] = useState(q.get('theme') ?? 'dark');
   const [accent, setAccent] = useState(q.get('accent') ?? 'default');
+  const [skin, setSkin] = useState(q.get('skin') ?? 'prime');
+  const [plain, setPlain] = useState(q.get('plain') === '1');
   const [density, setDensity] = useState(q.get('density') ?? 'comfortable');
   useEffect(() => { document.documentElement.dataset.density = density; }, [density]);
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
+  useEffect(() => { applySkin(document.documentElement, skin as Skin); }, [skin]);
+  useEffect(() => { if (plain) document.documentElement.dataset.plain = ''; else delete document.documentElement.dataset.plain; }, [plain]);
   useEffect(() => { applyWorldAccent(document.documentElement.style, ACCENTS[accent as keyof typeof ACCENTS]); }, [accent]);
   return (
     <div style={{ height: '100%', overflow: 'auto', padding: 24 }}>
+      <OrnamentSprite />
       <Line>
         <h1 className="title grow" style={{ margin: 0 }}>Component gallery</h1>
         <select aria-label="Theme" className="compact" value={theme} onChange={(e) => setTheme(e.target.value)}><option>dark</option><option>light</option></select>
+        <select aria-label="Skin" className="compact" value={skin} onChange={(e) => setSkin(e.target.value)}>{SKINS.map((k) => <option key={k} value={k}>{SKIN_NAMES[k]}</option>)}</select>
+        <label className="row"><input type="checkbox" checked={plain} onChange={(e) => setPlain(e.target.checked)} /> Plain</label>
         <select aria-label="Density" className="compact" value={density} onChange={(e) => setDensity(e.target.value)}><option>comfortable</option><option>compact</option></select>
         <select aria-label="World accent" className="compact" value={accent} onChange={(e) => setAccent(e.target.value)}>{Object.keys(ACCENTS).map((a) => <option key={a}>{a}</option>)}</select>
       </Line>
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(380px, 1fr))', marginTop: 16 }}>
+        <Group title="Universe kit, this page's skin">
+          <UniverseCard id="saltmarsh" name="Saltmarsh" tagline="A demo world of tides and lanterns." stats={[{ label: 'pages', value: 42 }, { label: 'anchors', value: 3 }]} href="#gallery" />
+          <UniverseCard id="vault-nine" name="Vault Nine" tagline="Sealed demo world." sealed href="#gallery" />
+          <Line><EmblemTile id="saltmarsh" name="Saltmarsh" current /><EmblemTile id="vault-nine" name="Vault Nine" sealed /><EmblemTile id="a-world-with-a-very-long-name-indeed" name="A world with a very long name indeed" /></Line>
+          <Band title="Header band" kicker="Universe"><button className="btn primary">New page</button></Band>
+          <Line><span className="anchor-chip"><Orn name="anchor" size={16} />Anchor page</span><span className="anchor-chip"><Orn name="thread" size={16} />Thread</span></Line>
+        </Group>
+        <Group title="Atmosphere (header bands and the Nexus only)">
+          <div className="atm-space" style={{ padding: 16, border: '1px solid var(--border)', borderRadius: 'var(--skin-radius)' }}><div className="glass" style={{ padding: 16 }}>Glass panel on star field: short labels only, never paragraphs.</div><div className="iri-edge" style={{ padding: 16, marginTop: 12 }}>Iridescent edge for the active item.</div></div>
+          <p className="muted" style={{ margin: 0 }}>Turn on Plain in the toolbar to see the flat fallback.</p>
+        </Group>
+        <Group title="Emblems: every frame and glyph">
+          <Line>{EMBLEM_SHAPES.map((sh) => <Emblem key={sh} id="x" shape={sh} glyph="rays" size={44} label={`${sh} frame`} />)}</Line>
+          <Line>{[...EMBLEM_GLYPHS, 'lock', 'nexus'].map((g) => <Emblem key={g} id="x" shape="circle" glyph={g as 'lock'} size={44} label={`${g} glyph`} />)}</Line>
+        </Group>
+        <Group title="Ornaments">
+          <Line>{(['ring', 'orbit', 'constellation', 'rift', 'star', 'planet', 'portal', 'thread', 'anchor'] as OrnamentName[]).map((n) => <span key={n} title={n}><Orn name={n} size={32} /></span>)}</Line>
+        </Group>
+        <Group title="All five skins side by side">
+          {SKINS.map((k) => (
+            <div key={k} className="skin-frame" data-skin={k}>
+              <strong style={{ fontFamily: 'var(--font-display)' }}>{SKIN_NAMES[k]}</strong>
+              <Line><button className="btn primary">Primary</button><button className="btn">Secondary</button><span className="badge">Badge</span><span className="chip on">Chip</span></Line>
+              <Line><EmblemTile id={`demo-${k}`} name="Demo" current /><span className="muted">Muted text, <a href="#gallery">a link</a>.</span></Line>
+              <div className="tex-strip" aria-hidden="true" />
+            </div>
+          ))}
+        </Group>
         <Group title="Navigation">
           <nav className="crumbs" aria-label="Breadcrumb example"><span className="crumb"><a href="#gallery">Worlds</a></span><span className="crumb"><Icon name="chevron" size={13} /><a href="#gallery">The Ashen Ascent</a></span><span className="crumb"><Icon name="chevron" size={13} /><span aria-current="page">Kael Marrow</span></span></nav>
           <nav className="tabs" aria-label="Tabs example" style={{ padding: 0, gridArea: 'auto' }}><div className="tab-group"><a className="tab on" href="#gallery" aria-current="page"><Icon name="home" size={16} /><span>Overview</span></a><a className="tab is-hover" href="#gallery"><Icon name="timeline" size={16} /><span>Hover</span></a><a className="tab is-focus" href="#gallery"><Icon name="graph" size={16} /><span>Focus</span></a><a className="tab" href="#gallery"><Icon name="tree" size={16} /><span>Trees</span></a></div></nav>

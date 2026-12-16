@@ -15,6 +15,7 @@ const vars = (theme: 'dark' | 'light', skin = 'prime') => {
 };
 
 const BACKGROUNDS = ['bg', 'sidebar', 'surface', 'surface-2'];
+const HOVER = [...BACKGROUNDS, 'surface-3']; // surface-3 is the hover fill
 const TEXTS = ['text', 'text-muted', 'primary', 'secondary', 'accent', 'success', 'warning', 'danger', 'star'];
 // world colour swatches offered in the app, plus the awkward extremes
 const ACCENTS = ['#7c5cff', '#4f8cff', '#22b8cf', '#2fbf71', '#d9a520', '#f08a4b', '#ef5d6f', '#d65db1', '#8d99ae', '#000000', '#ffffff', '#ffff00', '#00004d'];
@@ -26,8 +27,8 @@ describe.each(['dark', 'light'] as const)('%s theme contrast', (theme) => {
   });
   it.each(SKIN_IDS)('%s: every text colour, control edge and focus ring reads', (skin) => {
     const s = vars(theme, skin);
-    for (const t of TEXTS) for (const b of BACKGROUNDS) expect(contrast(s[t]!, s[b]!), `${t} on ${b}`).toBeGreaterThanOrEqual(4.5);
-    for (const b of BACKGROUNDS) expect(contrast(s['border-strong']!, s[b]!), `edge on ${b}`).toBeGreaterThanOrEqual(3);
+    for (const t of TEXTS) for (const b of HOVER) expect(contrast(s[t]!, s[b]!), `${t} on ${b}`).toBeGreaterThanOrEqual(4.5);
+    for (const b of HOVER) expect(contrast(s['border-strong']!, s[b]!), `edge on ${b}`).toBeGreaterThanOrEqual(3);
     for (const b of ['bg', 'surface', 'surface-2']) expect(contrast(s.focus!, s[b]!), `focus on ${b}`).toBeGreaterThanOrEqual(3);
     expect(contrast(s['on-primary']!, s['primary-fill']!)).toBeGreaterThanOrEqual(4.5);
   });

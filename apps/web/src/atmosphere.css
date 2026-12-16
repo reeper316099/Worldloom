@@ -36,7 +36,7 @@
   .glass, .iri-edge {
     border: 1px solid transparent;
     background:
-      linear-gradient(color-mix(in srgb, var(--surface) 78%, transparent), color-mix(in srgb, var(--surface) 78%, transparent)) padding-box,
+      linear-gradient(color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--surface) 92%, transparent)) padding-box,
       linear-gradient(135deg, var(--secondary), var(--primary-fill), var(--accent)) border-box;
   }
   .iri-edge { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, var(--secondary), var(--primary-fill), var(--accent)) border-box; }

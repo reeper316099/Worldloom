@@ -9,7 +9,7 @@ import { SKIN_IDS, readPalettes } from './skin-palettes.mjs';
 const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
 const mix = (a, b, t) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * t + parseInt(b.slice(i, i + 2), 16) * (1 - t)).toString(16).padStart(2, '0')).join('');
-const BG = ['bg', 'sidebar', 'surface', 'surface-2'];
+const BG = ['bg', 'sidebar', 'surface', 'surface-2', 'surface-3']; // surface-3 is the hover fill
 const TEXT = ['text', 'text-muted', 'primary', 'secondary', 'accent', 'success', 'warning', 'danger', 'star'];
 const all = process.argv.includes('--all');
 const palettes = readPalettes();
@@ -21,13 +21,11 @@ for (const skin of SKIN_IDS) {
     if (!v) { console.log(`${skin}/${theme}: missing`); fails++; continue; }
     const rows = [];
     for (const t of TEXT) for (const b of BG) rows.push([`${t} on ${b}`, ratio(v[t], v[b]), 4.5]);
-    for (const b of ['surface-3']) rows.push([`text on ${b}`, ratio(v.text, v[b]), 4.5]);
     rows.push(['button text on fill', ratio(v['on-primary'], v['primary-fill']), 4.5], ['text on primary-soft', ratio(v.text, v['primary-soft']), 4.5]);
     for (const b of BG) rows.push([`border-strong on ${b}`, ratio(v['border-strong'], v[b]), 3]);
     for (const b of ['bg', 'surface', 'surface-2']) rows.push([`focus ring on ${b}`, ratio(v.focus, v[b]), 3]);
-    // translucent panels (78% surface) over the strongest nebula tint
-    const glass = mix(v.surface, mix(v['primary-fill'], v.bg, 0.22), 0.78);
-    const g = Math.min(ratio(v.text, glass), ratio(v['text-muted'], glass));
+    // glass panels: 92% surface over the iridescent border gradient, measured against each of its three colours (worst case)
+    const g = Math.min(...['secondary', 'primary-fill', 'accent'].flatMap((c) => { const glass = mix(v.surface, v[c], 0.92); return [ratio(v.text, glass), ratio(v['text-muted'], glass)]; }));
     rows.push(['text on glass', g, 4.5]);
     const bad = rows.filter(([, r, min]) => r < min);
     fails += bad.length;

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 /**
  * Component kit check: serves the dev-only gallery (apps/web/gallery.html, which never ships) with Vite and runs
- * axe on every component and state in both themes, five world accents and both densities. Reduced motion is on so
+ * axe on every component and state in all five skins, both themes, five world accents and both densities (plus Plain mode). Reduced motion is on so
  * animations cannot flake the contrast measurement. SHOTS_DIR also saves a screenshot of each combination.
  */
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -29,16 +29,17 @@ test.beforeAll(async () => {
 });
 test.afterAll(async () => { await browser?.close(); vite?.kill(); });
 
-const COMBOS: Array<[string, string, string]> = [];
-for (const theme of ['dark', 'light']) for (const accent of ['default', 'ember', 'tide', 'rose', 'gold']) COMBOS.push([theme, accent, 'comfortable']);
-for (const theme of ['dark', 'light']) COMBOS.push([theme, 'default', 'compact']);
+const COMBOS: Array<[string, string, string, string]> = [];
+for (const skin of ['prime', 'noir', 'blueprint', 'retro', 'paper']) for (const theme of ['dark', 'light']) for (const accent of ['default', 'ember', 'tide', 'rose', 'gold']) COMBOS.push([theme, accent, 'comfortable', skin]);
+for (const theme of ['dark', 'light']) COMBOS.push([theme, 'default', 'compact', 'prime']);
+for (const skin of ['prime', 'paper']) COMBOS.push(['dark', 'default', 'comfortable', skin + '&plain=1']);
 
-for (const [theme, accent, density] of COMBOS) {
-  test(`gallery: ${theme} / ${accent} / ${density}`, async () => {
-    await page.goto(`http://127.0.0.1:${PORT}/gallery.html?theme=${theme}&accent=${accent}&density=${density}`);
+for (const [theme, accent, density, skin] of COMBOS) {
+  test(`gallery: ${skin} / ${theme} / ${accent} / ${density}`, async () => {
+    await page.goto(`http://127.0.0.1:${PORT}/gallery.html?theme=${theme}&accent=${accent}&density=${density}&skin=${skin}`);
     await expect(page.getByRole('heading', { name: 'Component gallery' })).toBeVisible();
     await page.waitForTimeout(300);
-    if (process.env.SHOTS_DIR) { mkdirSync(process.env.SHOTS_DIR, { recursive: true }); await page.screenshot({ path: path.join(process.env.SHOTS_DIR, `gallery-${theme}-${accent}-${density}.png`), fullPage: true }); }
+    if (process.env.SHOTS_DIR) { mkdirSync(process.env.SHOTS_DIR, { recursive: true }); await page.screenshot({ path: path.join(process.env.SHOTS_DIR, `gallery-${skin}-${theme}-${accent}-${density}.png`), fullPage: true }); }
     await page.evaluate(axeSource);
     const bad = await page.evaluate(async () => {
       const res = await (window as unknown as { axe: { run: (c: Document, o: object) => Promise<{ violations: Array<{ id: string; impact: string; nodes: Array<{ html: string }> }> }> } }).axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } });
