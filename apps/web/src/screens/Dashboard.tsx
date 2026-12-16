@@ -13,6 +13,8 @@ import { EmojiPicker } from '../components/EmojiPicker';
 import { jumpTo } from '../components/Contents';
 import { Icon } from '../components/Icon';
 import { CountUp } from '../components/CountUp';
+import { Emblem } from '../components/Emblem';
+import { Orn } from '../components/Ornaments';
 import { useHoverCards } from '../components/HoverCard';
 
 interface Health { stubs: unknown[]; redLinks: unknown[]; unsourcedClaims: unknown[]; orphans: unknown[]; completeness: number; total: number }
@@ -51,6 +53,8 @@ export function Dashboard({ w }: { w: string }) {
     <div className="home" style={{ ['--card' as string]: world.accent }}>
       <header className="home-hero">
         <div className={`home-banner ${/^c[1-8]$/.test(world.cover ?? '') ? `cover-${world.cover}` : 'cover-accent'}`}>
+          <span className="home-tex" aria-hidden="true" />
+          <span className="home-emblem" aria-hidden="true"><Emblem id={w} size={56} /></span>
           {author && <button type="button" className="btn home-customize" aria-expanded={editing} onClick={() => setEditing(!editing)}><Icon name="edit" size={14} />Customize</button>}
         </div>
         <div className="home-id">
@@ -81,7 +85,7 @@ export function Dashboard({ w }: { w: string }) {
 
       {pinned.length > 0 && (
         <section aria-label="Pinned pages">
-          <h2 className="home-h">Pinned</h2>
+          <h2 className="home-h"><Orn name="anchor" size={16} />Pinned</h2>
           <div className="home-pins">{pinned.map((p) => <Tile key={p.id} w={w} page={p} type={type(p.type)} color={typeColor(types.data, p.type)} />)}</div>
         </section>
       )}
@@ -90,7 +94,7 @@ export function Dashboard({ w }: { w: string }) {
         <div className="home-main">
           {world.homePage && <Welcome w={w} id={world.homePage} canEdit={author} />}
           <section>
-            <h2 className="home-h">Explore</h2>
+            <h2 className="home-h"><Orn name="constellation" size={16} />Explore</h2>
             <div className="home-types">
               {types.data?.map((t) => (
                 <div key={t.slug} className="home-type" style={{ ['--type' as string]: typeColor(types.data, t.slug) }}>
@@ -101,7 +105,7 @@ export function Dashboard({ w }: { w: string }) {
             </div>
           </section>
           <section>
-            <h2 className="home-h">Recently edited</h2>
+            <h2 className="home-h"><Orn name="thread" size={16} />Recently edited</h2>
             {recent.data?.items.length === 0 && (
               <div className="empty">
                 <h2>This world is still blank</h2>

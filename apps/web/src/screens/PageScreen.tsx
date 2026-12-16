@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Icon } from '../components/Icon';
+import { Orn } from '../components/Ornaments';
 import { Empty, Loading } from '../components/States';
 import { useState } from 'react';
 import { api, q, type PageView, type PageHidden } from '../api';
@@ -94,7 +95,7 @@ export function PageScreen({ w, ref_ }: { w: string; ref_: string }) {
         <aside className="rail">
           <div className="sticky">
             <Infobox rows={d.infobox.rows} title={d.title} onReveal={mode === 'reader' ? (k) => reveal.mutate(k) : undefined} />
-            <div className="card"><h4>What links here</h4>
+            <div className="card"><h4><Orn name="thread" size={14} />What links here</h4>
               {back.data?.length ? <ul>{back.data.map((b) => <li key={b.id}><a href={`#/w/${w}/p/${b.slug}`}>{b.title}</a></li>)}</ul> : <div className="muted">Nothing yet</div>}
             </div>
             {d.claims.length > 0 && (

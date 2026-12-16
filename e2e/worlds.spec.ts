@@ -108,6 +108,21 @@ test('nexus: an orbit node per universe, a continue panel, the dock, and Jump to
   await expect(page.getByRole('heading', { name: 'The Nexus' })).toBeVisible();
 });
 
+test('universe screens: each world wears its own skin and emblem, and the skin is the same on every visit', async () => {
+  const skinOf = async (slug: string) => { await page.goto(base + `#/w/${slug}`); await expect(page.locator('.home-emblem svg')).toHaveCount(1); return page.evaluate(() => document.documentElement.dataset.skin); };
+  const a1 = await skinOf('the-ashen-ascent');
+  const g1 = await skinOf('gloamreach-campaign');
+  await page.reload();
+  expect(await skinOf('the-ashen-ascent'), 'stable across visits').toBe(a1);
+  expect(await skinOf('gloamreach-campaign')).toBe(g1);
+  await page.goto(base + '#/');
+  expect(await page.evaluate(() => document.documentElement.dataset.skin), 'the Nexus wears Deep Space').toBe('prime');
+  // a page screen keeps the world's skin and shows the thread ornament
+  await page.goto(base + '#/w/the-ashen-ascent/p/ash-mark');
+  await expect(page.getByRole('heading', { name: 'What links here' }).locator('.orn')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.dataset.skin)).toBe(a1);
+});
+
 test('portal: one short ring when a universe opens, none under reduced motion', async () => {
   const rings = () => page.evaluate(() => document.querySelectorAll('.portal-ring').length);
   await page.emulateMedia({ reducedMotion: 'no-preference' });

@@ -68,3 +68,16 @@
   .orbit-rings, .orbit-core { display: none; }
   .orbit-node { position: static; transform: none; }
 }
+
+/* ---- universe screens: the skin's roundness, texture and emblem on the world home and the page screen ---- */
+.home-hero, .home .card, .home-tile, .home-type, .home-stats, .page-hero, .infobox, .rail .card { border-radius: var(--skin-radius, var(--radius-md)); }
+.home-hero { overflow: hidden; }
+.home-tex { position: absolute; inset: 0; background: var(--skin-tex); opacity: .3; pointer-events: none; }
+.home-emblem { position: absolute; left: var(--space-5); top: var(--space-4); display: block; }
+.home-emblem .emblem-frame { fill: var(--surface); }
+.home-h .orn { color: var(--primary); flex: none; }
+.card h4 .orn { margin-right: var(--space-2); vertical-align: -2px; color: var(--primary); }
+/* the page header carries the texture as a strip along its bottom edge, so no text ever sits on it */
+.page-hero { position: relative; overflow: hidden; }
+.page-hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 8px; background: var(--skin-tex); opacity: .8; pointer-events: none; }
+.infobox-title { font-family: var(--font-display); }
