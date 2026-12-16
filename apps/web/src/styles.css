@@ -3,7 +3,7 @@
 html, body, #root { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--text); font: var(--fs)/var(--leading-body) var(--font-ui); -webkit-font-smoothing: antialiased; }
 a { color: var(--primary); text-decoration: none; } a:hover { text-decoration: underline; }
-:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: var(--radius-xs); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-xs); }
 ::selection { background: var(--primary-fill); color: var(--on-primary); }
 ::placeholder { color: var(--text-muted); }
 table, .home-stats dd, .home-type-main b, .ft-count { font-variant-numeric: tabular-nums; }

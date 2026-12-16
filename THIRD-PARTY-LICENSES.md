@@ -6,10 +6,12 @@
 | --- | --- | --- |
 | Inter (via `@fontsource-variable/inter`) | interface text | SIL Open Font License 1.1 |
 | Literata (via `@fontsource-variable/literata`) | headings and serif reading | SIL Open Font License 1.1 |
+| Sora (via `@fontsource-variable/sora`) | headings and big numbers | SIL Open Font License 1.1 |
+| Outfit (via `@fontsource-variable/outfit`) | headings in the Retro Future skin | SIL Open Font License 1.1 |
 
 ## Icons and artwork
 
-The line icons (`apps/web/src/components/Icon.tsx`) and the welcome-screen drawing were made for Worldloom. No icon pack is used.
+The line icons (`apps/web/src/components/Icon.tsx`), the universe emblems (`emblem.ts`), the ornament sprite (`components/Ornaments.tsx`) and the welcome-screen drawing were made for Worldloom. No icon pack is used.
 
 The redesign (Atlas) added no fonts, icons, packages or other third-party assets.
 
@@ -63,6 +65,10 @@ Direct dependencies only; each brings its own license file and may depend on fur
 
 ```text
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font)
+
+Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
 
 Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata) Literata-Italic[opsz,wght].ttf: Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata)
 

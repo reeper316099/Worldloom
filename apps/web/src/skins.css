@@ -1,0 +1,124 @@
+/*
+ * Skins: the palette of each universe, in a dark and a light theme. A skin only swaps colour, texture, corner roundness and
+ * (for Retro Future) the display font; layout, spacing, controls and motion never change.
+ * Prime ("Deep Space") is the default and the look of the Nexus. A universe gets one of the five by a stable hash of its
+ * id (skin.ts). Any element can carry data-skin to show another skin locally (the universe dock and Nexus emblems do).
+ * Generated from the palette table in docs/multiverse-redesign/mockups/palettes.py; every pair is checked by
+ * `npm run contrast` and test/contrast.test.ts. Literal colours are allowed here and in tokens.css only.
+ */
+
+
+:root, [data-theme='dark'] {
+  --bg: #05060F; --sidebar: #0A0D1F; --surface: #0F1330; --surface-2: #171C45; --surface-3: #262B52; --border: #2A3170;
+  --border-strong: #7A86D6; --text: #EAF0FF; --text-muted: #9AA6CC; --scroll-thumb: #454C7C;
+  --primary: var(--world-primary-dark, #B4A3FF); --primary-fill: var(--world-fill-dark, #7254FF);
+  --on-primary: var(--world-on-dark, #FFFFFF); --primary-soft: var(--world-soft-dark, #1D1C4D);
+  --secondary: #22D3EE; --accent: #FF5CC8; --star: #FFC857; --focus: #22D3EE;
+  --skin-radius: 14px; --skin-tex: radial-gradient(circle at 80% 30%, var(--primary-soft), transparent 60%);
+  --hover: rgb(255 255 255 / .06);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #F3F4FF; --sidebar: #E6E8FB; --surface: #FFFFFF; --surface-2: #EEF0FF; --surface-3: #DFE1F1; --border: #C9CDEE;
+  --border-strong: #6A72B8; --text: #12163A; --text-muted: #4A5280; --scroll-thumb: #A8ACD8;
+  --primary: var(--world-primary-light, #5B3FE0); --primary-fill: var(--world-fill-light, #5B3FE0);
+  --on-primary: var(--world-on-light, #FFFFFF); --primary-soft: var(--world-soft-light, #EFECFC);
+  --secondary: #09728C; --accent: #BA2589; --star: #8A5F00; --focus: #5B3FE0;
+  --hover: rgb(20 20 60 / .06);
+  color-scheme: light;
+}
+
+[data-theme='dark'] [data-skin='prime'], [data-theme='dark'][data-skin='prime'] {
+  --bg: #05060F; --sidebar: #0A0D1F; --surface: #0F1330; --surface-2: #171C45; --surface-3: #262B52; --border: #2A3170;
+  --border-strong: #7A86D6; --text: #EAF0FF; --text-muted: #9AA6CC; --scroll-thumb: #454C7C;
+  --primary: var(--world-primary-dark, #B4A3FF); --primary-fill: var(--world-fill-dark, #7254FF);
+  --on-primary: var(--world-on-dark, #FFFFFF); --primary-soft: var(--world-soft-dark, #1D1C4D);
+  --secondary: #22D3EE; --accent: #FF5CC8; --star: #FFC857; --focus: #22D3EE;
+  --skin-radius: 14px; --skin-tex: radial-gradient(circle at 80% 30%, var(--primary-soft), transparent 60%);
+}
+
+[data-theme='light'] [data-skin='prime'], [data-theme='light'][data-skin='prime'] {
+  --bg: #F3F4FF; --sidebar: #E6E8FB; --surface: #FFFFFF; --surface-2: #EEF0FF; --surface-3: #DFE1F1; --border: #C9CDEE;
+  --border-strong: #6A72B8; --text: #12163A; --text-muted: #4A5280; --scroll-thumb: #A8ACD8;
+  --primary: var(--world-primary-light, #5B3FE0); --primary-fill: var(--world-fill-light, #5B3FE0);
+  --on-primary: var(--world-on-light, #FFFFFF); --primary-soft: var(--world-soft-light, #EFECFC);
+  --secondary: #09728C; --accent: #BA2589; --star: #8A5F00; --focus: #5B3FE0;
+  --skin-radius: 14px; --skin-tex: radial-gradient(circle at 80% 30%, var(--primary-soft), transparent 60%);
+}
+
+[data-theme='dark'] [data-skin='noir'], [data-theme='dark'][data-skin='noir'] {
+  --bg: #07060A; --sidebar: #0D0B12; --surface: #13101A; --surface-2: #1C1826; --surface-3: #2B2735; --border: #3A2F4D;
+  --border-strong: #8E7EAD; --text: #F2ECF8; --text-muted: #A99FBA; --scroll-thumb: #514864;
+  --primary: var(--world-primary-dark, #FF6FB5); --primary-fill: var(--world-fill-dark, #FF2E93);
+  --on-primary: var(--world-on-dark, #12000A); --primary-soft: var(--world-soft-dark, #34142B);
+  --secondary: #19E3E3; --accent: #B58CFF; --star: #FFD24A; --focus: #19E3E3;
+  --skin-radius: 6px; --skin-tex: linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+
+[data-theme='light'] [data-skin='noir'], [data-theme='light'][data-skin='noir'] {
+  --bg: #F6F1F7; --sidebar: #ECE3EE; --surface: #FFFFFF; --surface-2: #F3EAF5; --surface-3: #E4DBE6; --border: #D6C6DA;
+  --border-strong: #7A6786; --text: #1A1020; --text-muted: #5A4A66; --scroll-thumb: #B2A5B9;
+  --primary: var(--world-primary-light, #B4005E); --primary-fill: var(--world-fill-light, #B4005E);
+  --on-primary: var(--world-on-light, #FFFFFF); --primary-soft: var(--world-soft-light, #F8E6EF);
+  --secondary: #006B73; --accent: #6B2FC4; --star: #8A5F00; --focus: #B4005E;
+  --skin-radius: 6px; --skin-tex: linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+
+[data-theme='dark'] [data-skin='blueprint'], [data-theme='dark'][data-skin='blueprint'] {
+  --bg: #0A1A3A; --sidebar: #0C2148; --surface: #0F2A5C; --surface-2: #14366F; --surface-3: #234379; --border: #2F5BA8;
+  --border-strong: #86AEE8; --text: #EAF3FF; --text-muted: #B0C8EC; --scroll-thumb: #4E6B9A;
+  --primary: var(--world-primary-dark, #86C2FF); --primary-fill: var(--world-fill-dark, #4DA3FF);
+  --on-primary: var(--world-on-dark, #04122A); --primary-soft: var(--world-soft-dark, #183B73);
+  --secondary: #7CF0D6; --accent: #FFD36B; --star: #FFD36B; --focus: #FFD36B;
+  --skin-radius: 4px; --skin-tex: linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 16px 16px;
+}
+
+[data-theme='light'] [data-skin='blueprint'], [data-theme='light'][data-skin='blueprint'] {
+  --bg: #EAF2FF; --sidebar: #DCE9FB; --surface: #FFFFFF; --surface-2: #F0F6FF; --surface-3: #E0E7F2; --border: #B6CDF0;
+  --border-strong: #5F86C4; --text: #0A1F4A; --text-muted: #3C5688; --scroll-thumb: #9EB7DF;
+  --primary: var(--world-primary-light, #0B57C7); --primary-fill: var(--world-fill-light, #0B57C7);
+  --on-primary: var(--world-on-light, #FFFFFF); --primary-soft: var(--world-soft-light, #E7EEF9);
+  --secondary: #097561; --accent: #8A5F00; --star: #8A5F00; --focus: #0B57C7;
+  --skin-radius: 4px; --skin-tex: linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 16px 16px;
+}
+
+[data-theme='dark'] [data-skin='retro'], [data-theme='dark'][data-skin='retro'] {
+  --bg: #1B0F2E; --sidebar: #24133D; --surface: #2E1A4D; --surface-2: #3A2262; --surface-3: #48306B; --border: #5E3F94;
+  --border-strong: #B293E8; --text: #FFF1E0; --text-muted: #D6BFE6; --scroll-thumb: #6E5894;
+  --primary: var(--world-primary-dark, #FFA45C); --primary-fill: var(--world-fill-dark, #FF8A3D);
+  --on-primary: var(--world-on-dark, #2A0F00); --primary-soft: var(--world-soft-dark, #4B2A4B);
+  --secondary: #5CE0D0; --accent: #FF6B96; --star: #FFD166; --focus: #FFD166;
+  --skin-radius: 20px; --skin-tex: linear-gradient(180deg, var(--accent), var(--primary-fill) 55%, var(--star)); --font-display: 'Outfit Variable', 'Sora Variable', system-ui, sans-serif;
+}
+
+[data-theme='light'] [data-skin='retro'], [data-theme='light'][data-skin='retro'] {
+  --bg: #FFF1DC; --sidebar: #FBE3C0; --surface: #FFFAF0; --surface-2: #FFEFD6; --surface-3: #F1E0C8; --border: #E8CDA6;
+  --border-strong: #8D6A44; --text: #3A1A0E; --text-muted: #6E4A3A; --scroll-thumb: #C0A788;
+  --primary: var(--world-primary-light, #A33D05); --primary-fill: var(--world-fill-light, #B8480A);
+  --on-primary: var(--world-on-light, #FFFFFF); --primary-soft: var(--world-soft-light, #F8E8D9);
+  --secondary: #0A726D; --accent: #A3225E; --star: #8A5F00; --focus: #A33D05;
+  --skin-radius: 20px; --skin-tex: linear-gradient(180deg, var(--accent), var(--primary-fill) 55%, var(--star)); --font-display: 'Outfit Variable', 'Sora Variable', system-ui, sans-serif;
+}
+
+[data-theme='dark'] [data-skin='paper'], [data-theme='dark'][data-skin='paper'] {
+  --bg: #1E1812; --sidebar: #251D15; --surface: #2A2218; --surface-2: #352B1F; --surface-3: #43382C; --border: #54442F;
+  --border-strong: #B39A74; --text: #F6EBD9; --text-muted: #CDB99E; --scroll-thumb: #706048;
+  --primary: var(--world-primary-dark, #F4A07C); --primary-fill: var(--world-fill-dark, #F08A5D);
+  --on-primary: var(--world-on-dark, #2A1206); --primary-soft: var(--world-soft-dark, #463122);
+  --secondary: #6CCBD9; --accent: #C6A3F2; --star: #FFD27A; --focus: #FFD27A;
+  --skin-radius: 16px; --skin-tex: radial-gradient(circle at 20% 30%, var(--accent) 0 22%, transparent 23%), radial-gradient(circle at 60% 70%, var(--secondary) 0 26%, transparent 27%), radial-gradient(circle at 85% 25%, var(--primary-fill) 0 18%, transparent 19%);
+}
+
+[data-theme='light'] [data-skin='paper'], [data-theme='light'][data-skin='paper'] {
+  --bg: #FFF6E6; --sidebar: #FBEBD0; --surface: #FFFFFF; --surface-2: #FFF0D9; --surface-3: #F0E2CB; --border: #E6D2B0;
+  --border-strong: #8A6F4A; --text: #2B2118; --text-muted: #6B5A48; --scroll-thumb: #BFAC90;
+  --primary: var(--world-primary-light, #B23A25); --primary-fill: var(--world-fill-light, #C8402B);
+  --on-primary: var(--world-on-light, #FFFFFF); --primary-soft: var(--world-soft-light, #FAECEA);
+  --secondary: #1D7586; --accent: #7B4BB8; --star: #8A5F00; --focus: #B23A25;
+  --skin-radius: 16px; --skin-tex: radial-gradient(circle at 20% 30%, var(--accent) 0 22%, transparent 23%), radial-gradient(circle at 60% 70%, var(--secondary) 0 26%, transparent 27%), radial-gradient(circle at 85% 25%, var(--primary-fill) 0 18%, transparent 19%);
+}
+
+:root, [data-theme='dark'] { --success: #46E3A1; --warning: #FFB020; --danger: #FF7A8E; }
+
+[data-theme='light'] { --success: #146B44; --warning: #7A5200; --danger: #B4233F; }

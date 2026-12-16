@@ -30,6 +30,8 @@ import { Toasts, Help } from './components/Overlays';
 import { ProgressPanel } from './components/ProgressPanel';
 import { UnlockDialog } from './components/UnlockDialog';
 import { ConfirmHost } from './components/Confirm';
+import { OrnamentSprite } from './components/Ornaments';
+import { applySkin, skinFor } from './skin';
 
 function useTheme() {
   const theme = useApp((s) => s.theme);
@@ -53,6 +55,8 @@ function useTheme() {
 /** Per-world theming: the world's accent (as readable shades) and reading font. */
 function useWorldTheme(slug?: string) {
   const { data } = useWorld(slug ?? '');
+  // a universe wears one of five skins chosen from its id; the library, Nexus and settings wear Deep Space
+  useEffect(() => { applySkin(document.documentElement, slug ? skinFor(slug) : undefined); }, [slug]);
   useEffect(() => {
     const st = document.documentElement.style;
     if (slug && data) {
@@ -158,6 +162,7 @@ export function App() {
 
   return (
     <div className={`shell with-side ${slug ? 'has-tabs' : ''} ${focus ? 'focus' : ''}`}>
+      <OrnamentSprite />
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
       {slug ? <WorldNav slug={slug} /> : <LibraryNav />}
       <header className="topbar">

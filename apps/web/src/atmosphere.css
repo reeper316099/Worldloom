@@ -1,0 +1,59 @@
+/*
+ * Atmosphere: the optional Multiverse effects, all static (no animation, no blur, no filters) and all with a solid fallback.
+ *   .atm-space  star field and nebula wash, for the Nexus and header bands only; never behind paragraphs, forms or tables
+ *   .glass      a panel with a faint see-through fill and an iridescent edge; reading text goes on solid panels instead
+ *   .iri-edge   the iridescent edge on its own (for the active item and hero panels)
+ *   .hdr-tex    the skin's header texture, drawn on the right-hand third of a header band
+ * Every effect turns off with html[data-plain] (the Plain mode switch, added in a later phase), in a high-contrast setting,
+ * and in forced-colour mode, leaving flat panels and plain borders.
+ */
+
+/* fallback first: flat colour. Engines without color-mix() stop here. */
+.atm-space { background: var(--bg); }
+.glass { background: var(--surface); border: 1px solid var(--border); border-radius: var(--skin-radius, var(--radius-md)); }
+.iri-edge { border: 1px solid var(--border-strong); }
+.hdr-tex { position: relative; overflow: hidden; }
+.hdr-tex::after { content: none; }
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .atm-space {
+    background:
+      radial-gradient(1px 1px at 12% 18%, var(--star-dot) 50%, transparent 51%), radial-gradient(1px 1px at 34% 72%, var(--star-dot) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 58% 28%, var(--star-dot) 50%, transparent 51%), radial-gradient(1px 1px at 77% 64%, var(--star-dot) 50%, transparent 51%),
+      radial-gradient(1px 1px at 90% 12%, var(--star-dot) 50%, transparent 51%), radial-gradient(1.5px 1.5px at 46% 90%, var(--star-dot) 50%, transparent 51%),
+      radial-gradient(1px 1px at 22% 46%, var(--star-dot) 50%, transparent 51%), radial-gradient(1px 1px at 68% 84%, var(--star-dot) 50%, transparent 51%),
+      radial-gradient(60% 50% at 82% 12%, color-mix(in srgb, var(--primary-fill) 22%, transparent), transparent 70%),
+      radial-gradient(55% 45% at 10% 85%, color-mix(in srgb, var(--secondary) 16%, transparent), transparent 70%),
+      radial-gradient(40% 35% at 50% 50%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%), var(--bg);
+    background-size: 300px 300px, 300px 300px, 300px 300px, 300px 300px, 300px 300px, 300px 300px, 300px 300px, 300px 300px, auto, auto, auto, auto;
+  }
+  /* stars are invisible on a light page: only the soft washes remain */
+  [data-theme='light'] .atm-space {
+    background:
+      radial-gradient(60% 50% at 82% 12%, color-mix(in srgb, var(--primary-fill) 12%, transparent), transparent 70%),
+      radial-gradient(55% 45% at 10% 85%, color-mix(in srgb, var(--secondary) 10%, transparent), transparent 70%), var(--bg);
+  }
+  .glass, .iri-edge {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(color-mix(in srgb, var(--surface) 78%, transparent), color-mix(in srgb, var(--surface) 78%, transparent)) padding-box,
+      linear-gradient(135deg, var(--secondary), var(--primary-fill), var(--accent)) border-box;
+  }
+  .iri-edge { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, var(--secondary), var(--primary-fill), var(--accent)) border-box; }
+  .hdr-tex::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 30%; background: var(--skin-tex); opacity: .35; pointer-events: none; }
+}
+
+/* the emblem and ornament colours follow the skin around them */
+.emblem-frame { fill: var(--surface-2); stroke: var(--primary); stroke-width: 2.5; }
+.emblem-glyph { fill: none; stroke: var(--primary); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.orn { color: var(--text-muted); }
+
+/* the off switch: Plain mode, a high-contrast setting, or forced colours */
+html[data-plain] .atm-space { background: var(--bg); }
+html[data-plain] .glass, html[data-plain] .iri-edge { background: var(--surface); border: 1px solid var(--border); }
+html[data-plain] .hdr-tex::after { content: none; }
+@media (prefers-contrast: more), (forced-colors: active) {
+  .atm-space { background: var(--bg); }
+  .glass, .iri-edge { background: var(--surface); border: 1px solid var(--border-strong); }
+  .hdr-tex::after { content: none; }
+}

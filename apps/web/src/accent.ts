@@ -3,10 +3,13 @@
  * only its lightness is moved until text in that colour reads on every background.
  */
 
-/** Backgrounds from tokens.css that accent-coloured text can sit on (the contrast test checks they match). */
+/**
+ * Backgrounds (page, rail, panel, raised panel) of every skin in skins.css that accent-coloured text can sit on, so a world's
+ * accent reads in whichever skin its universe wears (the contrast test checks this list matches skins.css).
+ */
 export const GROUNDS = {
-  dark: ['#14120f', '#100e0b', '#1c1914', '#25211a'],
-  light: ['#f4efe3', '#ebe4d2', '#fbf8f0', '#eee7d6'],
+  dark: ['#05060f', '#0a0d1f', '#0f1330', '#171c45', '#07060a', '#0d0b12', '#13101a', '#1c1826', '#0a1a3a', '#0c2148', '#0f2a5c', '#14366f', '#1b0f2e', '#24133d', '#2e1a4d', '#3a2262', '#1e1812', '#251d15', '#2a2218', '#352b1f'],
+  light: ['#f3f4ff', '#e6e8fb', '#ffffff', '#eef0ff', '#f6f1f7', '#ece3ee', '#f3eaf5', '#eaf2ff', '#dce9fb', '#f0f6ff', '#fff1dc', '#fbe3c0', '#fffaf0', '#ffefd6', '#fff6e6', '#fbebd0', '#fff0d9'],
 };
 const INK = '#1a1206'; // text on a filled button in the dark theme
 
@@ -61,7 +64,7 @@ export function accentShades(accent: string, theme: 'dark' | 'light') {
   const rgb = parseHex(accent);
   if (!rgb) return null;
   const dark = theme === 'dark';
-  const surface = GROUNDS[theme][2]!;
+  const surface = GROUNDS[theme][2]!; // the Deep Space panel; a skin's own panel differs slightly, the soft fill is only a tint
   const fill = dark ? shade(rgb, [GROUNDS.dark[0]!], true, 6.5) : shade(rgb, ['#ffffff'], false, 5.2);
   return { primary: shade(rgb, GROUNDS[theme], dark, 4.6), fill, on: dark ? INK : '#ffffff', soft: blend(surface, fill, dark ? 0.14 : 0.1) };
 }

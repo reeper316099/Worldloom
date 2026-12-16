@@ -1,25 +1,41 @@
 #!/usr/bin/env node
-/** Prints the WCAG contrast of every text and control-edge colour in tokens.css on every background, both themes. */
-import { readFileSync } from 'node:fs';
-const css = readFileSync('apps/web/src/tokens.css', 'utf8');
-const block = (start) => css.slice(css.indexOf(start), css.indexOf('color-scheme', css.indexOf(start)));
-const vars = (b) => Object.fromEntries([...b.matchAll(/--([\w-]+): (?:var\(--[\w-]+, )?(#[0-9a-f]{6})/g)].map((m) => [m[1], m[2]]));
+/**
+ * Prints the WCAG contrast of every text, control-edge and focus colour in skins.css against the backgrounds it sits on,
+ * for every skin in both themes. Text needs 4.5:1, control edges and the focus ring 3:1. Exits 1 if any pair fails.
+ * `node scripts/contrast-report.mjs --all` prints every pair; the default prints the lowest ones per skin.
+ */
+import { SKIN_IDS, readPalettes } from './skin-palettes.mjs';
+
 const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+const mix = (a, b, t) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * t + parseInt(b.slice(i, i + 2), 16) * (1 - t)).toString(16).padStart(2, '0')).join('');
 const BG = ['bg', 'sidebar', 'surface', 'surface-2'];
+const TEXT = ['text', 'text-muted', 'primary', 'secondary', 'accent', 'success', 'warning', 'danger', 'star'];
+const all = process.argv.includes('--all');
+const palettes = readPalettes();
 let fails = 0;
-for (const [theme, start] of [['dark', ":root, [data-theme='dark'] {"], ['light', "[data-theme='light'] {"]]) {
-  const v = vars(block(start));
-  console.log(`\n${theme}  (needs 4.5 for text, 3 for control edges)`);
-  console.log('pair'.padEnd(26) + BG.map((b) => b.padStart(10)).join(''));
-  for (const [name, min] of [['text', 4.5], ['text-muted', 4.5], ['primary', 4.5], ['secondary', 4.5], ['accent', 4.5], ['success', 4.5], ['warning', 4.5], ['danger', 4.5], ['border-strong', 3]]) {
-    const row = BG.map((b) => ratio(v[name], v[b]));
-    fails += row.filter((r) => r < min).length;
-    console.log(name.padEnd(26) + row.map((r) => (r.toFixed(2) + (r < min ? '!' : ' ')).padStart(10)).join(''));
+console.log('skin / theme'.padEnd(20) + 'lowest text'.padEnd(34) + 'lowest edge or focus'.padEnd(34) + 'text on glass');
+for (const skin of SKIN_IDS) {
+  for (const theme of ['dark', 'light']) {
+    const v = palettes[`${skin}/${theme}`];
+    if (!v) { console.log(`${skin}/${theme}: missing`); fails++; continue; }
+    const rows = [];
+    for (const t of TEXT) for (const b of BG) rows.push([`${t} on ${b}`, ratio(v[t], v[b]), 4.5]);
+    for (const b of ['surface-3']) rows.push([`text on ${b}`, ratio(v.text, v[b]), 4.5]);
+    rows.push(['button text on fill', ratio(v['on-primary'], v['primary-fill']), 4.5], ['text on primary-soft', ratio(v.text, v['primary-soft']), 4.5]);
+    for (const b of BG) rows.push([`border-strong on ${b}`, ratio(v['border-strong'], v[b]), 3]);
+    for (const b of ['bg', 'surface', 'surface-2']) rows.push([`focus ring on ${b}`, ratio(v.focus, v[b]), 3]);
+    // translucent panels (78% surface) over the strongest nebula tint
+    const glass = mix(v.surface, mix(v['primary-fill'], v.bg, 0.22), 0.78);
+    const g = Math.min(ratio(v.text, glass), ratio(v['text-muted'], glass));
+    rows.push(['text on glass', g, 4.5]);
+    const bad = rows.filter(([, r, min]) => r < min);
+    fails += bad.length;
+    const low = (min) => rows.filter(([, , m]) => m === min).sort((a, b) => a[1] - b[1])[0];
+    const lt = low(4.5), le = low(3);
+    console.log(`${skin} / ${theme}`.padEnd(20) + `${lt[1].toFixed(2)} ${lt[0]}`.padEnd(34) + `${le[1].toFixed(2)} ${le[0]}`.padEnd(34) + g.toFixed(2) + (bad.length ? `   FAIL: ${bad.map((b) => `${b[0]} ${b[1].toFixed(2)}`).join('; ')}` : ''));
+    if (all) rows.forEach(([n, r, min]) => console.log(`   ${n.padEnd(28)}${r.toFixed(2)}${r < min ? '  !' : ''}`));
   }
-  const fill = ratio(v['on-primary'], v['primary-fill']);
-  console.log('on-primary on fill'.padEnd(26) + fill.toFixed(2).padStart(10));
-  if (fill < 4.5) fails++;
 }
-console.log(fails ? `\n${fails} failing pair(s)` : '\nall pairs pass');
+console.log(fails ? `\n${fails} failing pair(s)` : '\nall pairs pass in every skin and theme');
 process.exit(fails ? 1 : 0);

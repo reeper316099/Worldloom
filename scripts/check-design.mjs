@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Design check: keeps the visual language in tokens.css. Fails when
- *  1. a stylesheet other than tokens.css contains a literal colour (hex, rgb(), hsl()),
+ *  1. a stylesheet other than tokens.css or skins.css contains a literal colour (hex, rgb(), hsl()),
  *  2. padding, margin or gap uses a pixel value that is not on the spacing scale,
  *  3. a script or component outside the allow-list contains a hex colour.
  * Run: node scripts/check-design.mjs   (also `npm run check:design`, and in CI)
@@ -18,11 +18,11 @@ const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.is
 const files = walk(SRC);
 const problems = [];
 
-for (const f of files.filter((x) => x.endsWith('.css') && !x.endsWith('tokens.css'))) {
+for (const f of files.filter((x) => x.endsWith('.css') && !x.endsWith('tokens.css') && !x.endsWith('skins.css'))) {
   const lines = readFileSync(f, 'utf8').split('\n');
   lines.forEach((line, i) => {
     const code = line.replace(/\/\*.*?\*\//g, '');
-    for (const m of code.matchAll(/#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/g)) problems.push(`${f}:${i + 1}: literal colour ${m[0]} (use a token from tokens.css)`);
+    for (const m of code.matchAll(/#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/g)) problems.push(`${f}:${i + 1}: literal colour ${m[0]} (use a token from tokens.css or skins.css)`);
     for (const decl of code.matchAll(/(?:^|[;{\s])(padding|margin|gap|row-gap|column-gap)(?:-[a-z]+)?\s*:\s*([^;}]+)/g)) {
       for (const px of decl[2].matchAll(/(-?\d*\.?\d+)px/g)) {
         const v = Math.abs(parseFloat(px[1]));

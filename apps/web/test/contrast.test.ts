@@ -3,20 +3,33 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { GROUNDS, accentShades, contrast, textOn } from '../src/accent';
 
-const css = readFileSync(new URL('../src/tokens.css', import.meta.url), 'utf8');
-const block = (start: string) => css.slice(css.indexOf(start), css.indexOf('color-scheme', css.indexOf(start)));
-const vars = (theme: 'dark' | 'light') =>
-  Object.fromEntries([...block(theme === 'dark' ? ":root, [data-theme='dark'] {" : "[data-theme='light'] {").matchAll(/--([\w-]+): (?:var\(--[\w-]+, )?(#[0-9a-f]{6})/g)].map((m) => [m[1], m[2]]));
+const css = readFileSync(new URL('../src/skins.css', import.meta.url), 'utf8');
+const SKIN_IDS = ['prime', 'noir', 'blueprint', 'retro', 'paper'];
+/** One skin's colours in one theme (Deep Space is the default block; status colours are shared). */
+const vars = (theme: 'dark' | 'light', skin = 'prime') => {
+  const blocks = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^}]*)\}/g)];
+  const pick = (sel: (s: string) => boolean) => blocks.filter((b) => sel(b[1]!)).flatMap((b) => [...b[2]!.matchAll(/--([\w-]+): (?:var\(--[\w-]+, )?(#[0-9a-fA-F]{6})/g)].map((m) => [m[1]!, m[2]!.toLowerCase()] as const));
+  const own = skin === 'prime' ? pick((s) => s.includes(`data-theme='${theme}'`) && !s.includes('data-skin')) : pick((s) => s.includes(`data-theme='${theme}'`) && s.includes(`data-skin='${skin}'`));
+  const shared = pick((s) => s.includes(`data-theme='${theme}'`) && !s.includes('data-skin'));
+  return Object.fromEntries([...shared, ...own]);
+};
 
 const BACKGROUNDS = ['bg', 'sidebar', 'surface', 'surface-2'];
-const TEXTS = ['text', 'text-muted', 'primary', 'secondary', 'accent', 'success', 'warning', 'danger'];
+const TEXTS = ['text', 'text-muted', 'primary', 'secondary', 'accent', 'success', 'warning', 'danger', 'star'];
 // world colour swatches offered in the app, plus the awkward extremes
 const ACCENTS = ['#7c5cff', '#4f8cff', '#22b8cf', '#2fbf71', '#d9a520', '#f08a4b', '#ef5d6f', '#d65db1', '#8d99ae', '#000000', '#ffffff', '#ffff00', '#00004d'];
 
 describe.each(['dark', 'light'] as const)('%s theme contrast', (theme) => {
   const v = vars(theme);
   it('accent.ts uses the same backgrounds as tokens.css', () => {
-    expect(GROUNDS[theme]).toEqual(BACKGROUNDS.map((b) => v[b]));
+    expect(GROUNDS[theme]).toEqual(SKIN_IDS.flatMap((k) => BACKGROUNDS.map((b) => vars(theme, k)[b])).filter((c, i, all) => all.indexOf(c) === i));
+  });
+  it.each(SKIN_IDS)('%s: every text colour, control edge and focus ring reads', (skin) => {
+    const s = vars(theme, skin);
+    for (const t of TEXTS) for (const b of BACKGROUNDS) expect(contrast(s[t]!, s[b]!), `${t} on ${b}`).toBeGreaterThanOrEqual(4.5);
+    for (const b of BACKGROUNDS) expect(contrast(s['border-strong']!, s[b]!), `edge on ${b}`).toBeGreaterThanOrEqual(3);
+    for (const b of ['bg', 'surface', 'surface-2']) expect(contrast(s.focus!, s[b]!), `focus on ${b}`).toBeGreaterThanOrEqual(3);
+    expect(contrast(s['on-primary']!, s['primary-fill']!)).toBeGreaterThanOrEqual(4.5);
   });
   it('every text colour reads on every background', () => {
     const bad = TEXTS.flatMap((t) => BACKGROUNDS.map((b) => [`${t} on ${b}`, contrast(v[t], v[b])] as const)).filter(([, r]) => r < 4.5);
