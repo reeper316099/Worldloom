@@ -57,3 +57,10 @@ html[data-plain] .hdr-tex::after { content: none; }
   .glass, .iri-edge { background: var(--surface); border: 1px solid var(--border-strong); }
   .hdr-tex::after { content: none; }
 }
+
+/* Plain mode, the rest of the effects (the star field, glass and iridescent edge are switched off above) */
+html[data-plain] .home-tex, html[data-plain] .page-hero::after { display: none; }
+html[data-plain] .page-head { background-image: none; padding-bottom: var(--space-5); }
+html[data-plain] .portal-ring { display: none; }
+html[data-plain] .orbit-node { animation: none; }
+html[data-plain] .uni-card:hover { transform: none; }

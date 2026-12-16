@@ -142,3 +142,35 @@ test('portal: one short ring when a universe opens, none under reduced motion', 
   await expect(page).toHaveURL(/#\/w\/gloamreach-campaign/);
   expect(await rings(), 'no ring under reduced motion').toBe(0);
 });
+
+test('plain mode: one stored setting turns the effects off and back on, and the app still works', async () => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const look = async () => { await page.locator('.orbit').waitFor(); return page.evaluate(() => ({
+    plain: 'plain' in document.documentElement.dataset,
+    stars: getComputedStyle(document.querySelector('.orbit') ?? document.body).backgroundImage,
+    head: getComputedStyle(document.querySelector('.page-head') ?? document.body).backgroundImage,
+    glass: getComputedStyle(document.querySelector('.continue') ?? document.body).backgroundImage,
+  })); };
+  await page.goto(base + '#/');
+  await page.reload();
+  const on = await look();
+  expect(on.plain).toBe(false);
+  expect(on.stars, 'star field drawn by default').not.toBe('none');
+  expect(on.glass, 'glass edge drawn by default').not.toBe('none');
+  await page.goto(base + '#/settings');
+  await page.getByRole('checkbox', { name: /Plain mode/ }).check();
+  await page.goto(base + '#/');
+  await page.reload(); // survives a reload
+  const off = await look();
+  expect(off).toEqual({ plain: true, stars: 'none', head: 'none', glass: 'none' });
+  // the portal ring is skipped, and entering a universe still works
+  await page.getByRole('group', { name: /Orbit map/ }).getByRole('link', { name: /^The Ashen Ascent/ }).click();
+  await expect(page).toHaveURL(/#\/w\/the-ashen-ascent/);
+  expect(await page.evaluate(() => document.querySelectorAll('.portal-ring').length)).toBe(0);
+  // and back to normal
+  await page.goto(base + '#/settings');
+  await page.getByRole('checkbox', { name: /Plain mode/ }).uncheck();
+  await page.goto(base + '#/');
+  expect((await look()).plain).toBe(false);
+  expect((await look()).stars).not.toBe('none');
+});

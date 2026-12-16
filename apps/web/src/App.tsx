@@ -51,6 +51,9 @@ function useTheme() {
     return () => mq.removeEventListener('change', apply);
   }, [theme]);
   useEffect(() => { document.documentElement.dataset.density = density; }, [density]);
+  // Plain mode: no star field, glass, textures or portal ring (atmosphere.css, motion.css, portal.ts); colours and layout stay
+  const plain = useApp((s) => s.plain);
+  useEffect(() => { if (plain) document.documentElement.dataset.plain = ''; else delete document.documentElement.dataset.plain; }, [plain]);
 }
 
 /** Per-world theming: the world's accent (as readable shades) and reading font. */

@@ -47,6 +47,8 @@ export function SettingsScreen() {
         <section className="card" style={{ display: 'grid', gap: 10 }}>
           <h3 style={{ margin: 0 }}>Appearance</h3>
           <label className="f">Theme<select value={app.theme} onChange={(e) => app.setTheme(e.target.value as 'dark' | 'light' | 'system')}><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></label>
+          <label className="row"><input type="checkbox" style={{ width: 'auto' }} checked={app.plain} onChange={(e) => app.setPlain(e.target.checked)} />Plain mode: turn off the star field, glass panels, textures and the portal ring</label>
+          <div className="muted" style={{ fontSize: 'var(--text-sm)' }}>Colours, emblems and layout stay the same. Kept on this device only.</div>
           <label className="f">Density<select value={app.density} onChange={(e) => app.setDensity(e.target.value as 'comfortable' | 'compact')}><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label>
         </section>
         <section className="card" style={{ display: 'grid', gap: 10 }}>
