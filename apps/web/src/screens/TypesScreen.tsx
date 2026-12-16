@@ -5,6 +5,7 @@ import { api, type EntityType, type FieldDef } from '../api';
 import { useApp } from '../store';
 import { useTypes } from '../hooks';
 import { Loading } from '../components/States';
+import { Orn } from '../components/Ornaments';
 
 const FIELD_TYPES = ['text', 'longtext', 'number', 'select', 'multiselect', 'boolean', 'date', 'inWorldDate', 'relation', 'tier', 'stat', 'image', 'url', 'source', 'arc'];
 const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'type';
@@ -63,7 +64,7 @@ export function TypesScreen({ w }: { w: string }) {
   return (
     <>
       <div className="row page-head" style={{ marginBottom: 16, flexWrap: 'wrap' }}>
-        <div className="grow"><div className="eyebrow">Manage</div><h1 className="title">Types & templates</h1><div className="muted">Define page types, their fields and body templates. Share them as type packs.</div></div>
+        <div className="grow"><div className="eyebrow"><Orn name="ring" size={16} />Manage</div><h1 className="title">Types & templates</h1><div className="muted">Define page types, their fields and body templates. Share them as type packs.</div></div>
         <select aria-label="Import mode" style={{ width: 'auto' }} value={mode} onChange={(e) => setMode(e.target.value as typeof mode)}>
           <option value="add">Import: add new only</option><option value="overwrite">Import: overwrite same slug</option><option value="replace">Import: replace all</option>
         </select>

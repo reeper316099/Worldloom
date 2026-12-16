@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api, q } from '../api';
 import { useMode, useTypes } from '../hooks';
+import { Orn } from '../components/Ornaments';
 
 interface TNode { id: string; title: string; slug: string; type: string; children: TNode[] }
 
@@ -22,7 +23,7 @@ export function TreeScreen({ w }: { w: string }) {
   return (
     <>
       <div className="row page-head" style={{ marginBottom: 12 }}>
-        <div className="grow"><div className="eyebrow">Explore</div><h1 className="title">Trees & hierarchies</h1></div>
+        <div className="grow"><div className="eyebrow"><Orn name="thread" size={16} />Explore</div><h1 className="title">Trees & hierarchies</h1></div>
         <select aria-label="Tree source" style={{ width: 'auto' }} value={sel} onChange={(e) => setChoice(e.target.value)}>
           <optgroup label="Parent pointer (child → parent)">{sources.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}</optgroup>
           <optgroup label="Relation kind (A kind B: B is the parent)">{kinds.map((k) => <option key={k} value={`kind:${k}`}>{k}</option>)}</optgroup>

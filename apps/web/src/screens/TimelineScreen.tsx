@@ -4,6 +4,7 @@ import { api, q, type Hit } from '../api';
 import { useMode, useWorld } from '../hooks';
 import { PagePicker } from '../components/PagePicker';
 import { Loading } from '../components/States';
+import { Orn } from '../components/Ornaments';
 
 interface Ev { id: string; title: string; summary: string; order: number; label?: string; trackId: string | null; arcId?: string; pages: Array<{ id: string; title: string; slug: string }> }
 interface TL { tracks: Array<{ id: string; name: string; color: string }>; arcs: Array<{ id: string; name: string; from: number; to: number }>; events: Ev[] }
@@ -45,7 +46,7 @@ export function TimelineScreen({ w }: { w: string }) {
   return (
     <>
       <div className="row page-head" style={{ marginBottom: 10, flexWrap: 'wrap' }}>
-        <div className="grow"><div className="eyebrow">Explore</div><h1 className="title">Timeline</h1></div>
+        <div className="grow"><div className="eyebrow"><Orn name="thread" size={16} />Explore</div><h1 className="title">Timeline</h1></div>
         <div style={{ width: 220 }}><PagePicker w={w} placeholder="Filter by character / faction…" onPick={setPage} /></div>
         {page && <button type="button" className="pill" title="Clear filter" onClick={() => setPage(null)}>✕ {page.title}</button>}
         {world && <select aria-label="Arc" style={{ width: 'auto' }} value={arc} onChange={(e) => setArc(e.target.value)}><option value="">All arcs</option>{[...world.arcs].sort((a, b) => a.order - b.order).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select>}

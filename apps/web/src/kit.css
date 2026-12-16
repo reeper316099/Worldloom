@@ -81,3 +81,8 @@
 .page-hero { position: relative; overflow: hidden; }
 .page-hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 8px; background: var(--skin-tex); opacity: .8; pointer-events: none; }
 .infobox-title { font-family: var(--font-display); }
+
+/* ---- the other universe screens: the skin's roundness on panels and a texture strip under every screen header ---- */
+.card, .dialog, .palette, .empty { border-radius: var(--skin-radius, var(--radius-md)); }
+.page-head { background: var(--skin-tex) bottom / 100% 6px no-repeat; padding-bottom: var(--space-6); }
+.eyebrow .orn { margin-right: var(--space-2); vertical-align: -3px; color: var(--primary); }

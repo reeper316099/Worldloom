@@ -9,6 +9,7 @@ import { useMode, useWorld } from '../hooks';
 import { useApp } from '../store';
 import { PagePicker } from '../components/PagePicker';
 import { download } from './GraphScreen';
+import { Orn } from '../components/Ornaments';
 
 interface Item { title: string; slug: string; type: string }
 interface BoardT { id: string; name: string; tiers: Array<{ id: string; label: string; color: string }>; placements: Record<string, string[]>; pool: string[]; context: { arcId?: string; continuityId?: string; note: string }; items: Record<string, Item> }
@@ -32,7 +33,7 @@ function BoardList({ w }: { w: string }) {
   };
   return (
     <>
-      <header className="page-head"><div className="grow"><div className="eyebrow">Analyze</div><h1 className="title">Tier lists</h1></div></header>
+      <header className="page-head"><div className="grow"><div className="eyebrow"><Orn name="star" size={16} />Analyze</div><h1 className="title">Tier lists</h1></div></header>
       <form className="row" style={{ maxWidth: 520, marginBottom: 16 }} onSubmit={(e) => { e.preventDefault(); if (name.trim()) void create(); }}>
         <input aria-label="New tier list name" placeholder="e.g. Strongest at the end of Arc 3" value={name} onChange={(e) => setName(e.target.value)} />
         <button className="btn primary" disabled={!name.trim()}>Create</button>

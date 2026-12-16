@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api';
 import { useApp } from '../store';
+import { Orn } from '../components/Ornaments';
 
 interface Settings { autoLockMinutes: number; hideTitles: boolean; blurStrength: number; hideImages: boolean; vimMode: boolean }
 declare global { interface Window { worldloomDesktop?: { chooseFolder?(): Promise<string | null>; chooseDataDir(): Promise<string | null>; revealDataDir(): Promise<void>; onMenu?(cb: (action: string) => void): () => void } } }
@@ -41,7 +42,7 @@ export function SettingsScreen() {
   const desktop = window.worldloomDesktop;
   return (
     <>
-      <header className="page-head"><div className="grow"><div className="eyebrow">Application</div><h1 className="title">Settings</h1></div></header>
+      <header className="page-head"><div className="grow"><div className="eyebrow"><Orn name="ring" size={16} />Application</div><h1 className="title">Settings</h1></div></header>
       <div className="settings-grid">
         <section className="card" style={{ display: 'grid', gap: 10 }}>
           <h3 style={{ margin: 0 }}>Appearance</h3>

@@ -7,6 +7,7 @@ import { useApp } from '../store';
 import { download } from './GraphScreen';
 import { SyncCard } from '../components/SyncCard';
 import { WikiImport } from '../components/WikiImport';
+import { Orn } from '../components/Ornaments';
 
 const cfg = () => window.worldloom ?? { baseUrl: '', token: 'dev-token' };
 async function fetchBlob(path: string) {
@@ -54,7 +55,7 @@ export function DataScreen({ w }: { w: string }) {
   };
   return (
     <>
-      <header className="page-head"><div className="grow"><div className="eyebrow">Manage</div><h1 className="title">Import, export & security</h1></div></header>
+      <header className="page-head"><div className="grow"><div className="eyebrow"><Orn name="portal" size={16} />Manage</div><h1 className="title">Import, export & security</h1></div></header>
       <EncryptionCard w={w} />
       <SyncCard w={w} />
       <section className="card" style={{ marginBottom: 16, display: 'grid', gap: 10 }}>

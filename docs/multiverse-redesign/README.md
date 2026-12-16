@@ -8,4 +8,5 @@ Style: "Multiverse" (hub of universes with per-universe skins). Phases are commi
 4. [Phase 3: foundations](phase-3-foundations.md)
 5. [Phase 4: component kit and gallery](phase-4-component-kit.md)
 6. [Phase 5: shell and Nexus](phase-5-shell-and-nexus.md)
-7. [Phase 6a: first two universe screens](phase-6a-universe-screens.md) (waiting for your look)
+7. [Phase 6a: first two universe screens](phase-6a-universe-screens.md)
+8. [Phase 6b: the remaining screens](phase-6b-remaining-screens.md)

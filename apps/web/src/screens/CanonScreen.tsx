@@ -5,6 +5,7 @@ import { useApp } from '../store';
 import { useWorld } from '../hooks';
 import { LorekeeperLink } from '../components/LorekeeperLink';
 import { Loading } from '../components/States';
+import { Orn } from '../components/Ornaments';
 
 const KINDS = ['web_novel', 'light_novel', 'manga', 'manhwa', 'manhua', 'anime', 'game', 'campaign', 'video', 'wiki', 'other'];
 const UNITS = ['Chapter', 'Episode', 'Volume', 'Session'];
@@ -43,7 +44,7 @@ export function CanonScreen({ w }: { w: string }) {
 
   return (
     <>
-      <header className="page-head"><div className="grow"><div className="eyebrow">Manage</div><h1 className="title">Continuities, sources & arcs</h1></div></header>
+      <header className="page-head"><div className="grow"><div className="eyebrow"><Orn name="rift" size={16} />Manage</div><h1 className="title">Continuities, sources & arcs</h1></div></header>
       <div className="muted" style={{ marginBottom: 20 }}>Continuities are canon branches. Sources are where information comes from. Arcs are shared checkpoints that map to each source's chapter/episode range, so progress in one source can imply progress in another.</div>
 
       <section className="card" style={{ marginBottom: 20, display: 'grid', gap: 10 }}>
