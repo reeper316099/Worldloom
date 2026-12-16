@@ -2,7 +2,7 @@
 
 Earlier releases are described on the GitHub Releases page.
 
-## Unreleased
+## 2.4.0: the Multiverse look (2026-12-15)
 
 ### The Multiverse look
 - The home screen is now **the Nexus**: a map of your worlds ("universes") with the most recently edited nearest the middle, a Continue panel that takes you back to the last world you worked in and its latest pages, and the full library (folders, categories, tags, search, create, join, import) just below.
