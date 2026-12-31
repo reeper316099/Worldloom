@@ -3,8 +3,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { api, q, type EntityType, type ListItem, type World, type WorldSummary, type Hit, type FoldersView } from './api';
 import { useApp } from './store';
+import { setLooks } from './skin';
 
-export const useWorlds = () => useQuery({ queryKey: ['worlds'], queryFn: () => api.get<WorldSummary[]>('/worlds') });
+export const useWorlds = () => useQuery({ queryKey: ['worlds'], queryFn: async () => { const list = await api.get<WorldSummary[]>('/worlds'); setLooks(list); return list; } });
 export const useFolders = () => useQuery({ queryKey: ['folders'], queryFn: () => api.get<FoldersView>('/folders') });
 export const useWorld = (w: string) => useQuery({ queryKey: ['world', w], queryFn: () => api.get<World>(`/worlds/${w}?mode=author`) });
 export const useTypes = (w: string) => useQuery({ queryKey: ['types', w], queryFn: () => api.get<EntityType[]>(`/worlds/${w}/entity-types`) });

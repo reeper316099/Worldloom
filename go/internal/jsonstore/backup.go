@@ -141,8 +141,9 @@ func ZipBackup(srcDir, backupsDir string, o ZipOptions) (string, error) {
 	return out, nil
 }
 
-// RestoreZip extracts a backup into destDir, refusing entries that escape it.
-func RestoreZip(zipFile, destDir string) error {
+// RestoreZip extracts a backup into destDir, refusing entries that escape it. With a prefix ("<slug>/"), only
+// that folder of the zip is extracted, without the prefix.
+func RestoreZip(zipFile, destDir, prefix string) error {
 	zr, err := zip.OpenReader(zipFile)
 	if err != nil {
 		return err
@@ -150,10 +151,10 @@ func RestoreZip(zipFile, destDir string) error {
 	defer zr.Close()
 	root, _ := filepath.Abs(destDir)
 	for _, f := range zr.File {
-		if f.Name == ".backup-reason" || f.FileInfo().IsDir() {
+		if f.Name == ".backup-reason" || f.FileInfo().IsDir() || !strings.HasPrefix(f.Name, prefix) {
 			continue
 		}
-		target := filepath.Join(root, filepath.FromSlash(f.Name))
+		target := filepath.Join(root, filepath.FromSlash(strings.TrimPrefix(f.Name, prefix)))
 		if !strings.HasPrefix(target, root+string(filepath.Separator)) {
 			return fmt.Errorf("unsafe path in backup: %s", f.Name)
 		}

@@ -6,6 +6,7 @@ import { go } from '../router';
 import { useApp } from '../store';
 import { CATEGORIES, categoryIcon, parseTags } from '../library';
 import { EmojiPicker } from './EmojiPicker';
+import { LookPicker } from './LookPicker';
 import { pathTo } from './FolderTree';
 import { deleteWorld } from '../deleteWorld';
 
@@ -38,6 +39,7 @@ export function WorldDialog({ close, world, folders, folder, knownCategories }: 
   const [category, setCategory] = useState(world?.category ?? '');
   const [tags, setTags] = useState((world?.tags ?? []).join(', '));
   const [accent, setAccent] = useState(world?.accent ?? ACCENTS[0]!);
+  const [look, setLook] = useState({ skin: world?.skin ?? '', emblemShape: world?.emblemShape ?? '', emblemGlyph: world?.emblemGlyph ?? '' });
   const [dest, setDest] = useState(world?.folder ?? folder ?? '');
   const [tpl, setTpl] = useState<keyof typeof TEMPLATES>('series');
   const [busy, setBusy] = useState(false);
@@ -46,7 +48,7 @@ export function WorldDialog({ close, world, folders, folder, knownCategories }: 
   const save = async () => {
     setBusy(true);
     try {
-      const meta = { name: name.trim(), description, icon, category: category.trim(), tags: parseTags(tags), accent };
+      const meta = { name: name.trim(), description, icon, category: category.trim(), tags: parseTags(tags), accent, ...look };
       if (world) {
         await api.patch(`/worlds/${world.slug}`, meta);
         if (dest !== (world.folder ?? '')) await api.put(`/worlds/${world.slug}/folder`, { folderId: dest || null });
@@ -87,6 +89,7 @@ export function WorldDialog({ close, world, folders, folder, knownCategories }: 
             <input type="color" aria-label="Custom colour" value={accent} onChange={(e) => setAccent(e.target.value)} />
           </div>
         </div>
+        <LookPicker id={world?.slug} value={look} onChange={setLook} />
         <div className="row">
           {!world && (
             <label className="f grow">Template

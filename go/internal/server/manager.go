@@ -286,6 +286,9 @@ type WorldSummary struct {
 	Name         string   `json:"name"`
 	Description  string   `json:"description"`
 	Accent       string   `json:"accent"`
+	Skin         string   `json:"skin,omitempty"`
+	EmblemShape  string   `json:"emblemShape,omitempty"`
+	EmblemGlyph  string   `json:"emblemGlyph,omitempty"`
 	Cover        string   `json:"cover,omitempty"`
 	Icon         string   `json:"icon,omitempty"`
 	Category     string   `json:"category,omitempty"`
@@ -360,6 +363,7 @@ func (r *WorldRepo) summary(slug string, encrypted bool, folder string) WorldSum
 		}
 	}
 	return WorldSummary{Slug: slug, Name: r.world.Name, Description: r.world.Description, Accent: r.world.Accent, Cover: r.world.Cover,
+		Skin: r.world.Skin, EmblemShape: r.world.EmblemShape, EmblemGlyph: r.world.EmblemGlyph,
 		Icon: r.world.Icon, Category: r.world.Category, Tags: nonNil(r.world.Tags),
 		PageCount: len(r.pages), Completeness: &done, CreatedAt: r.world.CreatedAt, LastEdited: last, Encrypted: encrypted, Folder: folder}
 }
@@ -371,6 +375,9 @@ type CreateWorldInput struct {
 	Slug         string              `json:"slug"`
 	Description  string              `json:"description"`
 	Accent       string              `json:"accent"`
+	Skin         string              `json:"skin"`
+	EmblemShape  string              `json:"emblemShape"`
+	EmblemGlyph  string              `json:"emblemGlyph"`
 	Continuities []shared.Continuity `json:"continuities"`
 	Sources      []shared.Source     `json:"sources"`
 	Folder       string              `json:"folder"`
@@ -407,7 +414,10 @@ func (m *WorldManager) Create(in CreateWorldInput) (*WorldRepo, error) {
 	if sources == nil {
 		sources = []shared.Source{}
 	}
-	raw := jsonCompact(map[string]any{"icon": in.Icon, "category": strings.TrimSpace(in.Category), "tags": shared.CleanTags(in.Tags), "name": in.Name, "slug": slug, "description": in.Description, "accent": accent, "createdAt": nowISO(), "continuities": conts, "sources": sources})
+	if err := shared.CheckLook(in.Skin, in.EmblemShape, in.EmblemGlyph); err != nil {
+		return nil, err
+	}
+	raw := jsonCompact(map[string]any{"skin": in.Skin, "emblemShape": in.EmblemShape, "emblemGlyph": in.EmblemGlyph, "icon": in.Icon, "category": strings.TrimSpace(in.Category), "tags": shared.CleanTags(in.Tags), "name": in.Name, "slug": slug, "description": in.Description, "accent": accent, "createdAt": nowISO(), "continuities": conts, "sources": sources})
 	world, err := shared.Decode[shared.World]([]byte(raw))
 	if err != nil {
 		return nil, badRequest("%s", err.Error())
@@ -481,6 +491,9 @@ func (m *WorldManager) ImportBackup(raw json.RawMessage, name string) (*WorldRep
 	}
 	if _, err := repo.UpdateWorld(func(x *shared.World) error {
 		x.Arcs, x.TierSystems, x.Theme, x.Progress = w.Arcs, w.TierSystems, w.Theme, w.Progress
+		if shared.CheckLook(w.Skin, w.EmblemShape, w.EmblemGlyph) == nil {
+			x.Skin, x.EmblemShape, x.EmblemGlyph = w.Skin, w.EmblemShape, w.EmblemGlyph
+		}
 		if w.SyncID != "" {
 			x.SyncID = w.SyncID
 		}

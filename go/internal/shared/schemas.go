@@ -293,8 +293,11 @@ type World struct {
 	Category      string          `json:"category,omitempty"` // what kind of world: "TV show", "Game", …
 	Tags          []string        `json:"tags,omitempty"`
 	Accent        string          `json:"accent"`
-	HomePage      string          `json:"homePage,omitempty"` // page shown as the welcome text on the world home
-	Featured      []string        `json:"featured,omitempty"` // page ids pinned to the world home
+	Skin          string          `json:"skin,omitempty"`        // chosen look; empty picks one from the slug
+	EmblemShape   string          `json:"emblemShape,omitempty"` // chosen emblem frame; empty picks one
+	EmblemGlyph   string          `json:"emblemGlyph,omitempty"` // chosen emblem mark; empty picks one
+	HomePage      string          `json:"homePage,omitempty"`    // page shown as the welcome text on the world home
+	Featured      []string        `json:"featured,omitempty"`    // page ids pinned to the world home
 	Theme         Theme           `json:"theme"`
 	CreatedAt     string          `json:"createdAt"`
 	Continuities  []Continuity    `json:"continuities"`
@@ -340,6 +343,26 @@ func (w *World) Normalize() {
 		w.TierSystems[i].Normalize()
 	}
 	w.Progress.Normalize()
+}
+
+// The looks a world can choose. They match apps/web/src/skin.ts and emblem.ts (a web test compares them).
+var (
+	Skins        = []string{"prime", "noir", "blueprint", "retro", "paper"}
+	EmblemShapes = []string{"circle", "hex", "diamond", "squircle", "oct", "shield"}
+	EmblemGlyphs = []string{"rays", "cross", "wave", "bolt", "orbit", "crescent", "leaf", "spiral"}
+)
+
+// CheckLook rejects a choice the app cannot draw. Empty means automatic.
+func CheckLook(skin, shape, glyph string) error {
+	for _, c := range []struct {
+		field, value string
+		allowed      []string
+	}{{"skin", skin, Skins}, {"emblemShape", shape, EmblemShapes}, {"emblemGlyph", glyph, EmblemGlyphs}} {
+		if c.value != "" && !contains(c.allowed, c.value) {
+			return &ValidationError{Path: c.field, Message: "not one of the available choices"}
+		}
+	}
+	return nil
 }
 
 // Limits for the library fields (category, tags, icon).

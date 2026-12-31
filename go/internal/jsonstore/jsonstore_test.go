@@ -230,7 +230,7 @@ func TestZipBackup(t *testing.T) {
 	}
 	all := listSorted(bk, func(n string) bool { return strings.HasSuffix(n, ".zip") })
 	dest := filepath.Join(dir, "restored")
-	if err := RestoreZip(filepath.Join(bk, all[len(all)-1]), dest); err != nil {
+	if err := RestoreZip(filepath.Join(bk, all[len(all)-1]), dest, ""); err != nil {
 		t.Fatal(err)
 	}
 	if b, _ := os.ReadFile(filepath.Join(dest, "x", "y.md")); string(b) != "hello" {
@@ -244,7 +244,7 @@ func TestZipBackup(t *testing.T) {
 	_, _ = w.Write([]byte("x"))
 	_ = zw.Close()
 	_ = fh.Close()
-	if err := RestoreZip(evil, dest); err == nil {
+	if err := RestoreZip(evil, dest, ""); err == nil {
 		t.Error("traversal accepted")
 	}
 }

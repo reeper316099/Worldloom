@@ -2,8 +2,11 @@
 
 Earlier releases are described on the GitHub Releases page.
 
-## Unreleased
+## 2.5.0: backups and looks (2026-12-30)
 
+- Restore from backup: Settings → Backups lists every backup zip and brings a world back from one, including a deleted world. A restore never overwrites: if the world is still there, you get a copy beside it.
+- Backup cleanup: see how much space backups take, delete one, or delete everything older than the newest 1, 3, 5 or 10 of each.
+- Pick a world's look and emblem in its edit dialog (or keep the automatic one).
 - Each world now shows how much disk space it takes: on its card in the library (and as a "Largest on disk" sort), and on the world's home page with its backups listed separately. The whole-library backups made at launch are shared by all worlds and are not counted.
 
 ## 2.4.0: the Multiverse look (2026-12-15)

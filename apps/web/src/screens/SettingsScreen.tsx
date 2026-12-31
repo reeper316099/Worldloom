@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api';
 import { useApp } from '../store';
+import { BackupsCard } from '../components/BackupsCard';
 import { Orn } from '../components/Ornaments';
 
 interface Settings { autoLockMinutes: number; hideTitles: boolean; blurStrength: number; hideImages: boolean; vimMode: boolean }
@@ -72,6 +73,7 @@ export function SettingsScreen() {
             : <div className="muted" style={{ fontSize: 'var(--text-sm)' }}>Set WORLDLOOM_DATA_DIR before launching to use another folder.</div>}
           <div className="muted" style={{ fontSize: 'var(--text-sm)' }}>Worlds are plain Markdown and JSON files; rolling zip backups live in <code>backups/</code>.</div>
         </section>
+        <BackupsCard />
       </div>
     </>
   );

@@ -4,7 +4,7 @@ import { useApp } from './store';
 import { applyWorldAccent } from './accent';
 import { crossfade } from './motion';
 import { go, useRoute } from './router';
-import { useLiveEvents, useWorld } from './hooks';
+import { useLiveEvents, useWorld, useWorlds } from './hooks';
 import { Home } from './screens/Home';
 import { Dashboard } from './screens/Dashboard';
 import { PageScreen } from './screens/PageScreen';
@@ -59,8 +59,9 @@ function useTheme() {
 /** Per-world theming: the world's accent (as readable shades) and reading font. */
 function useWorldTheme(slug?: string) {
   const { data } = useWorld(slug ?? '');
-  // a universe wears one of five skins chosen from its id; the library, Nexus and settings wear Deep Space
-  useEffect(() => { applySkin(document.documentElement, slug ? skinFor(slug) : undefined); }, [slug]);
+  // a universe wears the skin picked for it, else one chosen from its id; the library, Nexus and settings wear Deep Space
+  const worlds = useWorlds().data;
+  useEffect(() => { applySkin(document.documentElement, slug ? skinFor(slug) : undefined); }, [slug, worlds]);
   useEffect(() => {
     const st = document.documentElement.style;
     if (slug && data) {

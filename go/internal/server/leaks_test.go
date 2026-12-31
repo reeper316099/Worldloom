@@ -41,6 +41,7 @@ var classify = map[string]string{
 	A + "/worlds/{w}/history/{ref}": "author-only", A + "/worlds/{w}/history/{ref}/diff": "author-only",
 	A + "/worlds/{w}/assets/{name}": "skip", // content-addressed binary images; no text
 	A + "/folders":                  "safe", // the user's own folder names; no world content
+	A + "/backups":                  "safe", // world names, zip sizes and dates; no page content
 }
 
 type leakDef struct {

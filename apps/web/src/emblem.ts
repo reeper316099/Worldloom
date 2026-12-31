@@ -2,7 +2,7 @@
  * Emblems: every universe gets an original mark (a frame shape and a line glyph) made from its id, so it is told apart by
  * shape and name, never by colour alone. Pure data and a hash: the drawing is in components/Emblem.tsx.
  */
-import { hash32 } from './skin';
+import { hash32, lookOf } from './skin';
 
 export const EMBLEM_SHAPES = ['circle', 'hex', 'diamond', 'squircle', 'oct', 'shield'] as const;
 export const EMBLEM_GLYPHS = ['rays', 'cross', 'wave', 'bolt', 'orbit', 'crescent', 'leaf', 'spiral'] as const;
@@ -35,8 +35,14 @@ export const GLYPH_PATHS: Record<EmblemGlyph | 'lock' | 'nexus', string> = {
 
 export interface EmblemSpec { shape: EmblemShape; glyph: EmblemGlyph }
 
-/** The emblem a universe gets from its id: the same id always gives the same mark. */
+/** The emblem a universe wears: what its owner picked, else the automatic one. */
 export function emblemFor(id: string): EmblemSpec {
+  const auto = autoEmblem(id), pick = lookOf(id);
+  return { shape: EMBLEM_SHAPES.find((s) => s === pick?.emblemShape) ?? auto.shape, glyph: EMBLEM_GLYPHS.find((g) => g === pick?.emblemGlyph) ?? auto.glyph };
+}
+
+/** The emblem a universe gets from its id: the same id always gives the same mark. */
+export function autoEmblem(id: string): EmblemSpec {
   const h = hash32('emblem:' + id);
   return { shape: EMBLEM_SHAPES[h % EMBLEM_SHAPES.length]!, glyph: EMBLEM_GLYPHS[Math.floor(h / EMBLEM_SHAPES.length) % EMBLEM_GLYPHS.length]! };
 }

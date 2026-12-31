@@ -421,3 +421,13 @@ button.pill { font-family: inherit; line-height: inherit; color: var(--text); }
 .demo-card { position: relative; overflow: hidden; border-left-width: 1px; border-left-color: var(--border); padding-top: 64px; }
 .demo-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 44px; }
 .empty-art { width: 180px; max-width: 70%; fill: none; stroke: var(--primary); stroke-width: 1.2; opacity: .8; } .empty-art circle { fill: var(--primary-soft); }
+
+/* choosing a world's look and emblem */
+.look-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.look-marks { display: grid; gap: 6px; }
+.look-skin, .look-mark { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: var(--text-xs); color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: var(--skin-radius); cursor: pointer; }
+.look-skin { padding: 4px 8px; }
+.look-mark { padding: 2px; border-radius: var(--radius-md); }
+.look-skin.on, .look-mark.on { border-color: var(--text); }
+.look-skin i { width: 12px; height: 12px; border-radius: 50%; background: var(--primary-fill); }
+.look-preview { display: inline-flex; }

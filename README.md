@@ -44,6 +44,8 @@ Open a **demo world** from the Nexus (the home screen), or create your own from 
 
 `%APPDATA%\Worldloom` · `~/Library/Application Support/Worldloom` · `$XDG_CONFIG_HOME|~/.config/Worldloom` — override with `WORLDLOOM_DATA_DIR` or *Settings → Change folder*. See [docs/DATA_FORMAT.md](docs/DATA_FORMAT.md). Hand-edit any `.md`/`.json` while the app runs; it reloads live and never lets a broken edit overwrite memory.
 
+Backups are zips in `backups/` inside that folder. *Settings → Backups* restores a world from one (never overwriting; you get a copy if it still exists) and deletes old ones.
+
 ## Docs
 
 [ARCHITECTURE](docs/ARCHITECTURE.md) · [PRIVACY_AND_SYNC](docs/PRIVACY_AND_SYNC.md) · [DATA_FORMAT](docs/DATA_FORMAT.md) · [WIKI_SYNTAX](docs/WIKI_SYNTAX.md) · [SPOILERS](docs/SPOILERS.md) · [SECURITY](docs/SECURITY.md) · [DESIGN](docs/DESIGN.md) · [CHANGELOG](CHANGELOG.md) · [THIRD-PARTY LICENSES](THIRD-PARTY-LICENSES.md)

@@ -9,7 +9,7 @@ export async function deleteWorld(world: WorldSummary, qc: QueryClient): Promise
     title: `Delete “${world.name}”?`,
     message: world.locked
       ? 'This world is locked, so no backup can be made. Deleting it is permanent.'
-      : `Its ${world.pageCount} ${world.pageCount === 1 ? 'page' : 'pages'} will be removed from your library. A zip backup is saved in Worldloom’s backups folder first.`,
+      : `Its ${world.pageCount} ${world.pageCount === 1 ? 'page' : 'pages'} will be removed from your library. A backup is saved first; you can restore it from Settings.`,
     confirmLabel: 'Delete world',
   });
   if (!ok) return false;

@@ -176,3 +176,47 @@ test('plain mode: one stored setting turns the effects off and back on, and the 
   expect((await look()).plain).toBe(false);
   expect((await look()).stars).not.toBe('none');
 });
+
+test('a picked look and emblem are worn everywhere, and can go back to automatic', async () => {
+  await page.goto(base + '#/');
+  const edit = async () => { await page.getByRole('button', { name: 'Edit Gloamreach Campaign' }).click(); return page.getByRole('dialog', { name: 'Edit world' }); };
+  let dialog = await edit();
+  await dialog.getByRole('button', { name: 'Paper Cutout', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Emblem frame: hex' }).click();
+  await dialog.getByRole('button', { name: 'Emblem mark: leaf' }).click();
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator('.dock-item[href="#/w/gloamreach-campaign"]')).toHaveAttribute('data-skin', 'paper');
+  await page.goto(base + '#/w/gloamreach-campaign');
+  await expect(page.locator('html')).toHaveAttribute('data-skin', 'paper');
+  await page.reload();
+  await expect(page.locator('html'), 'the choice survives a reload').toHaveAttribute('data-skin', 'paper');
+
+  await page.goto(base + '#/');
+  dialog = await edit();
+  await expect(dialog.getByRole('button', { name: 'Paper Cutout', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await dialog.getByRole('group', { name: 'Look', exact: true }).getByRole('button', { name: 'Automatic' }).click();
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(dialog).toHaveCount(0);
+});
+
+test('backups: a deleted world is restored from Settings, and old backups can be cleared', async () => {
+  await page.goto(base + '#/');
+  await page.getByRole('button', { name: 'Delete Gloamreach Campaign' }).click();
+  await page.getByRole('button', { name: 'Delete world' }).click();
+  await expect(page.locator('.world-card', { hasText: 'Gloamreach Campaign' })).toHaveCount(0);
+
+  await page.goto(base + '#/settings');
+  const card = page.getByRole('region', { name: 'Backups' });
+  await expect(card).toContainText('not in your library');
+  await card.getByRole('button', { name: 'Restore Gloamreach Campaign' }).first().click();
+  await page.getByRole('button', { name: 'Restore', exact: true }).click();
+  await expect(card.getByRole('button', { name: 'Restore Gloamreach Campaign' }).first()).toHaveText('Restore a copy');
+  await page.goto(base + '#/');
+  await expect(page.locator('.world-card', { hasText: 'Gloamreach Campaign' })).toHaveCount(1);
+
+  await page.goto(base + '#/settings');
+  await card.getByRole('button', { name: /^Delete backup from/ }).first().click();
+  await page.getByRole('button', { name: 'Delete backup', exact: true }).click();
+  await expect(card).toContainText('0 backups');
+});

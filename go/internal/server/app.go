@@ -423,6 +423,9 @@ func (a *App) routes() {
 			Featured    *[]string `json:"featured"`
 			Icon        *string   `json:"icon"`
 			Category    *string   `json:"category"`
+			Skin        *string   `json:"skin"`
+			EmblemShape *string   `json:"emblemShape"`
+			EmblemGlyph *string   `json:"emblemGlyph"`
 			Tags        *[]string `json:"tags"`
 			Theme       *struct {
 				ReadingFont string `json:"readingFont"`
@@ -437,7 +440,19 @@ func (a *App) routes() {
 		if in.Theme != nil && in.Theme.ReadingFont != "serif" && in.Theme.ReadingFont != "sans" {
 			return nil, validation("theme.readingFont", "Invalid enum value. Expected 'serif' | 'sans'")
 		}
+		if err := shared.CheckLook(deref(in.Skin), deref(in.EmblemShape), deref(in.EmblemGlyph)); err != nil {
+			return nil, err
+		}
 		return rp.UpdateWorld(func(w *shared.World) error {
+			if in.Skin != nil {
+				w.Skin = *in.Skin
+			}
+			if in.EmblemShape != nil {
+				w.EmblemShape = *in.EmblemShape
+			}
+			if in.EmblemGlyph != nil {
+				w.EmblemGlyph = *in.EmblemGlyph
+			}
 			if in.Name != nil {
 				w.Name = *in.Name
 			}
@@ -479,6 +494,49 @@ func (a *App) routes() {
 			return nil, err
 		}
 		return noContent{}, nil
+	})
+
+	// ----- backups -----
+	a.handle("GET", r+"/backups", 0, func(c *reqCtx) (any, error) { return m.Backups() })
+	a.handle("POST", r+"/backups/restore", 0, func(c *reqCtx) (any, error) {
+		var in struct {
+			ID    string `json:"id"`
+			World string `json:"world"`
+		}
+		if err := decodeBody(c, &in); err != nil {
+			return nil, err
+		}
+		slug, err := m.RestoreBackup(in.ID, in.World)
+		if err != nil {
+			return nil, err
+		}
+		c.status = 201
+		return map[string]any{"slug": slug}, nil
+	})
+	a.handle("POST", r+"/backups/delete", 0, func(c *reqCtx) (any, error) {
+		var in struct {
+			ID string `json:"id"`
+		}
+		if err := decodeBody(c, &in); err != nil {
+			return nil, err
+		}
+		if err := m.DeleteBackup(in.ID); err != nil {
+			return nil, err
+		}
+		return noContent{}, nil
+	})
+	a.handle("POST", r+"/backups/prune", 0, func(c *reqCtx) (any, error) {
+		var in struct {
+			Keep int `json:"keep"`
+		}
+		if err := decodeBody(c, &in); err != nil {
+			return nil, err
+		}
+		removed, freed, err := m.PruneBackups(in.Keep)
+		if err != nil {
+			return nil, err
+		}
+		return map[string]any{"removed": removed, "freedBytes": freed}, nil
 	})
 
 	// ----- world folders (virtual: worlds stay flat on disk) -----
@@ -1954,4 +2012,11 @@ func (l *eventLog) poll(r *http.Request, since int, wait time.Duration) map[stri
 	}
 	out["events"] = evs
 	return out
+}
+
+func deref(s *string) string {
+	if s == nil {
+		return ""
+	}
+	return *s
 }

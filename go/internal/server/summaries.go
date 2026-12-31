@@ -118,7 +118,7 @@ func (m *WorldManager) closedSummary(slug, folder string, cache map[string]cache
 		return WorldSummary{}, false
 	}
 	now := stampPages(dir)
-	out := WorldSummary{Slug: slug, Name: w.Name, Description: w.Description, Accent: w.Accent, Cover: w.Cover, Icon: w.Icon,
+	out := WorldSummary{Slug: slug, Name: w.Name, Description: w.Description, Accent: w.Accent, Cover: w.Cover, Icon: w.Icon, Skin: w.Skin, EmblemShape: w.EmblemShape, EmblemGlyph: w.EmblemGlyph,
 		Category: w.Category, Tags: nonNil(w.Tags), PageCount: now.Files, CreatedAt: w.CreatedAt, LastEdited: w.CreatedAt, Folder: folder}
 	if now.Newest > 0 {
 		if t := time.Unix(0, now.Newest).UTC().Format("2006-01-02T15:04:05.000Z"); t > out.LastEdited {

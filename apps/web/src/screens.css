@@ -66,3 +66,11 @@
 
 /* long paths and tokens wrap inside their card instead of spilling out of it */
 .settings-grid > .card { min-width: 0; overflow-wrap: anywhere; }
+
+/* Settings: backups take the full width, and the list scrolls rather than stretching the page */
+.backups-card { grid-column: 1 / -1; display: grid; gap: 8px; }
+.backups-card h3 { margin: 0; }
+.backups-card .row { flex-wrap: wrap; }
+.backup-list { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow: auto; }
+.backup-list li { display: grid; gap: 4px; padding: 8px 0; border-top: 1px solid var(--border); }
+.backup-world { padding-left: 12px; font-size: var(--text-sm); }
