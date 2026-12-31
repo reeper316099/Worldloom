@@ -86,3 +86,38 @@ func TestLibraryDoesNotOpenWorlds(t *testing.T) {
 		t.Errorf("encrypted world still in the cache: %s", b)
 	}
 }
+
+func TestWorldSizes(t *testing.T) {
+	data := t.TempDir()
+	e := device(t, data, RepoOptions{NoDebounce: true}, 0)
+	defer e.close()
+	const slug = "the-ashen-ascent"
+	if r := e.do("POST", A+"/starter-worlds/"+slug+"/install", nil); r.Code != 201 {
+		t.Fatalf("install: %d %s", r.Code, r.Body)
+	}
+
+	before := card(t, e, slug)
+	size := before["sizeBytes"].(float64)
+	if size <= 0 {
+		t.Fatalf("size of an installed world: %v", size)
+	}
+
+	// a file added to the world, and a backup of it, each show up by exactly their length
+	write := func(dir string, n int) {
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, "size-probe.bin"), make([]byte, n), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(filepath.Join(data, "worlds", slug, "assets"), 5000)
+	write(filepath.Join(data, "backups", slug), 700)
+	after := card(t, e, slug)
+	if got := after["sizeBytes"].(float64) - size; got != 5000 {
+		t.Errorf("world folder grew by %v, want 5000", got)
+	}
+	if got := after["backupBytes"].(float64) - before["backupBytes"].(float64); got != 700 {
+		t.Errorf("backups grew by %v, want 700", got)
+	}
+}

@@ -2,6 +2,10 @@
 
 Earlier releases are described on the GitHub Releases page.
 
+## Unreleased
+
+- Each world now shows how much disk space it takes: on its card in the library (and as a "Largest on disk" sort), and on the world's home page with its backups listed separately. The whole-library backups made at launch are shared by all worlds and are not counted.
+
 ## 2.4.0: the Multiverse look (2026-12-15)
 
 ### The Multiverse look

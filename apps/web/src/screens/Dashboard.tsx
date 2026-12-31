@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, q, type EntityType, type ListItem, type PageHidden, type PageView, type World } from '../api';
 import { go, wPath } from '../router';
-import { useList, useMode, useTypes, useWorld } from '../hooks';
+import { useList, useMode, useTypes, useWorld, useWorlds } from '../hooks';
 import { useApp } from '../store';
 import { categoryIcon, typeColor } from '../library';
 import { ProgressPanel } from '../components/ProgressPanel';
@@ -12,6 +12,7 @@ import { CoverPicker } from '../components/PageCover';
 import { EmojiPicker } from '../components/EmojiPicker';
 import { jumpTo } from '../components/Contents';
 import { Icon } from '../components/Icon';
+import { formatBytes } from '../size';
 import { CountUp } from '../components/CountUp';
 import { Emblem } from '../components/Emblem';
 import { Orn } from '../components/Ornaments';
@@ -27,6 +28,7 @@ export function Dashboard({ w }: { w: string }) {
   const recent = useList(w, { sort: 'updated', order: 'desc', limit: 8 });
   const all = usePageTree(w);
   const health = useQuery({ queryKey: ['health', w], queryFn: () => api.get<Health>(`/worlds/${w}/health-report${q({ mode: 'author' })}`) });
+  const disk = useWorlds().data?.find((x) => x.slug === w);
   const [text, setText] = useState('');
   const [editing, setEditing] = useState(false);
   if (error) return <div className="card">Universe not found. <a href="#/">Back to the Nexus</a></div>;
@@ -128,6 +130,15 @@ export function Dashboard({ w }: { w: string }) {
               </dl>
             ) : <div className="muted">…</div>}
           </section>
+          {disk && (
+            <section className="card">
+              <h4>Disk space</h4>
+              <dl className="home-health">
+                <div><dt>This world</dt><dd>{formatBytes(disk.sizeBytes)}</dd></div>
+                <div><dt>Its backups</dt><dd>{formatBytes(disk.backupBytes)}</dd></div>
+              </dl>
+            </section>
+          )}
         </aside>
       </div>
     </div>

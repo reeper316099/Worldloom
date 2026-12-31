@@ -46,6 +46,7 @@ test('library: both demo worlds appear as cards with their facts', async () => {
     const card = page.locator('.world-card', { hasText: name });
     await expect(card, `${name} card`).toBeVisible();
     await expect(card).toContainText(/\d+ pages?/);
+    await expect(card, `${name} size on disk`).toContainText(/\d(\.\d)? (KB|MB)/);
   }
   const wl = await page.evaluate(async ([b, t]) => (await fetch(b + 'api/v1/worlds', { headers: { Authorization: 'Bearer ' + t } })).json(), [base, TOKEN]);
   const list = (wl.data ?? wl) as Array<{ slug: string; name: string; pageCount: number; lastEdited: string; accent: string }>;
@@ -78,6 +79,7 @@ test('recent work: the overview of a world lists recently edited pages', async (
   // not just the word: the section lists real page links from this world
   const section = page.locator('section', { has: page.getByRole('heading', { name: /recent/i }) }).first();
   await expect(section).toBeVisible();
+  await expect(page.locator('section', { has: page.getByRole('heading', { name: 'Disk space' }) })).toContainText(/This world\s*\d+(\.\d)? (KB|MB)/);
   expect(await section.locator('a[href*="#/w/the-ashen-ascent/p/"]').count(), 'recent pages link into the world').toBeGreaterThan(0);
 });
 

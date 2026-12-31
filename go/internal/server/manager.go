@@ -297,6 +297,8 @@ type WorldSummary struct {
 	Encrypted    bool     `json:"encrypted"`
 	Locked       bool     `json:"locked"`
 	Folder       string   `json:"folder,omitempty"`
+	SizeBytes    int64    `json:"sizeBytes"`   // the world's own folder on disk
+	BackupBytes  int64    `json:"backupBytes"` // backup copies kept for this world
 }
 
 func (m *WorldManager) hasKey(slug string) bool {
@@ -341,6 +343,9 @@ func (m *WorldManager) Summaries() ([]WorldSummary, error) {
 		}
 	}
 	m.writeSummaryCache(kept)
+	for i := range out {
+		m.measure(&out[i])
+	}
 	return out, nil
 }
 

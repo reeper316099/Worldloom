@@ -47,6 +47,29 @@ func stampPages(dir string) pageStamp {
 	return s
 }
 
+// dirSize adds up the sizes of the files under dir (names and sizes only, nothing is read). Missing folders count as 0.
+func dirSize(dir string) int64 {
+	var n int64
+	_ = filepath.WalkDir(dir, func(_ string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return nil
+		}
+		if info, err := d.Info(); err == nil {
+			n += info.Size()
+		}
+		return nil
+	})
+	return n
+}
+
+// measure fills in how much disk a world takes: its own folder, and the backup copies kept for it. The launch
+// backups zip every world together, so they belong to no single world and are not counted.
+func (m *WorldManager) measure(s *WorldSummary) {
+	s.SizeBytes = dirSize(filepath.Join(m.worldsDir(), s.Slug))
+	backups := filepath.Join(m.DataDir, "backups")
+	s.BackupBytes = dirSize(filepath.Join(backups, s.Slug)) + dirSize(filepath.Join(backups, "files", s.Slug))
+}
+
 func (m *WorldManager) summaryCacheFile() string {
 	return filepath.Join(m.DataDir, "config", "summaries.json")
 }

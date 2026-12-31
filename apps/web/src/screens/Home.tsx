@@ -10,9 +10,10 @@ import { WorldDialog } from '../components/WorldDialog';
 import { Icon } from '../components/Icon';
 import { Loading } from '../components/States';
 import { Nexus } from '../components/Nexus';
+import { formatBytes } from '../size';
 import { CATEGORIES, UNCATEGORIZED, categoryIcon } from '../library';
 
-type Sort = 'edited' | 'name' | 'pages';
+type Sort = 'edited' | 'name' | 'pages' | 'size';
 const remember = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
 const recall = (k: string, d: string) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 
@@ -68,7 +69,7 @@ export function Home() {
     .filter((w) => !category || catOf(w) === category)
     .filter((w) => !tag || (w.tags ?? []).includes(tag))
     .filter((w) => !needle || [w.name, w.description, w.category ?? '', ...(w.tags ?? [])].join(' ').toLowerCase().includes(needle))
-    .sort((a, b) => (sort === 'name' ? a.name.localeCompare(b.name) : sort === 'pages' ? b.pageCount - a.pageCount : b.lastEdited.localeCompare(a.lastEdited)));
+    .sort((a, b) => (sort === 'name' ? a.name.localeCompare(b.name) : sort === 'pages' ? b.pageCount - a.pageCount : sort === 'size' ? b.sizeBytes - a.sizeBytes : b.lastEdited.localeCompare(a.lastEdited)));
   const subfolders = current && !category && !tag && !needle ? childrenOf(folders, current.id) : [];
 
   const categoryCounts = new Map<string, number>();
@@ -169,7 +170,7 @@ export function Home() {
             <div className="lib-tools">
               <div className="search-box"><Icon name="search" /><input aria-label="Search worlds" placeholder="Search worlds, categories, tags…" value={text} onChange={(e) => setText(e.target.value)} /></div>
               <select aria-label="Sort worlds" value={sort} onChange={(e) => { setSort(e.target.value as Sort); remember('wl-sort', e.target.value); }}>
-                <option value="edited">Recently edited</option><option value="name">Name</option><option value="pages">Most pages</option>
+                <option value="edited">Recently edited</option><option value="name">Name</option><option value="pages">Most pages</option><option value="size">Largest on disk</option>
               </select>
               <button type="button" className={`btn ${grouped ? 'on' : ''}`} aria-pressed={grouped} onClick={() => { setGrouped(!grouped); remember('wl-group', grouped ? '0' : '1'); }}>Group by category</button>
             </div>
@@ -220,7 +221,7 @@ function WorldCard({ w, folders, onEdit, onTag }: { w: WorldSummary; folders: Fo
         <h3><a className="card-link" href={`#/w/${w.slug}`} onClick={w.locked ? unlock : undefined}>{w.locked ? '🔒 ' : w.encrypted ? '🔓 ' : ''}{w.name}</a></h3>
         <div className="muted desc">{w.locked ? 'Locked — click to enter your passphrase.' : w.description || 'No description'}</div>
         {(w.tags ?? []).length > 0 && <div className="chips tags">{w.tags.map((t) => <button type="button" key={t} className="chip" onClick={() => onTag(t)}>#{t}</button>)}</div>}
-        <div className="row muted meta"><span>{w.pageCount} pages</span><span className="grow" /><span>{w.completeness === undefined ? 'Open to measure' : `${w.completeness}% complete`}</span></div>
+        <div className="row muted meta"><span>{w.pageCount} pages</span><span title={`On disk: ${formatBytes(w.sizeBytes)}, plus ${formatBytes(w.backupBytes)} of backups`}>{formatBytes(w.sizeBytes)}</span><span className="grow" /><span>{w.completeness === undefined ? 'Open to measure' : `${w.completeness}% complete`}</span></div>
         <div className="bar"><i style={{ width: `${w.completeness ?? 0}%` }} /></div>
         <div className="row muted foot">
           <span className="grow">{w.lastEdited ? `Edited ${new Date(w.lastEdited).toLocaleDateString()}` : ''}</span>
